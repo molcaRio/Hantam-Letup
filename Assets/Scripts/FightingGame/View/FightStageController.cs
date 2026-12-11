@@ -14,6 +14,7 @@ namespace FightingGame.View
         public FighterView P1View;
         public FighterView P2View;
         public Camera MainCam;
+        public StageDestructionController Destruction;
         public bool ShowHitboxes = false;
         public bool InCharacterSelect = true;
 
@@ -81,38 +82,50 @@ namespace FightingGame.View
 
         private void EnsureStageVisuals()
         {
-            if (GameObject.Find("StageArena") != null) return;
-
-            var arena = new GameObject("StageArena");
-            float stageW = (FightSimulation.STAGE_HALF_WIDTH * 2f) * INV_SCALE;
-
-            CreateBox("SkyBackdrop", arena.transform, new Vector3(0f, 3.6f, 6f),
-                new Vector3(stageW + 14f, 13f, 1f), new Color(0.07f, 0.09f, 0.16f, 1f), -30);
-
-            CreateBox("HorizonGlow", arena.transform, new Vector3(0f, 1.3f, 5f),
-                new Vector3(stageW + 12f, 3.2f, 1f), new Color(0.14f, 0.16f, 0.28f, 0.85f), -25);
-
-            // Distant dojo pillars for depth & movement reference
-            for (int i = -6; i <= 6; i += 2)
+            var existing = GameObject.Find("StageArena");
+            if (existing != null)
             {
-                CreateBox($"Pillar_{i}", arena.transform, new Vector3(i * 1.15f, 2.4f, 3f),
-                    new Vector3(0.32f, 4.8f, 1f), new Color(0.12f, 0.14f, 0.22f, 1f), -20);
+                if (Destruction == null) Destruction = existing.GetComponent<StageDestructionController>();
+                return;
             }
 
-            CreateBox("FloorBase", arena.transform, new Vector3(0f, -1.2f, 0f),
-                new Vector3(stageW + 12f, 2.4f, 1f), new Color(0.16f, 0.18f, 0.24f, 1f), -10);
+            var arena = new GameObject("StageArena");
+            Sprite bgSprite = Resources.Load<Sprite>("Stage/SchoolCourtyard_BG");
+            Transform bgTf = null;
+            SpriteRenderer bgSr = null;
 
-            CreateBox("FloorLine", arena.transform, new Vector3(0f, 0.02f, 0f),
-                new Vector3(stageW, 0.08f, 1f), new Color(0.45f, 0.58f, 0.78f, 1f), -5);
+            if (bgSprite != null)
+            {
+                // Exact 16:9 framing: bottom at y=-2.25, court floor y=-2.25..+0.71, fighters at y=0 stand right on court!
+                const float bgW = 27.02f;
+                const float bgH = 15.20f;
+                var bgGo = new GameObject("SchoolCourtyardBackdrop");
+                bgGo.transform.SetParent(arena.transform, false);
+                bgGo.transform.localPosition = new Vector3(0f, 5.35f, 4f);
+                bgSr = bgGo.AddComponent<SpriteRenderer>();
+                bgSr.sprite = bgSprite;
+                bgSr.sortingOrder = -20;
 
-            CreateBox("CenterMark", arena.transform, new Vector3(0f, 0.02f, 0f),
-                new Vector3(0.12f, 0.42f, 1f), new Color(0.98f, 0.82f, 0.28f, 0.85f), -4);
+                float spriteW = bgSprite.bounds.size.x;
+                float spriteH = bgSprite.bounds.size.y;
+                bgGo.transform.localScale = new Vector3(
+                    bgW / Mathf.Max(0.01f, spriteW),
+                    bgH / Mathf.Max(0.01f, spriteH),
+                    1f);
+                bgTf = bgGo.transform;
+            }
+            else
+            {
+                float stageW = (FightSimulation.STAGE_HALF_WIDTH * 2f) * INV_SCALE;
+                CreateBox("SkyBackdrop", arena.transform, new Vector3(0f, 3.6f, 6f),
+                    new Vector3(stageW + 14f, 13f, 1f), new Color(0.07f, 0.09f, 0.16f, 1f), -30);
+                CreateBox("FloorBase", arena.transform, new Vector3(0f, -1.2f, 0f),
+                    new Vector3(stageW + 12f, 2.4f, 1f), new Color(0.16f, 0.18f, 0.24f, 1f), -10);
+            }
 
-            float wallX = FightSimulation.STAGE_HALF_WIDTH * INV_SCALE;
-            CreateBox("LeftWall", arena.transform, new Vector3(-wallX - 0.15f, 3f, 0f),
-                new Vector3(0.3f, 6.4f, 1f), new Color(0.9f, 0.28f, 0.32f, 0.45f), -5);
-            CreateBox("RightWall", arena.transform, new Vector3(wallX + 0.15f, 3f, 0f),
-                new Vector3(0.3f, 6.4f, 1f), new Color(0.9f, 0.28f, 0.32f, 0.45f), -5);
+            // Attach & initialize Ultimate Attack destructive environment system
+            Destruction = arena.AddComponent<StageDestructionController>();
+            Destruction.Initialize(bgTf, bgSr);
         }
 
         private void EnsureFighters()
@@ -160,6 +173,7 @@ namespace FightingGame.View
             InCharacterSelect = false;
             _p1TrailRatio = 1f;
             _p2TrailRatio = 1f;
+            if (Destruction != null) Destruction.ResetDestruction();
             Runner.P1CharacterId = _p1Pick;
             Runner.P2CharacterId = _p2Pick;
             Runner.CpuDifficulty = (AIDifficulty)_cpuDiffIndex;
@@ -188,6 +202,7 @@ namespace FightingGame.View
         {
             Runner.StopSession();
             InCharacterSelect = true;
+            if (Destruction != null) Destruction.ResetDestruction();
             Runner.PreviewCharacters(_p1Pick, _p2Pick);
         }
 
@@ -238,24 +253,38 @@ namespace FightingGame.View
             _p1TrailRatio = p1Target > _p1TrailRatio ? p1Target : Mathf.MoveTowards(_p1TrailRatio, p1Target, Time.deltaTime * 0.55f);
             _p2TrailRatio = p2Target > _p2TrailRatio ? p2Target : Mathf.MoveTowards(_p2TrailRatio, p2Target, Time.deltaTime * 0.55f);
 
-            // Dynamic fighting camera + subtle hitstop shake
+            // Observe state for Ultimate Attack environmental destruction FX
+            if (Destruction != null && !InCharacterSelect)
+            {
+                Destruction.ObserveState(in s, Time.deltaTime);
+            }
+
+            // Dynamic fighting camera + hitstop & Ultimate destruction shake
             if (MainCam != null)
             {
                 float p1x = s.P1.PosX * INV_SCALE;
                 float p2x = s.P2.PosX * INV_SCALE;
                 float midX = Mathf.Clamp((p1x + p2x) * 0.5f, -2.6f, 2.6f);
                 float dist = Mathf.Abs(p2x - p1x);
-                float targetSize = InCharacterSelect ? 4.3f : Mathf.Clamp(3.5f + dist * 0.22f, 3.9f, 5.8f);
+                float targetSize = InCharacterSelect ? 4.3f : Mathf.Clamp(3.4f + dist * 0.19f, 3.8f, 4.75f);
+                float targetCamY = Mathf.Lerp(2.15f, 2.40f, Mathf.Clamp01((targetSize - 3.8f) / 0.95f));
 
                 bool shakeActive = s.HitstopFrames > 0 || (s.HitSparkBlocked == 3 && s.HitSparkFrames > 5);
                 float shakeX = shakeActive ? Mathf.Sin(Time.time * 90f) * 0.08f : 0f;
                 float shakeY = shakeActive ? Mathf.Cos(Time.time * 80f) * 0.06f : 0f;
 
+                if (Destruction != null && !InCharacterSelect)
+                {
+                    Vector2 destShake = Destruction.GetCameraShakeOffset();
+                    shakeX += destShake.x;
+                    shakeY += destShake.y;
+                }
+
                 MainCam.orthographic = true;
                 MainCam.orthographicSize = Mathf.Lerp(MainCam.orthographicSize, targetSize, Time.deltaTime * 10f);
                 MainCam.transform.position = Vector3.Lerp(
                     MainCam.transform.position,
-                    new Vector3(midX + shakeX, 2.2f + shakeY, -10f),
+                    new Vector3(midX + shakeX, targetCamY + shakeY, -10f),
                     Time.deltaTime * 14f);
             }
         }
