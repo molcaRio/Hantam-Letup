@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -107,8 +107,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 240
-        height: 280
+        width: 500
+        height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,7 +117,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b30d59700e316d0408c909834560d589
+      spriteID: ddff549a7cd412447ba9c99636ec9b64
       internalID: 1830486307
       vertices: []
       indices: 
@@ -127,10 +127,10 @@ TextureImporter:
       name: Ryujin_Block_01
       rect:
         serializedVersion: 2
-        x: 240
+        x: 500
         y: 0
-        width: 240
-        height: 280
+        width: 500
+        height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -139,7 +139,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: faad9201d3cbf954dba0bf4f95a2ed56
+      spriteID: c806fb905a49b0243b2c3c290b896848
       internalID: 1466602726
       vertices: []
       indices: 
@@ -149,10 +149,10 @@ TextureImporter:
       name: Ryujin_Block_02
       rect:
         serializedVersion: 2
-        x: 480
+        x: 1000
         y: 0
-        width: 240
-        height: 280
+        width: 500
+        height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -161,7 +161,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d7d97c078025cce4885db4c49f9d0701
+      spriteID: 0c7066e9034ce3346ac3e8a2d4c4aa84
       internalID: -602655256
       vertices: []
       indices: 
@@ -171,10 +171,10 @@ TextureImporter:
       name: Ryujin_Block_03
       rect:
         serializedVersion: 2
-        x: 720
+        x: 1500
         y: 0
-        width: 240
-        height: 280
+        width: 500
+        height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -183,7 +183,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a0d240eb1a6bf8498d7623e7dc0e86b
+      spriteID: 9c394665bdaaac84f804707475381dd4
       internalID: -1353434237
       vertices: []
       indices: 
@@ -193,10 +193,10 @@ TextureImporter:
       name: Ryujin_Block_04
       rect:
         serializedVersion: 2
-        x: 960
+        x: 2000
         y: 0
-        width: 240
-        height: 280
+        width: 500
+        height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -205,7 +205,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2dfb1d87dc8912b4ab971f300f6a82c4
+      spriteID: f15afd05dc792bd47980ec86e6cafbf7
       internalID: -1088263811
       vertices: []
       indices: 
@@ -215,10 +215,10 @@ TextureImporter:
       name: Ryujin_Block_05
       rect:
         serializedVersion: 2
-        x: 1200
+        x: 2500
         y: 0
-        width: 240
-        height: 280
+        width: 500
+        height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -227,7 +227,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d229b479257a03944a37eda5350ed356
+      spriteID: 8b15a7a51bca7ec4080c3a18d4fdc601
       internalID: 1619383404
       vertices: []
       indices: 

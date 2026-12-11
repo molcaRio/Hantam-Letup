@@ -131,7 +131,7 @@ namespace FightingGame.Simulation
         public static FixBox GetHurtbox(in FighterState f)
         {
             ref readonly var p = ref FighterRoster.Get(f.CharacterId);
-            bool crouching = f.Action == FighterAction.Crouch;
+            bool crouching = f.Action == FighterAction.Crouch || f.Action == FighterAction.AttackLowKick;
             int baseHalfH = crouching ? 650 : 950;
             int halfH = (baseHalfH * p.BodyHeightScale) / 1000;
             int halfW = (480 * p.BodyWidthScale) / 1000;
@@ -151,6 +151,12 @@ namespace FightingGame.Simulation
             {
                 case FighterAction.AttackLight:    data = profile.Light; break;
                 case FighterAction.AttackHeavy:    data = profile.Heavy; break;
+                case FighterAction.AttackLowKick:
+                    data = profile.Heavy;
+                    data.OffsetY = 380;
+                    data.HalfH = 240;
+                    data.Damage = (profile.Heavy.Damage * 85) / 100;
+                    break;
                 case FighterAction.AttackUppercut: data = profile.Uppercut; break;
                 case FighterAction.AttackSuper:    data = profile.Super; break;
                 default:
@@ -265,6 +271,24 @@ namespace FightingGame.Simulation
                 return;
             }
 
+            if (f.Action == FighterAction.Taunt)
+            {
+                // Mid-taunt swagger meter bonus
+                if (f.ActionFrame == 24) AddMeter(ref f, 40);
+                // Allow late cancel into attack after frame 36
+                if (f.ActionFrame >= 36 && TryStartAttackFromInput(ref state, playerIdx, ref f, in profile, input, allowLight: true, allowHeavy: true, allowSpecials: true, allowSuper: true))
+                {
+                    return;
+                }
+                ApplyPhysics(ref f);
+                if (f.ActionFrame >= 54)
+                {
+                    f.Action = FighterAction.Idle;
+                    f.ActionFrame = 0;
+                }
+                return;
+            }
+
             if (IsAttackAction(f.Action))
             {
                 // Combo Cancel Checks! (On hit or block)
@@ -325,6 +349,16 @@ namespace FightingGame.Simulation
             // Check Super / Special motions & attacks from neutral / movement
             if (TryStartAttackFromInput(ref state, playerIdx, ref f, in profile, input, allowLight: true, allowHeavy: true, allowSpecials: true, allowSuper: true))
             {
+                return;
+            }
+
+            // Grounded Taunt / Provoke (T for P1, P/Num0 for P2)
+            if (f.IsGrounded && FightInputReader.JustPressed(input, f.PrevInput, FightInputFlags.Taunt))
+            {
+                f.Action = FighterAction.Taunt;
+                f.ActionFrame = 0;
+                f.VelX = 0;
+                ApplyPhysics(ref f);
                 return;
             }
 
@@ -390,9 +424,9 @@ namespace FightingGame.Simulation
                 // Light -> Heavy, Special, or Super
                 return TryStartAttackFromInput(ref state, playerIdx, ref f, in profile, input, allowLight: false, allowHeavy: true, allowSpecials: true, allowSuper: true);
             }
-            if (f.Action == FighterAction.AttackHeavy)
+            if (f.Action == FighterAction.AttackHeavy || f.Action == FighterAction.AttackLowKick)
             {
-                // Heavy -> Special or Super
+                // Heavy / Low Sweep -> Special or Super
                 return TryStartAttackFromInput(ref state, playerIdx, ref f, in profile, input, allowLight: false, allowHeavy: false, allowSpecials: true, allowSuper: true);
             }
             if (f.Action == FighterAction.AttackSpecial || f.Action == FighterAction.AttackUppercut)
@@ -465,7 +499,8 @@ namespace FightingGame.Simulation
             if (allowHeavy && pressHeavy)
             {
                 AddMeter(ref f, 25);
-                StartAttack(ref f, FighterAction.AttackHeavy);
+                bool holdDown = FightInputReader.Has(input, FightInputFlags.Down);
+                StartAttack(ref f, (f.IsGrounded && holdDown) ? FighterAction.AttackLowKick : FighterAction.AttackHeavy);
                 return true;
             }
             if (allowLight && pressLight)
@@ -561,6 +596,7 @@ namespace FightingGame.Simulation
             if (!hitbox.Overlaps(in hurtbox)) return;
 
             bool isHeavyKnockdown = attacker.Action == FighterAction.AttackHeavy ||
+                                    attacker.Action == FighterAction.AttackLowKick ||
                                     attacker.Action == FighterAction.AttackUppercut ||
                                     attacker.Action == FighterAction.AttackSuper;
             bool isSuper = attacker.Action == FighterAction.AttackSuper;
@@ -764,6 +800,7 @@ namespace FightingGame.Simulation
             {
                 FighterAction.AttackLight => profile.Light,
                 FighterAction.AttackHeavy => profile.Heavy,
+                FighterAction.AttackLowKick => profile.Heavy,
                 FighterAction.AttackSpecial => profile.Fireball,
                 FighterAction.AttackUppercut => profile.Uppercut,
                 FighterAction.AttackSuper => profile.Super,
@@ -775,6 +812,7 @@ namespace FightingGame.Simulation
         {
             return action == FighterAction.AttackLight ||
                    action == FighterAction.AttackHeavy ||
+                   action == FighterAction.AttackLowKick ||
                    action == FighterAction.AttackSpecial ||
                    action == FighterAction.AttackUppercut ||
                    action == FighterAction.AttackSuper;
@@ -788,7 +826,8 @@ namespace FightingGame.Simulation
                    action == FighterAction.Knockdown ||
                    action == FighterAction.Wakeup ||
                    action == FighterAction.Knockout ||
-                   action == FighterAction.Victory;
+                   action == FighterAction.Victory ||
+                   action == FighterAction.Taunt;
         }
     }
 }

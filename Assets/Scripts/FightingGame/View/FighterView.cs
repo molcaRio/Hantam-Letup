@@ -330,6 +330,30 @@ namespace FightingGame.View
                     arcCol = new Color(profile.EnergyColor.r, profile.EnergyColor.g, profile.EnergyColor.b, 0.78f);
                     break;
                 }
+                case FighterAction.AttackLowKick:
+                {
+                    bool active = profile.Heavy.IsActive(state.ActionFrame);
+                    torsoY = 0.60f; torsoTilt = active ? -20f : -10f;
+                    headY = 1.08f; headX = 0.14f;
+                    fLegX = active ? 0.72f : 0.30f; fLegY = 0.24f; fLegRot = active ? 84f : -28f;
+                    bLegX = -0.26f; bLegY = 0.22f; bLegRot = 36f;
+                    fArmX = -0.28f; fArmY = 0.44f; fArmRot = -60f;
+                    showArc = active;
+                    arcPos = new Vector3(1.05f, 0.32f, 0f);
+                    arcScale = new Vector3(1.05f, 0.34f, 1f);
+                    arcCol = new Color(accent.r, accent.g, accent.b, 0.72f);
+                    break;
+                }
+                case FighterAction.Taunt:
+                {
+                    float sway = Mathf.Sin(t * 0.28f);
+                    torsoY = 1.04f + Mathf.Abs(sway) * 0.04f;
+                    torsoTilt = 6f + sway * 5f;
+                    headY = 1.64f + Mathf.Abs(sway) * 0.04f;
+                    fArmX = 0.38f; fArmY = 1.38f + sway * 0.08f; fArmRot = 36f + sway * 16f;
+                    bArmX = -0.26f; bArmY = 1.00f; bArmRot = -45f;
+                    break;
+                }
                 case FighterAction.AttackSpecial:
                 {
                     bool cast = state.ActionFrame >= profile.Fireball.Startup;

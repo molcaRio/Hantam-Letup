@@ -13,7 +13,8 @@ namespace FightingGame.Simulation
         Down    = 1L << 3,
         Light   = 1L << 4,
         Heavy   = 1L << 5,
-        Special = 1L << 6
+        Special = 1L << 6,
+        Taunt   = 1L << 7
     }
 
     public static class FightInputReader
@@ -28,6 +29,7 @@ namespace FightingGame.Simulation
             if (Input.GetKey(KeyCode.J) || Input.GetKey(KeyCode.F)) input |= (long)FightInputFlags.Light;
             if (Input.GetKey(KeyCode.K) || Input.GetKey(KeyCode.G)) input |= (long)FightInputFlags.Heavy;
             if (Input.GetKey(KeyCode.L) || Input.GetKey(KeyCode.H)) input |= (long)FightInputFlags.Special;
+            if (Input.GetKey(KeyCode.T)) input |= (long)FightInputFlags.Taunt;
             return input;
         }
 
@@ -41,6 +43,7 @@ namespace FightingGame.Simulation
             if (Input.GetKey(KeyCode.Keypad1) || Input.GetKey(KeyCode.U)) input |= (long)FightInputFlags.Light;
             if (Input.GetKey(KeyCode.Keypad2) || Input.GetKey(KeyCode.I)) input |= (long)FightInputFlags.Heavy;
             if (Input.GetKey(KeyCode.Keypad3) || Input.GetKey(KeyCode.O)) input |= (long)FightInputFlags.Special;
+            if (Input.GetKey(KeyCode.Keypad0) || Input.GetKey(KeyCode.P)) input |= (long)FightInputFlags.Taunt;
             return input;
         }
 

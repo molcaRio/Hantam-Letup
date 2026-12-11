@@ -523,15 +523,17 @@ namespace FightingGame.View
             GUILayout.Label("HANTAM LETUP — COMMAND LIST & CONTROLS", _popupTitleStyle);
             GUILayout.Space(12);
             GUILayout.Label(
-                "PLAYER 1:  W/A/S/D (Move/Jump/Crouch)   |   J = Light   |   K = Heavy   |   L = Special\n" +
-                "PLAYER 2:  Arrow Keys                   |   U = Light   |   I = Heavy   |   O = Special (or Numpad 1/2/3)\n" +
-                "BLOCK:     Hold BACK away from opponent while grounded.\n\n" +
-                "SPECIAL MOTIONS & COMBO CANCELS:\n" +
+                "PLAYER 1:  W/A/S/D (Move/Jump/Crouch)   |   J = Light   |   K = High Kick   |   L = Special   |   T = Taunt\n" +
+                "PLAYER 2:  Arrow Keys                   |   U = Light   |   I = High Kick   |   O = Special   |   P = Taunt\n" +
+                "BLOCK:     Hold BACK away from opponent while grounded (Hold DOWN+BACK for Low Guard).\n\n" +
+                "SPECIAL MOTIONS, SWEEPS & COMBO CANCELS:\n" +
+                "• LOW SWEEP:      S + K  (Down + Heavy — Trips opponent into Hard Knockdown!)\n" +
+                "• DIVING HEAVY:   W + K  (Jump + Heavy — Airborne Diving Strike!)\n" +
                 "• FIREBALL:       ↓ ↘ → + Attack  (or press L)\n" +
                 "• RISING DRAGON:  → ↓ ↘ + Attack  (or W + L) — Invincible Anti-Air!\n" +
-                "• SUPER ART:      ↓ ↘ → ↓ ↘ → + Attack  (or K + L when Super Meter = 100%)\n" +
-                "• HEAVY KNOCKDOWN: Heavy Attack launches into Ground Impact → Getting Up → Idle!\n" +
-                "• CANCEL CHAIN:   Light → Heavy → Fireball / Uppercut → Super Art!",
+                "• ULTIMATE FIST:  ↓ ↘ → ↓ ↘ → + Attack  (or K + L when Super Meter = 100%)\n" +
+                "• TAUNT PROVOKE:  T (P1) / P (P2) — Provoke opponent for +40 Super Meter!\n" +
+                "• CANCEL CHAIN:   Light → High/Low Kick → Fireball / Uppercut → Ultimate!",
                 _popupBodyStyle);
 
             GUILayout.FlexibleSpace();

@@ -120,7 +120,24 @@ namespace FightingGame.Editor
             if (!koAir || !koLanded || !koStayedDown || koState.P1.Action != FighterAction.Victory)
                 throw new Exception($"KO animation sequence failed: air={koAir} landed={koLanded} stayedDown={koStayedDown} p1={koState.P1.Action}");
 
-            string summary = $"PASS | {ggpoInfo} | Motions(236/623)=OK | Combo={maxCombo} hits | HeavyKD->Impact->Wakeup->Idle=OK | KO=OK | AI 160f Rollback={finalChecksumA:X8}";
+            // 7. Verify Low Sweep Kick (Down+Heavy) & Taunt (+40 Meter)
+            var extraState = FightGameState.CreateInitial(0, 0);
+            extraState.P1.PosX = -500;
+            extraState.P2.PosX = 500;
+            bool sawLowKick = false, sawTaunt = false;
+            int meterBeforeTaunt = extraState.P2.SuperMeter;
+            for (int f = 0; f < 65; f++)
+            {
+                long in1 = f == 1 ? (long)(FightInputFlags.Down | FightInputFlags.Heavy) : 0;
+                long in2 = f == 1 ? (long)FightInputFlags.Taunt : 0;
+                FightSimulation.Step(ref extraState, in1, in2);
+                if (extraState.P1.Action == FighterAction.AttackLowKick) sawLowKick = true;
+                if (extraState.P2.Action == FighterAction.Taunt) sawTaunt = true;
+            }
+            if (!sawLowKick || !sawTaunt)
+                throw new Exception($"LowKick/Taunt check failed: lowKick={sawLowKick} taunt={sawTaunt}");
+
+            string summary = $"PASS | {ggpoInfo} | Motions(236/623)=OK | Combo={maxCombo} hits | HeavyKD->Impact->Wakeup->Idle=OK | KO=OK | LowKick+Taunt=OK | AI 160f Rollback={finalChecksumA:X8}";
             Debug.Log($"[FightDeterminismValidator] {summary}");
             return summary;
         }

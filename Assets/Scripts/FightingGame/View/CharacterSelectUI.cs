@@ -251,7 +251,7 @@ namespace FightingGame.View
             Rect movesRect = new Rect(sidePad, movesY, contentW, movesH);
             DrawRivetedFrame(movesRect, new Color(0.08f, 0.07f, 0.08f, 0.92f), new Color(0.84f, 0.56f, 0.22f, 0.95f), scale);
             GUI.Label(movesRect,
-                "Moves:  J=Light  |  K=Heavy  |  L or ↓↘→+Atk=Fireball  |  W+L or →↓↘+Atk=Uppercut (Invincible)  |  K+L or ↓↘→↓↘→+Atk=SUPER (100% Meter)  |  Light→Heavy→Special Cancel!",
+                "Moves:  J=Light  |  K=High Kick  |  S+K=Low Sweep  |  Jump+K=Dive Heavy  |  L=Fireball  |  W+L=Uppercut  |  K+L=ULTIMATE (100%)  |  T=Taunt (+Meter)",
                 _movesStyle);
 
             // 7. Bottom Footer Row: clean dark gradient band + ← MAIN MENU + PRESS ENTER TO START + ★ FIGHT! ★

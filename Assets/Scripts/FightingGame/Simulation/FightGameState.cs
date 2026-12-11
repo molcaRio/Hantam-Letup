@@ -21,7 +21,9 @@ namespace FightingGame.Simulation
         Knockdown = 12,
         Wakeup = 13,
         Knockout = 14,
-        Victory = 15
+        Victory = 15,
+        Taunt = 16,
+        AttackLowKick = 17
     }
 
     public struct FixBox
