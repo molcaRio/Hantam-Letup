@@ -82,6 +82,13 @@ namespace FightingGame.View
 
         private void BuildMainMenuStage()
         {
+            // Hide static Edit Mode preview cleanly so live waving flag + 3D interactive logo take over in Play Mode
+            var editPreview = GameObject.Find("MainMenuEditPreview");
+            if (editPreview != null)
+            {
+                editPreview.SetActive(false);
+            }
+
             if (GameObject.Find("HantamLetupStage") != null) return;
 
             var stageGo = new GameObject("HantamLetupStage");

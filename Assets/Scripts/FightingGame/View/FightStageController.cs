@@ -85,7 +85,11 @@ namespace FightingGame.View
             var existing = GameObject.Find("StageArena");
             if (existing != null)
             {
-                if (Destruction == null) Destruction = existing.GetComponent<StageDestructionController>();
+                Transform existingBg = existing.transform.Find("SchoolCourtyardBackdrop");
+                SpriteRenderer existingBgSr = existingBg != null ? existingBg.GetComponent<SpriteRenderer>() : null;
+                Destruction = existing.GetComponent<StageDestructionController>();
+                if (Destruction == null) Destruction = existing.AddComponent<StageDestructionController>();
+                Destruction.Initialize(existingBg, existingBgSr);
                 return;
             }
 

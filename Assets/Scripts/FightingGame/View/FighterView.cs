@@ -93,6 +93,14 @@ namespace FightingGame.View
         {
             if (_rigRoot != null) return;
 
+            // Remove static Edit Mode preview child cleanly when Play Mode initializes live rig
+            Transform editPreview = transform.Find("EditModePreview");
+            if (editPreview != null)
+            {
+                if (Application.isPlaying) Destroy(editPreview.gameObject);
+                else DestroyImmediate(editPreview.gameObject);
+            }
+
             _shadow = CreatePart("Shadow", null, GetCircleSprite(), new Color(0f, 0f, 0f, 0.42f), 2, out _);
 
             var rigGo = new GameObject("RigRoot");
