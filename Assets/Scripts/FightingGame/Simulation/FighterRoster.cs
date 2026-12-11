@@ -134,12 +134,12 @@ namespace FightingGame.Simulation
                 BodyHeightScale = 960
             },
 
-            // 2: TITAN - Heavy Powerhouse
+            // 2: KUMIKO - Garuda Guardian (Guru Pendidikan Pancasila)
             new FighterProfile
             {
                 Id = 2,
-                Name = "TITAN",
-                Archetype = "Heavy Powerhouse",
+                Name = "KUMIKO",
+                Archetype = "Garuda Guardian",
                 MaxHealth = 1200,
                 WalkForwardSpeed = 92,
                 WalkBackSpeed = 72,
@@ -176,12 +176,12 @@ namespace FightingGame.Simulation
                     Damage = 330, ChipDamage = 65, Hitstun = 40, Blockstun = 20, Hitstop = 14,
                     Pushback = 420, ReachX = 1550, OffsetY = 1240, HalfW = 1000, HalfH = 500
                 },
-                PrimaryColor = new Color(0.86f, 0.22f, 0.24f, 1f),
-                SecondaryColor = new Color(0.28f, 0.22f, 0.20f, 1f),
-                AccentColor = new Color(1.00f, 0.74f, 0.18f, 1f),
-                EnergyColor = new Color(1.00f, 0.45f, 0.16f, 1f),
-                BodyWidthScale = 1220,
-                BodyHeightScale = 1120
+                PrimaryColor = new Color(0.18f, 0.44f, 0.78f, 1f),
+                SecondaryColor = new Color(0.14f, 0.19f, 0.30f, 1f),
+                AccentColor = new Color(1.00f, 0.80f, 0.22f, 1f),
+                EnergyColor = new Color(1.00f, 0.78f, 0.20f, 1f),
+                BodyWidthScale = 1000,
+                BodyHeightScale = 1000
             },
 
             // 3: VOLT - Cyber Zoner

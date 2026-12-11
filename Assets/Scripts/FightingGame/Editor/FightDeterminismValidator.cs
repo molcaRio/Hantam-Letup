@@ -49,7 +49,7 @@ namespace FightingGame.Editor
             if (maxCombo < 2) throw new Exception($"Expected Light->Heavy combo >= 2 hits, got {maxCombo}");
             if (!uppercutTriggered) throw new Exception("Expected Uppercut special to trigger");
 
-            // 4. Verify 240-frame CPU vs CPU rollback determinism (Kaze vs Titan + Super Meter)
+            // 4. Verify 240-frame CPU vs CPU rollback determinism (Kaze vs Kumiko + Super Meter)
             var stateA = FightGameState.CreateInitial(1, 2, 1, 0, 0, 1000, 1000);
             NativeArray<byte> snapFrame80 = default;
             int snapChecksum80 = 0;

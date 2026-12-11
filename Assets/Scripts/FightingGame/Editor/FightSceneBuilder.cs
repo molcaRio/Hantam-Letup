@@ -90,7 +90,7 @@ namespace FightingGame.Editor
             runner.Mode = FightSessionMode.VsCPU;
             runner.CpuDifficulty = AIDifficulty.Normal;
             runner.P1CharacterId = 0; // Ryujin
-            runner.P2CharacterId = 2; // Titan
+            runner.P2CharacterId = 2; // Kumiko
             runner.AutoStartOnPlay = false;
 
             var controller = managerGo.AddComponent<FightStageController>();
