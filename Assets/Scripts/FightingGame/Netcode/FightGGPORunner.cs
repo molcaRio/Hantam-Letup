@@ -201,7 +201,7 @@ namespace FightingGame.Netcode
                     OnEventConnectionResumed,
                     OnEventDisconnectedFromPeer,
                     OnEventTimesync,
-                    "UnityGGPOFighter",
+                    "HantamLetup",
                     2,
                     LocalPort);
 
