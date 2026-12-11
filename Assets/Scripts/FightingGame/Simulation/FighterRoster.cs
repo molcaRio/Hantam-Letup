@@ -1,0 +1,244 @@
+using UnityEngine;
+
+namespace FightingGame.Simulation
+{
+    public struct FighterProfile
+    {
+        public int Id;
+        public string Name;
+        public string Archetype;
+        public int MaxHealth;
+        public int WalkForwardSpeed;
+        public int WalkBackSpeed;
+        public int JumpVelY;
+        public int JumpVelX;
+        public int ProjectileSpeed;
+        public AttackData Light;
+        public AttackData Heavy;
+        public AttackData Fireball;
+        public AttackData Uppercut;
+        public AttackData Super;
+
+        // Visual palette (used only by View layer)
+        public Color PrimaryColor;
+        public Color SecondaryColor;
+        public Color AccentColor;
+        public Color EnergyColor;
+        public int BodyWidthScale;   // 1000 = 1.0x
+        public int BodyHeightScale;  // 1000 = 1.0x
+    }
+
+    public static class FighterRoster
+    {
+        public const int COUNT = 4;
+
+        private static readonly FighterProfile[] Profiles =
+        {
+            // 0: RYUJIN - Balanced Shoto
+            new FighterProfile
+            {
+                Id = 0,
+                Name = "RYUJIN",
+                Archetype = "Balanced Shoto",
+                MaxHealth = 1000,
+                WalkForwardSpeed = 115,
+                WalkBackSpeed = 88,
+                JumpVelY = 345,
+                JumpVelX = 95,
+                ProjectileSpeed = 225,
+                Light = new AttackData
+                {
+                    Startup = 4, Active = 4, Recovery = 8,
+                    Damage = 60, ChipDamage = 8, Hitstun = 14, Blockstun = 9, Hitstop = 4,
+                    Pushback = 125, ReachX = 920, OffsetY = 1280, HalfW = 460, HalfH = 220
+                },
+                Heavy = new AttackData
+                {
+                    Startup = 9, Active = 5, Recovery = 16,
+                    Damage = 130, ChipDamage = 22, Hitstun = 22, Blockstun = 14, Hitstop = 7,
+                    Pushback = 225, ReachX = 1120, OffsetY = 1120, HalfW = 580, HalfH = 300
+                },
+                Fireball = new AttackData
+                {
+                    Startup = 11, Active = 4, Recovery = 20,
+                    Damage = 105, ChipDamage = 20, Hitstun = 20, Blockstun = 13, Hitstop = 6,
+                    Pushback = 190, ReachX = 950, OffsetY = 1150, HalfW = 340, HalfH = 250
+                },
+                Uppercut = new AttackData
+                {
+                    Startup = 4, Active = 10, Recovery = 22,
+                    Damage = 155, ChipDamage = 25, Hitstun = 28, Blockstun = 14, Hitstop = 8,
+                    Pushback = 210, ReachX = 680, OffsetY = 1550, HalfW = 480, HalfH = 620
+                },
+                Super = new AttackData
+                {
+                    Startup = 6, Active = 12, Recovery = 22,
+                    Damage = 275, ChipDamage = 55, Hitstun = 36, Blockstun = 18, Hitstop = 12,
+                    Pushback = 360, ReachX = 1450, OffsetY = 1200, HalfW = 920, HalfH = 440
+                },
+                PrimaryColor = new Color(0.20f, 0.50f, 0.96f, 1f),
+                SecondaryColor = new Color(0.92f, 0.94f, 0.98f, 1f),
+                AccentColor = new Color(0.95f, 0.22f, 0.24f, 1f),
+                EnergyColor = new Color(0.32f, 0.88f, 1.00f, 1f),
+                BodyWidthScale = 1000,
+                BodyHeightScale = 1000
+            },
+
+            // 1: KAZE - Fast Rushdown Ninja
+            new FighterProfile
+            {
+                Id = 1,
+                Name = "KAZE",
+                Archetype = "Fast Rushdown",
+                MaxHealth = 920,
+                WalkForwardSpeed = 148,
+                WalkBackSpeed = 116,
+                JumpVelY = 375,
+                JumpVelX = 122,
+                ProjectileSpeed = 275,
+                Light = new AttackData
+                {
+                    Startup = 3, Active = 3, Recovery = 7,
+                    Damage = 52, ChipDamage = 7, Hitstun = 14, Blockstun = 8, Hitstop = 3,
+                    Pushback = 105, ReachX = 880, OffsetY = 1250, HalfW = 450, HalfH = 210
+                },
+                Heavy = new AttackData
+                {
+                    Startup = 7, Active = 5, Recovery = 13,
+                    Damage = 112, ChipDamage = 18, Hitstun = 21, Blockstun = 13, Hitstop = 6,
+                    Pushback = 190, ReachX = 1060, OffsetY = 1160, HalfW = 540, HalfH = 280
+                },
+                Fireball = new AttackData
+                {
+                    Startup = 9, Active = 4, Recovery = 17,
+                    Damage = 85, ChipDamage = 16, Hitstun = 18, Blockstun = 11, Hitstop = 5,
+                    Pushback = 160, ReachX = 900, OffsetY = 1150, HalfW = 310, HalfH = 220
+                },
+                Uppercut = new AttackData
+                {
+                    Startup = 3, Active = 9, Recovery = 19,
+                    Damage = 135, ChipDamage = 20, Hitstun = 26, Blockstun = 12, Hitstop = 7,
+                    Pushback = 185, ReachX = 640, OffsetY = 1520, HalfW = 450, HalfH = 580
+                },
+                Super = new AttackData
+                {
+                    Startup = 5, Active = 12, Recovery = 19,
+                    Damage = 250, ChipDamage = 48, Hitstun = 34, Blockstun = 16, Hitstop = 11,
+                    Pushback = 310, ReachX = 1380, OffsetY = 1200, HalfW = 860, HalfH = 400
+                },
+                PrimaryColor = new Color(0.12f, 0.72f, 0.56f, 1f),
+                SecondaryColor = new Color(0.14f, 0.18f, 0.24f, 1f),
+                AccentColor = new Color(0.96f, 0.88f, 0.24f, 1f),
+                EnergyColor = new Color(0.32f, 1.00f, 0.68f, 1f),
+                BodyWidthScale = 900,
+                BodyHeightScale = 960
+            },
+
+            // 2: TITAN - Heavy Powerhouse
+            new FighterProfile
+            {
+                Id = 2,
+                Name = "TITAN",
+                Archetype = "Heavy Powerhouse",
+                MaxHealth = 1200,
+                WalkForwardSpeed = 92,
+                WalkBackSpeed = 72,
+                JumpVelY = 315,
+                JumpVelX = 78,
+                ProjectileSpeed = 190,
+                Light = new AttackData
+                {
+                    Startup = 5, Active = 5, Recovery = 9,
+                    Damage = 78, ChipDamage = 12, Hitstun = 16, Blockstun = 11, Hitstop = 5,
+                    Pushback = 155, ReachX = 1020, OffsetY = 1320, HalfW = 520, HalfH = 260
+                },
+                Heavy = new AttackData
+                {
+                    Startup = 11, Active = 6, Recovery = 18,
+                    Damage = 175, ChipDamage = 32, Hitstun = 26, Blockstun = 16, Hitstop = 9,
+                    Pushback = 290, ReachX = 1280, OffsetY = 1180, HalfW = 660, HalfH = 360
+                },
+                Fireball = new AttackData
+                {
+                    Startup = 14, Active = 4, Recovery = 22,
+                    Damage = 135, ChipDamage = 28, Hitstun = 24, Blockstun = 15, Hitstop = 7,
+                    Pushback = 240, ReachX = 1020, OffsetY = 1180, HalfW = 400, HalfH = 300
+                },
+                Uppercut = new AttackData
+                {
+                    Startup = 5, Active = 11, Recovery = 25,
+                    Damage = 190, ChipDamage = 32, Hitstun = 30, Blockstun = 16, Hitstop = 10,
+                    Pushback = 260, ReachX = 760, OffsetY = 1620, HalfW = 560, HalfH = 660
+                },
+                Super = new AttackData
+                {
+                    Startup = 7, Active = 14, Recovery = 24,
+                    Damage = 330, ChipDamage = 65, Hitstun = 40, Blockstun = 20, Hitstop = 14,
+                    Pushback = 420, ReachX = 1550, OffsetY = 1240, HalfW = 1000, HalfH = 500
+                },
+                PrimaryColor = new Color(0.86f, 0.22f, 0.24f, 1f),
+                SecondaryColor = new Color(0.28f, 0.22f, 0.20f, 1f),
+                AccentColor = new Color(1.00f, 0.74f, 0.18f, 1f),
+                EnergyColor = new Color(1.00f, 0.45f, 0.16f, 1f),
+                BodyWidthScale = 1220,
+                BodyHeightScale = 1120
+            },
+
+            // 3: VOLT - Cyber Zoner
+            new FighterProfile
+            {
+                Id = 3,
+                Name = "VOLT",
+                Archetype = "Plasma Zoner",
+                MaxHealth = 960,
+                WalkForwardSpeed = 118,
+                WalkBackSpeed = 104,
+                JumpVelY = 350,
+                JumpVelX = 102,
+                ProjectileSpeed = 305,
+                Light = new AttackData
+                {
+                    Startup = 4, Active = 4, Recovery = 8,
+                    Damage = 56, ChipDamage = 9, Hitstun = 14, Blockstun = 9, Hitstop = 4,
+                    Pushback = 135, ReachX = 980, OffsetY = 1260, HalfW = 500, HalfH = 220
+                },
+                Heavy = new AttackData
+                {
+                    Startup = 8, Active = 5, Recovery = 15,
+                    Damage = 122, ChipDamage = 22, Hitstun = 22, Blockstun = 14, Hitstop = 7,
+                    Pushback = 245, ReachX = 1220, OffsetY = 1160, HalfW = 620, HalfH = 280
+                },
+                Fireball = new AttackData
+                {
+                    Startup = 9, Active = 4, Recovery = 15,
+                    Damage = 115, ChipDamage = 24, Hitstun = 21, Blockstun = 14, Hitstop = 6,
+                    Pushback = 215, ReachX = 980, OffsetY = 1160, HalfW = 360, HalfH = 240
+                },
+                Uppercut = new AttackData
+                {
+                    Startup = 4, Active = 10, Recovery = 21,
+                    Damage = 145, ChipDamage = 24, Hitstun = 27, Blockstun = 14, Hitstop = 8,
+                    Pushback = 220, ReachX = 720, OffsetY = 1550, HalfW = 500, HalfH = 600
+                },
+                Super = new AttackData
+                {
+                    Startup = 6, Active = 14, Recovery = 20,
+                    Damage = 290, ChipDamage = 60, Hitstun = 36, Blockstun = 18, Hitstop = 12,
+                    Pushback = 380, ReachX = 1650, OffsetY = 1200, HalfW = 1100, HalfH = 420
+                },
+                PrimaryColor = new Color(0.56f, 0.24f, 0.92f, 1f),
+                SecondaryColor = new Color(0.16f, 0.14f, 0.28f, 1f),
+                AccentColor = new Color(1.00f, 0.90f, 0.22f, 1f),
+                EnergyColor = new Color(0.95f, 0.85f, 0.22f, 1f),
+                BodyWidthScale = 980,
+                BodyHeightScale = 1020
+            }
+        };
+
+        public static ref readonly FighterProfile Get(int id)
+        {
+            if (id < 0 || id >= Profiles.Length) id = 0;
+            return ref Profiles[id];
+        }
+    }
+}
