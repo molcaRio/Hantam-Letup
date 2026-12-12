@@ -184,12 +184,12 @@ namespace FightingGame.Simulation
                 BodyHeightScale = 1000
             },
 
-            // 3: VOLT - Cyber Zoner
+            // 3: VOLT - Emerald Zoner (Siswi Rohis - Spirit Tasbih Energy)
             new FighterProfile
             {
                 Id = 3,
                 Name = "VOLT",
-                Archetype = "Plasma Zoner",
+                Archetype = "Emerald Zoner",
                 MaxHealth = 960,
                 WalkForwardSpeed = 118,
                 WalkBackSpeed = 104,
@@ -226,12 +226,12 @@ namespace FightingGame.Simulation
                     Damage = 290, ChipDamage = 60, Hitstun = 36, Blockstun = 18, Hitstop = 12,
                     Pushback = 380, ReachX = 1650, OffsetY = 1200, HalfW = 1100, HalfH = 420
                 },
-                PrimaryColor = new Color(0.56f, 0.24f, 0.92f, 1f),
-                SecondaryColor = new Color(0.16f, 0.14f, 0.28f, 1f),
-                AccentColor = new Color(1.00f, 0.90f, 0.22f, 1f),
-                EnergyColor = new Color(0.95f, 0.85f, 0.22f, 1f),
-                BodyWidthScale = 980,
-                BodyHeightScale = 1020
+                PrimaryColor = new Color(0.88f, 0.92f, 0.95f, 1f),
+                SecondaryColor = new Color(0.38f, 0.48f, 0.58f, 1f),
+                AccentColor = new Color(0.18f, 0.90f, 0.52f, 1f),
+                EnergyColor = new Color(0.20f, 0.96f, 0.58f, 1f),
+                BodyWidthScale = 1000,
+                BodyHeightScale = 1000
             }
         };
 

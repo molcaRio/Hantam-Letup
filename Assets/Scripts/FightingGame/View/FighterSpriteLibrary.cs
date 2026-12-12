@@ -8,7 +8,8 @@ namespace FightingGame.View
     {
         Ryujin = 0,
         Kaze = 1,
-        Kumiko = 2
+        Kumiko = 2,
+        Volt = 3
     }
 
     public class FighterSpriteSet
@@ -36,6 +37,7 @@ namespace FightingGame.View
         private static FighterSpriteSet _ryujinSet;
         private static FighterSpriteSet _kazeSet;
         private static FighterSpriteSet _kumikoSet;
+        private static FighterSpriteSet _voltSet;
 
         public static void Reload()
         {
@@ -43,6 +45,7 @@ namespace FightingGame.View
             _ryujinSet = null;
             _kazeSet = null;
             _kumikoSet = null;
+            _voltSet = null;
             EnsureLoaded();
         }
 
@@ -95,6 +98,19 @@ namespace FightingGame.View
                 Portrait = Resources.Load<Texture2D>("Sprites/Kumiko/Kumiko_Portrait")
             };
             if (kumiko.IsValid) _kumikoSet = kumiko;
+
+            var volt = new FighterSpriteSet
+            {
+                Style = FighterSpriteStyle.Volt,
+                Idle = LoadSorted("Sprites/Volt/Volt_Idle"),
+                Light = LoadSorted("Sprites/Volt/Volt_Light"),
+                Heavy = LoadSorted("Sprites/Volt/Volt_Heavy"),
+                Block = LoadSorted("Sprites/Volt/Volt_Block"),
+                Victory = LoadSorted("Sprites/Volt/Volt_Victory"),
+                Ultimate = LoadSorted("Sprites/Volt/Volt_Ultimate"),
+                Portrait = Resources.Load<Texture2D>("Sprites/Volt/Volt_Portrait")
+            };
+            if (volt.IsValid) _voltSet = volt;
         }
 
         private static Sprite[] LoadSorted(string resourcePath)
@@ -102,9 +118,25 @@ namespace FightingGame.View
             var sprites = Resources.LoadAll<Sprite>(resourcePath);
             if (sprites != null && sprites.Length > 1)
             {
-                Array.Sort(sprites, (a, b) => string.CompareOrdinal(a.name, b.name));
+                Array.Sort(sprites, CompareSpriteNames);
             }
             return sprites;
+        }
+
+        private static int CompareSpriteNames(Sprite a, Sprite b)
+        {
+            string na = a.name, nb = b.name;
+            int ia = na.LastIndexOf('_');
+            int ib = nb.LastIndexOf('_');
+            if (ia >= 0 && ib >= 0 &&
+                int.TryParse(na.Substring(ia + 1), out int numA) &&
+                int.TryParse(nb.Substring(ib + 1), out int numB))
+            {
+                int prefixCmp = string.CompareOrdinal(na.Substring(0, ia), nb.Substring(0, ib));
+                if (prefixCmp != 0) return prefixCmp;
+                return numA.CompareTo(numB);
+            }
+            return string.CompareOrdinal(na, nb);
         }
 
         public static FighterSpriteSet GetSet(int characterId)
@@ -113,6 +145,7 @@ namespace FightingGame.View
             if (characterId == 0) return _ryujinSet;
             if (characterId == 1) return _kazeSet;
             if (characterId == 2) return _kumikoSet;
+            if (characterId == 3) return _voltSet;
             return null;
         }
 
@@ -138,7 +171,173 @@ namespace FightingGame.View
             {
                 return ResolveKumikoFrame(set, in state, in profile, out extraTiltDeg, out extraOffsetY);
             }
+            if (set.Style == FighterSpriteStyle.Volt)
+            {
+                return ResolveVoltFrame(set, in state, in profile, out extraTiltDeg, out extraOffsetY);
+            }
             return ResolveRyujinFrame(set, in state, in profile, out extraTiltDeg, out extraOffsetY);
+        }
+
+        private static Sprite ResolveVoltFrame(FighterSpriteSet set, in FighterState state, in FighterProfile profile, out float extraTiltDeg, out float extraOffsetY)
+        {
+            extraTiltDeg = 0f;
+            extraOffsetY = 0f;
+            int f = Math.Max(0, state.ActionFrame);
+
+            switch (state.Action)
+            {
+                case FighterAction.Idle:
+                    return PickLoop(set.Idle, f / 10);
+
+                case FighterAction.WalkForward:
+                {
+                    int step = (f / 6) % 4;
+                    extraTiltDeg = -3.5f;
+                    extraOffsetY = (step == 1 || step == 3) ? 0.04f : 0f;
+                    if (step == 0) return Pick(set.Light, 0, set.Idle);
+                    if (step == 1) return Pick(set.Block, 0, set.Idle);
+                    if (step == 2) return Pick(set.Heavy, 0, set.Idle);
+                    return Pick(set.Light, 3, set.Idle);
+                }
+
+                case FighterAction.WalkBack:
+                {
+                    int step = (f / 7) % 4;
+                    extraTiltDeg = 2.5f;
+                    extraOffsetY = (step == 1 || step == 3) ? 0.03f : 0f;
+                    if (step == 0) return Pick(set.Block, 0, set.Idle);
+                    if (step == 1) return Pick(set.Block, 3, set.Idle);
+                    if (step == 2) return Pick(set.Idle, 1, set.Idle);
+                    return Pick(set.Idle, 3, set.Idle);
+                }
+
+                case FighterAction.Crouch:
+                    extraOffsetY = -0.10f;
+                    return Pick(set.Block, 0, set.Idle);
+
+                case FighterAction.Jump:
+                {
+                    extraTiltDeg = state.VelY > 60 ? -7f : 3f;
+                    return state.VelY > 60 ? Pick(set.Heavy, 0, set.Idle) : Pick(set.Block, 0, set.Idle);
+                }
+
+                case FighterAction.AttackLight:
+                {
+                    // 4-frame Emerald Tasbih Energy Wave
+                    int idx = MapProgress(f, Math.Max(1, profile.Light.TotalFrames), 4);
+                    return Pick(set.Light, idx, set.Idle);
+                }
+
+                case FighterAction.AttackHeavy:
+                {
+                    // 4-frame Spinning Emerald Tasbih Strike
+                    int idx = MapProgress(f, Math.Max(1, profile.Heavy.TotalFrames), 4);
+                    return Pick(set.Heavy, idx, set.Light);
+                }
+
+                case FighterAction.AttackLowKick:
+                {
+                    // Low Sweeping Emerald Energy Arc
+                    extraTiltDeg = -9f;
+                    extraOffsetY = -0.10f;
+                    int idx = MapProgress(f, Math.Max(1, profile.Heavy.TotalFrames), 4);
+                    return Pick(set.Light, idx, set.Idle);
+                }
+
+                case FighterAction.AttackSpecial:
+                {
+                    // Emerald Tasbih Projectile Cast
+                    int idx = MapProgress(f, Math.Max(1, profile.Fireball.TotalFrames), 4);
+                    return Pick(set.Heavy, idx, set.Light);
+                }
+
+                case FighterAction.AttackUppercut:
+                {
+                    // Rising Emerald Spirit Blast (Ultimate frames 1, 2, 7, 8, 10)
+                    int step = MapProgress(f, Math.Max(1, profile.Uppercut.TotalFrames), 5);
+                    int[] seq = { 1, 2, 7, 8, 10 };
+                    return Pick(set.Ultimate, seq[step], set.Heavy);
+                }
+
+                case FighterAction.AttackSuper:
+                {
+                    // FULL 12-frame GIANT ORBITING TASBIH EMERALD CANNON!
+                    int idx = MapProgress(f, Math.Max(1, profile.Super.TotalFrames), 12);
+                    return Pick(set.Ultimate, idx, set.Heavy);
+                }
+
+                case FighterAction.Blockstun:
+                {
+                    // Full 4-frame Radiant Emerald Spirit Barrier Shield
+                    int bIdx;
+                    if (f < 2) bIdx = 0;
+                    else if (f < 5) bIdx = 1;
+                    else if (f < 11) bIdx = 2;
+                    else bIdx = 3;
+                    return Pick(set.Block, bIdx, set.Idle);
+                }
+
+                case FighterAction.Hitstun:
+                {
+                    extraTiltDeg = state.IsGrounded ? 18f : 32f;
+                    extraOffsetY = state.IsGrounded ? 0.02f : 0.10f;
+                    return Pick(set.Block, f < 5 ? 0 : 3, set.Idle);
+                }
+
+                case FighterAction.Knockdown:
+                {
+                    if (state.StunFrames == 0 || !state.IsGrounded)
+                    {
+                        extraTiltDeg = state.VelY > 25 ? 48f : 74f;
+                        extraOffsetY = 0.22f;
+                        return Pick(set.Block, 0, set.Idle);
+                    }
+                    float bounce = f < 8 ? Mathf.Sin(f * 0.45f) * 0.12f : 0f;
+                    extraTiltDeg = 88f;
+                    extraOffsetY = 0.24f + bounce;
+                    return Pick(set.Block, 0, set.Idle);
+                }
+
+                case FighterAction.Wakeup:
+                {
+                    if (f < 10) { extraOffsetY = -0.06f; return Pick(set.Block, 0, set.Idle); }
+                    return Pick(set.Idle, 0, set.Idle);
+                }
+
+                case FighterAction.Knockout:
+                {
+                    if (state.StunFrames == 0 || !state.IsGrounded)
+                    {
+                        extraTiltDeg = state.VelY > 25 ? 52f : 76f;
+                        extraOffsetY = 0.24f;
+                        return Pick(set.Block, 0, set.Idle);
+                    }
+                    float bounce = f < 10 ? Mathf.Sin(f * 0.38f) * 0.14f : 0f;
+                    extraTiltDeg = 88f;
+                    extraOffsetY = 0.22f + bounce;
+                    return Pick(set.Block, 0, set.Idle);
+                }
+
+                case FighterAction.Victory:
+                {
+                    // Full 12-frame Radiant Smiling Emerald Tasbih Victory Pose!
+                    int idx = Math.Min(11, f / 9);
+                    return Pick(set.Victory, idx, set.Idle);
+                }
+
+                case FighterAction.Taunt:
+                {
+                    // Emerald Sparkle Flourish
+                    if (f < 10) return Pick(set.Victory, 3, set.Idle);
+                    if (f < 22) return Pick(set.Victory, 5, set.Idle);
+                    if (f < 36) return Pick(set.Victory, 6, set.Idle);
+                    if (f < 48) return Pick(set.Victory, 7, set.Idle);
+                    return Pick(set.Victory, 9, set.Idle);
+                }
+
+                default:
+                    return PickLoop(set.Idle, f / 10);
+            }
         }
 
         private static Sprite ResolveKazeFrame(FighterSpriteSet set, in FighterState state, in FighterProfile profile, out float extraTiltDeg, out float extraOffsetY)
