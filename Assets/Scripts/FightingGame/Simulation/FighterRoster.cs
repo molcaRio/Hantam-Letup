@@ -84,12 +84,12 @@ namespace FightingGame.Simulation
                 BodyHeightScale = 1000
             },
 
-            // 1: KAZE - Fast Rushdown Ninja
+            // 1: KAZE - Crimson Principal (Kepala Sekolah - Red Devil Aura)
             new FighterProfile
             {
                 Id = 1,
                 Name = "KAZE",
-                Archetype = "Fast Rushdown",
+                Archetype = "Crimson Principal",
                 MaxHealth = 920,
                 WalkForwardSpeed = 148,
                 WalkBackSpeed = 116,
@@ -126,12 +126,12 @@ namespace FightingGame.Simulation
                     Damage = 250, ChipDamage = 48, Hitstun = 34, Blockstun = 16, Hitstop = 11,
                     Pushback = 310, ReachX = 1380, OffsetY = 1200, HalfW = 860, HalfH = 400
                 },
-                PrimaryColor = new Color(0.12f, 0.72f, 0.56f, 1f),
-                SecondaryColor = new Color(0.14f, 0.18f, 0.24f, 1f),
-                AccentColor = new Color(0.96f, 0.88f, 0.24f, 1f),
-                EnergyColor = new Color(0.32f, 1.00f, 0.68f, 1f),
-                BodyWidthScale = 900,
-                BodyHeightScale = 960
+                PrimaryColor = new Color(0.68f, 0.58f, 0.42f, 1f),
+                SecondaryColor = new Color(0.48f, 0.40f, 0.28f, 1f),
+                AccentColor = new Color(0.96f, 0.22f, 0.22f, 1f),
+                EnergyColor = new Color(1.00f, 0.22f, 0.20f, 1f),
+                BodyWidthScale = 1000,
+                BodyHeightScale = 1000
             },
 
             // 2: KUMIKO - Garuda Guardian (Guru Pendidikan Pancasila)

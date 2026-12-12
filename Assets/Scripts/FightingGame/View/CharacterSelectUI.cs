@@ -12,6 +12,7 @@ namespace FightingGame.View
         private Texture2D _bgTex;
         private Texture2D _logoTex;
         private Texture2D _ryujinCard;
+        private Texture2D _kazeCard;
         private Texture2D _kumikoCard;
         private Texture2D _steelPlateGrad;
         private Texture2D _goldActiveGrad;
@@ -47,6 +48,7 @@ namespace FightingGame.View
                 _bgTex = Resources.Load<Texture2D>("UI/MainMenu_BG");
                 _logoTex = Resources.Load<Texture2D>("UI/MainMenu_Logo");
                 _ryujinCard = Resources.Load<Texture2D>("UI/CharSelect_Ryujin");
+                _kazeCard = Resources.Load<Texture2D>("UI/CharSelect_Kaze");
                 _kumikoCard = Resources.Load<Texture2D>("UI/CharSelect_Kumiko");
 
                 _steelPlateGrad = MakeVertGrad(new Color(0.35f, 0.38f, 0.43f, 1f), new Color(0.18f, 0.20f, 0.24f, 1f));
@@ -390,6 +392,7 @@ namespace FightingGame.View
         {
             Texture2D card = null;
             if (charId == 0 && _ryujinCard != null) card = _ryujinCard;
+            else if (charId == 1 && _kazeCard != null) card = _kazeCard;
             else if (charId == 2 && _kumikoCard != null) card = _kumikoCard;
 
             if (card != null)

@@ -7,6 +7,7 @@ namespace FightingGame.View
     public enum FighterSpriteStyle
     {
         Ryujin = 0,
+        Kaze = 1,
         Kumiko = 2
     }
 
@@ -14,15 +15,16 @@ namespace FightingGame.View
     {
         public FighterSpriteStyle Style;
         public Sprite[] Idle;
-        public Sprite[] Light;      // Ryujin: Light Attack (6f) | Kumiko: Normal Garuda Strike (5f)
-        public Sprite[] Heavy;      // Ryujin: Heavy backup (6f) | Kumiko: Heavy Garuda Triple Slash (6f)
-        public Sprite[] Kick;       // Ryujin: High/Low Kick (6f) | Kumiko: Garuda Air Strike (6f)
-        public Sprite[] Block;      // Ryujin: Defense & Blocking (6f) | Kumiko: Defend Garuda Shield (5f)
-        public Sprite[] Hit;        // Ryujin: Hit Reaction & Fall (6f) | Kumiko: optional
-        public Sprite[] Victory;    // Ryujin: Victory Pose (6f) | Kumiko: Victory Garuda Flourish (6f)
-        public Sprite[] JumpHeavy;  // Ryujin: Jumping Heavy (6f)
-        public Sprite[] Ultimate;   // Ryujin: Charged Fist (6f) | Kumiko: Garuda Talon Strike (6f)
-        public Sprite[] Taunt;      // Ryujin: Taunt & Provoke (6f)
+        public Sprite[] Light;      // Ryujin: 6f | Kaze: 12f Normal Punch | Kumiko: 5f Garuda Strike
+        public Sprite[] Heavy;      // Ryujin: 6f | Kaze: 12f Red Shield Charge | Kumiko: 6f Garuda Triple Slash
+        public Sprite[] Kick;       // Ryujin: 6f | Kumiko: 6f Garuda Air Strike
+        public Sprite[] Block;      // Ryujin: 6f | Kumiko: 5f Garuda Shield
+        public Sprite[] Hit;        // Ryujin: 6f | Kaze: 12f Fall & Knockdown
+        public Sprite[] Victory;    // Ryujin: 6f | Kaze: 12f Victory Pose | Kumiko: 6f Victory Flourish
+        public Sprite[] JumpHeavy;  // Ryujin: 6f
+        public Sprite[] Ultimate;   // Ryujin: 6f | Kaze: 12f Red Devil Aura Punch | Kumiko: 6f Garuda Talon Strike
+        public Sprite[] Taunt;      // Ryujin: 6f
+        public Sprite[] HitFX;      // Kaze: 12f Red Impact Burst VFX
         public Texture2D Portrait;
 
         public bool IsValid => Idle != null && Idle.Length > 0;
@@ -32,12 +34,14 @@ namespace FightingGame.View
     {
         private static bool _initialized;
         private static FighterSpriteSet _ryujinSet;
+        private static FighterSpriteSet _kazeSet;
         private static FighterSpriteSet _kumikoSet;
 
         public static void Reload()
         {
             _initialized = false;
             _ryujinSet = null;
+            _kazeSet = null;
             _kumikoSet = null;
             EnsureLoaded();
         }
@@ -63,6 +67,20 @@ namespace FightingGame.View
                 Portrait = Resources.Load<Texture2D>("Sprites/Ryujin/Ryujin_Portrait")
             };
             if (ryujin.IsValid) _ryujinSet = ryujin;
+
+            var kaze = new FighterSpriteSet
+            {
+                Style = FighterSpriteStyle.Kaze,
+                Idle = LoadSorted("Sprites/Kaze/Kaze_Idle"),
+                Light = LoadSorted("Sprites/Kaze/Kaze_Light"),
+                Heavy = LoadSorted("Sprites/Kaze/Kaze_Heavy"),
+                Hit = LoadSorted("Sprites/Kaze/Kaze_Fall"),
+                Victory = LoadSorted("Sprites/Kaze/Kaze_Victory"),
+                Ultimate = LoadSorted("Sprites/Kaze/Kaze_Ultimate"),
+                HitFX = LoadSorted("Sprites/Kaze/Kaze_HitFX"),
+                Portrait = Resources.Load<Texture2D>("Sprites/Kaze/Kaze_Portrait")
+            };
+            if (kaze.IsValid) _kazeSet = kaze;
 
             var kumiko = new FighterSpriteSet
             {
@@ -93,6 +111,7 @@ namespace FightingGame.View
         {
             EnsureLoaded();
             if (characterId == 0) return _ryujinSet;
+            if (characterId == 1) return _kazeSet;
             if (characterId == 2) return _kumikoSet;
             return null;
         }
@@ -103,13 +122,194 @@ namespace FightingGame.View
             return set != null ? set.Portrait : null;
         }
 
+        public static Sprite[] GetHitVfxFrames()
+        {
+            EnsureLoaded();
+            return _kazeSet != null ? _kazeSet.HitFX : null;
+        }
+
         public static Sprite ResolveFrame(FighterSpriteSet set, in FighterState state, in FighterProfile profile, out float extraTiltDeg, out float extraOffsetY)
         {
+            if (set.Style == FighterSpriteStyle.Kaze)
+            {
+                return ResolveKazeFrame(set, in state, in profile, out extraTiltDeg, out extraOffsetY);
+            }
             if (set.Style == FighterSpriteStyle.Kumiko)
             {
                 return ResolveKumikoFrame(set, in state, in profile, out extraTiltDeg, out extraOffsetY);
             }
             return ResolveRyujinFrame(set, in state, in profile, out extraTiltDeg, out extraOffsetY);
+        }
+
+        private static Sprite ResolveKazeFrame(FighterSpriteSet set, in FighterState state, in FighterProfile profile, out float extraTiltDeg, out float extraOffsetY)
+        {
+            extraTiltDeg = 0f;
+            extraOffsetY = 0f;
+            int f = Math.Max(0, state.ActionFrame);
+
+            switch (state.Action)
+            {
+                case FighterAction.Idle:
+                    // 12-frame smooth breathing Kepala Sekolah idle stance
+                    return PickLoop(set.Idle, f / 5);
+
+                case FighterAction.WalkForward:
+                {
+                    int step = (f / 5) % 4;
+                    extraTiltDeg = -4.5f;
+                    extraOffsetY = (step == 1 || step == 3) ? 0.04f : 0f;
+                    if (step == 0) return Pick(set.Light, 3, set.Idle);
+                    if (step == 1) return Pick(set.Light, 4, set.Idle);
+                    if (step == 2) return Pick(set.Light, 8, set.Idle);
+                    return Pick(set.Light, 9, set.Idle);
+                }
+
+                case FighterAction.WalkBack:
+                {
+                    int step = (f / 6) % 4;
+                    extraTiltDeg = 3f;
+                    extraOffsetY = (step == 1 || step == 3) ? 0.03f : 0f;
+                    if (step == 0) return Pick(set.Light, 0, set.Idle);
+                    if (step == 1) return Pick(set.Light, 10, set.Idle);
+                    if (step == 2) return Pick(set.Light, 1, set.Idle);
+                    return Pick(set.Light, 11, set.Idle);
+                }
+
+                case FighterAction.Crouch:
+                    // Low power-stance crouch (Ultimate frame 1)
+                    extraOffsetY = -0.06f;
+                    return Pick(set.Ultimate, 1, set.Idle);
+
+                case FighterAction.Jump:
+                {
+                    extraTiltDeg = state.VelY > 60 ? -8f : 4f;
+                    return state.VelY > 60 ? Pick(set.Victory, 4, set.Light) : Pick(set.Light, 3, set.Idle);
+                }
+
+                case FighterAction.AttackLight:
+                {
+                    // Full 12-frame Normal Attack (Pukulan Tangan Kosong)
+                    int idx = MapProgress(f, Math.Max(1, profile.Light.TotalFrames), 12);
+                    return Pick(set.Light, idx, set.Idle);
+                }
+
+                case FighterAction.AttackHeavy:
+                {
+                    // Full 12-frame Heavy Attack (Charge Body & Red Shield Attack!)
+                    int idx = MapProgress(f, Math.Max(1, profile.Heavy.TotalFrames), 12);
+                    return Pick(set.Heavy, idx, set.Light);
+                }
+
+                case FighterAction.AttackLowKick:
+                {
+                    // Low Crimson Lunge Sweep
+                    extraTiltDeg = -10f;
+                    extraOffsetY = -0.10f;
+                    int idx = Math.Clamp(2 + MapProgress(f, Math.Max(1, profile.Heavy.TotalFrames), 8), 2, 9);
+                    return Pick(set.Heavy, idx, set.Light);
+                }
+
+                case FighterAction.AttackSpecial:
+                {
+                    // Crimson Shield Fireball Cast (Heavy frames 2..11)
+                    int idx = Math.Clamp(2 + MapProgress(f, Math.Max(1, profile.Fireball.TotalFrames), 10), 2, 11);
+                    return Pick(set.Heavy, idx, set.Light);
+                }
+
+                case FighterAction.AttackUppercut:
+                {
+                    // Rising Crimson Demon Uppercut (Ultimate frames 3..11)
+                    int idx = Math.Clamp(3 + MapProgress(f, Math.Max(1, profile.Uppercut.TotalFrames), 9), 3, 11);
+                    return Pick(set.Ultimate, idx, set.Heavy);
+                }
+
+                case FighterAction.AttackSuper:
+                {
+                    // FULL 12-frame RED DEVIL AURA PUNCH! (Peak crimson devil head at frames 6 & 7!)
+                    int idx = MapProgress(f, Math.Max(1, profile.Super.TotalFrames), 12);
+                    return Pick(set.Ultimate, idx, set.Heavy);
+                }
+
+                case FighterAction.Blockstun:
+                {
+                    // Crimson Energy Shield Guard (Heavy frames 4..7)!
+                    int bIdx = f < 4 ? 6 : (f < 8 ? 5 : 4);
+                    return Pick(set.Heavy, bIdx, set.Light);
+                }
+
+                case FighterAction.Hitstun:
+                {
+                    if (!state.IsGrounded) return Pick(set.Hit, state.VelY > 0 ? 2 : 4, set.Idle);
+                    return Pick(set.Hit, f < 5 ? 0 : 1, set.Idle);
+                }
+
+                case FighterAction.Knockdown:
+                {
+                    // Full 12-frame Fall & Knockdown: Airborne (2..5) -> Ground Impact Dust (6) -> Bounce (7..8) -> Flat (9..11)
+                    if (state.StunFrames == 0 || !state.IsGrounded)
+                    {
+                        if (state.VelY > 90) return Pick(set.Hit, 2, set.Idle);
+                        if (state.VelY > 15) return Pick(set.Hit, 3, set.Idle);
+                        if (state.VelY > -60) return Pick(set.Hit, 4, set.Idle);
+                        return Pick(set.Hit, 5, set.Idle);
+                    }
+                    if (f < 7) return Pick(set.Hit, 6, set.Idle);   // Ground impact dust cloud!
+                    if (f < 13) return Pick(set.Hit, 7, set.Idle);  // Bounce
+                    if (f < 19) return Pick(set.Hit, 8, set.Idle);
+                    return Pick(set.Hit, 10, set.Idle);
+                }
+
+                case FighterAction.Wakeup:
+                {
+                    // Smooth getting up from floor -> crouch -> combat guard
+                    if (f < 6) return Pick(set.Hit, 8, set.Idle);
+                    if (f < 12) return Pick(set.Ultimate, 1, set.Idle);
+                    return Pick(set.Light, 0, set.Idle);
+                }
+
+                case FighterAction.Knockout:
+                {
+                    // Dramatic 12-frame K.O.: Hit (1) -> Airborne Tumble (2..5) -> Ground Impact Dust (6) -> Knocked Out Flat (10..11)
+                    if (state.StunFrames == 0 || !state.IsGrounded)
+                    {
+                        if (f < 3) return Pick(set.Hit, 1, set.Idle);
+                        if (state.VelY > 75) return Pick(set.Hit, 2, set.Idle);
+                        if (state.VelY > 10) return Pick(set.Hit, 3, set.Idle);
+                        if (state.VelY > -55) return Pick(set.Hit, 4, set.Idle);
+                        return Pick(set.Hit, 5, set.Idle);
+                    }
+                    if (f < 8) return Pick(set.Hit, 6, set.Idle);
+                    if (f < 15) return Pick(set.Hit, 7, set.Idle);
+                    if (f < 22) return Pick(set.Hit, 9, set.Idle);
+                    return Pick(set.Hit, 11, set.Idle);
+                }
+
+                case FighterAction.Victory:
+                {
+                    // Full 12-frame Kepala Sekolah Victory Pose!
+                    int idx = Math.Min(11, f / 9);
+                    return Pick(set.Victory, idx, set.Idle);
+                }
+
+                case FighterAction.Taunt:
+                {
+                    // Kepala Sekolah Crimson Aura Flex & Smug Fist Pump!
+                    if (f < 10) return Pick(set.Ultimate, 1, set.Victory);
+                    if (f < 24) return Pick(set.Ultimate, 2, set.Victory);
+                    if (f < 38) return Pick(set.Victory, 5, set.Idle);
+                    return Pick(set.Victory, 9, set.Idle);
+                }
+
+                default:
+                    return PickLoop(set.Idle, f / 5);
+            }
+        }
+
+        private static int MapProgress(int frame, int totalFrames, int frameCount)
+        {
+            if (totalFrames <= 1) return 0;
+            int idx = (frame * frameCount) / totalFrames;
+            return Math.Clamp(idx, 0, frameCount - 1);
         }
 
         private static Sprite ResolveKumikoFrame(FighterSpriteSet set, in FighterState state, in FighterProfile profile, out float extraTiltDeg, out float extraOffsetY)
@@ -121,7 +321,6 @@ namespace FightingGame.View
             switch (state.Action)
             {
                 case FighterAction.Idle:
-                    // 07_Idle_Sheet: Neutral -> Breath In -> Adjust Glasses -> Breath Out -> Weight Shift -> Return
                     return PickLoop(set.Idle, f / 9);
 
                 case FighterAction.WalkForward:
@@ -147,12 +346,10 @@ namespace FightingGame.View
                 }
 
                 case FighterAction.Crouch:
-                    // 06_Kick_Sheet frame 5 (Impact & Landing kneeling pose)
                     return Pick(set.Kick, 4, set.Idle);
 
                 case FighterAction.Jump:
                 {
-                    // 06_Kick_Sheet: Summon & Leap (idx 1) -> Garuda Ride (idx 2)!
                     if (state.VelY > 70) return Pick(set.Kick, 1, set.Idle);
                     return Pick(set.Kick, 2, set.Idle);
                 }
@@ -161,10 +358,9 @@ namespace FightingGame.View
                 {
                     if (!state.IsGrounded)
                     {
-                        int airIdx = f < profile.Light.Startup ? 2 : 3; // Garuda Ride -> Aerial Kick
+                        int airIdx = f < profile.Light.Startup ? 2 : 3;
                         return Pick(set.Kick, airIdx, set.Light);
                     }
-                    // 03_Normal_Attack_Sheet_Garuda_Strike (5 frames: 0 Idle, 1 Wind-up, 2 Garuda Strike, 3 Follow-through, 4 Recovery)
                     int idx;
                     if (f < 2) idx = 0;
                     else if (f < profile.Light.Startup) idx = 1;
@@ -178,7 +374,6 @@ namespace FightingGame.View
                 {
                     if (!state.IsGrounded)
                     {
-                        // 06_Kick_Sheet: Garuda Air Strike!
                         int aIdx;
                         if (f < profile.Heavy.Startup / 2) aIdx = 1;
                         else if (f < profile.Heavy.Startup) aIdx = 2;
@@ -186,7 +381,6 @@ namespace FightingGame.View
                         else aIdx = 4;
                         return Pick(set.Kick, aIdx, set.Heavy);
                     }
-                    // 05_Heavy_Attack_Sheet_Garuda_Triple_Slash (6 frames: 0 Idle, 1 Charge, 2 Slash 1, 3 Slash 2, 4 Slash 3, 5 Recovery)
                     int hIdx;
                     if (f < 3) hIdx = 0;
                     else if (f < profile.Heavy.Startup) hIdx = 1;
@@ -199,7 +393,6 @@ namespace FightingGame.View
 
                 case FighterAction.AttackLowKick:
                 {
-                    // Low Garuda Sweep: Impact & Landing crouch prep (4) -> Low Aerial Kick (3) -> Ground Crash (4) -> Recovery (5)
                     int kIdx;
                     if (f < profile.Heavy.Startup) { kIdx = 4; }
                     else if (f < profile.Heavy.Startup + profile.Heavy.Active + 4) { kIdx = 3; extraTiltDeg = -10f; extraOffsetY = -0.10f; }
@@ -210,7 +403,6 @@ namespace FightingGame.View
 
                 case FighterAction.AttackSpecial:
                 {
-                    // Garuda Strike Fireball cast (03_Normal_Attack_Sheet_Garuda_Strike)
                     int sIdx;
                     if (f < profile.Fireball.Startup / 2) sIdx = 1;
                     else if (f < profile.Fireball.Startup + 6) sIdx = 2;
@@ -221,7 +413,6 @@ namespace FightingGame.View
 
                 case FighterAction.AttackUppercut:
                 {
-                    // Garuda Air Strike Rising Anti-Air (06_Kick_Sheet: Summon & Leap -> Garuda Ride -> Aerial Kick -> Landing -> Recovery)
                     int uIdx;
                     if (f < profile.Uppercut.Startup) uIdx = 1;
                     else if (f < profile.Uppercut.Startup + 6) uIdx = 2;
@@ -233,7 +424,6 @@ namespace FightingGame.View
 
                 case FighterAction.AttackSuper:
                 {
-                    // 09_Ultimate_Sheet_Garuda_Talon_Strike (6 frames: 0 Cast, 1 Portal, 2 Left Claw, 3 Right Claw, 4 Dual Talon Crush, 5 Recovery)
                     int uIdx;
                     if (f < Math.Max(3, profile.Super.Startup / 2)) uIdx = 0;
                     else if (f < profile.Super.Startup + 2) uIdx = 1;
@@ -246,7 +436,6 @@ namespace FightingGame.View
 
                 case FighterAction.Blockstun:
                 {
-                    // 04_Defend_Sheet_Garuda_Shield (5 frames: 0 Idle, 1 Anticipation, 2 Garuda Shield Guard, 3 Dissipate, 4 Recovery)
                     int bIdx;
                     if (f < 2) bIdx = 1;
                     else if (f < 10) bIdx = 2;
@@ -270,7 +459,6 @@ namespace FightingGame.View
                         extraOffsetY = 0.22f;
                         return Pick(set.Light, 1, set.Idle);
                     }
-                    // Ground Impact bounce -> Knocked Down flat on floor
                     float bounce = f < 8 ? Mathf.Sin(f * 0.45f) * 0.12f : 0f;
                     extraTiltDeg = 88f;
                     extraOffsetY = 0.24f + bounce;
@@ -279,7 +467,6 @@ namespace FightingGame.View
 
                 case FighterAction.Wakeup:
                 {
-                    // Kneeling hand-on-ground push-up (06_Kick_Sheet frame 5!) -> Stand into Idle
                     if (f < 12) return Pick(set.Kick, 4, set.Idle);
                     return Pick(set.Idle, 0, set.Idle);
                 }
@@ -300,7 +487,6 @@ namespace FightingGame.View
 
                 case FighterAction.Victory:
                 {
-                    // 08_Victory_Sheet: 0 Calm -> 1 Raise Book -> 2 Garuda Flourish -> 3 Victory Pose -> 4 Proud Nod -> 5 Hold
                     int vIdx;
                     if (f < 16) vIdx = 0;
                     else if (f < 34) vIdx = 1;
@@ -313,7 +499,6 @@ namespace FightingGame.View
 
                 case FighterAction.Taunt:
                 {
-                    // Teacher Provoke: Adjust Glasses (Idle 2) -> Raise Book (Victory 1) -> Garuda Flourish (Victory 2) -> Proud Nod (Victory 4)
                     if (f < 14) return Pick(set.Idle, 2, set.Idle);
                     if (f < 28) return Pick(set.Victory, 1, set.Idle);
                     if (f < 42) return Pick(set.Victory, 2, set.Idle);

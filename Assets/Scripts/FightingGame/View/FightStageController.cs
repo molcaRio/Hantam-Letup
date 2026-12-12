@@ -234,6 +234,7 @@ namespace FightingGame.View
                 if (s.HitSparkBlocked == 3)
                 {
                     // Ground impact dust ring!
+                    _hitSparkSr.sprite = FighterView.GetCircleSprite();
                     float dustW = 1.85f * (0.7f + progress * 0.8f);
                     float dustH = 0.58f * (0.8f + progress * 0.4f);
                     _hitSpark.localScale = new Vector3(dustW, dustH, 1f);
@@ -241,13 +242,26 @@ namespace FightingGame.View
                 }
                 else
                 {
-                    float baseSize = s.HitSparkBlocked == 2 ? 2.4f : 1.15f;
-                    float size = baseSize * (0.65f + progress * 0.9f);
-                    _hitSpark.localScale = new Vector3(size, size, 1f);
-                    Color sparkCol = s.HitSparkBlocked == 1
-                        ? new Color(0.35f, 0.85f, 1f, 0.85f)
-                        : (s.HitSparkBlocked == 2 ? new Color(1f, 0.92f, 0.25f, 0.95f) : new Color(1f, 0.55f, 0.15f, 0.9f));
-                    _hitSparkSr.color = sparkCol;
+                    Sprite[] vfxFrames = (s.HitSparkBlocked != 1) ? FighterSpriteLibrary.GetHitVfxFrames() : null;
+                    if (vfxFrames != null && vfxFrames.Length > 0)
+                    {
+                        int vIdx = Mathf.Clamp(Mathf.FloorToInt(progress * vfxFrames.Length), 0, vfxFrames.Length - 1);
+                        _hitSparkSr.sprite = vfxFrames[vIdx];
+                        float vScale = s.HitSparkBlocked == 2 ? 1.85f : 1.15f;
+                        _hitSpark.localScale = new Vector3(vScale, vScale, 1f);
+                        _hitSparkSr.color = Color.white;
+                    }
+                    else
+                    {
+                        _hitSparkSr.sprite = FighterView.GetCircleSprite();
+                        float baseSize = s.HitSparkBlocked == 2 ? 2.4f : 1.15f;
+                        float size = baseSize * (0.65f + progress * 0.9f);
+                        _hitSpark.localScale = new Vector3(size, size, 1f);
+                        Color sparkCol = s.HitSparkBlocked == 1
+                            ? new Color(0.35f, 0.85f, 1f, 0.85f)
+                            : (s.HitSparkBlocked == 2 ? new Color(1f, 0.92f, 0.25f, 0.95f) : new Color(1f, 0.55f, 0.15f, 0.9f));
+                        _hitSparkSr.color = sparkCol;
+                    }
                 }
             }
 
