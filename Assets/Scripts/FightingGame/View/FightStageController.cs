@@ -17,6 +17,8 @@ namespace FightingGame.View
         public StageDestructionController Destruction;
         public bool ShowHitboxes = false;
         public bool InCharacterSelect = true;
+        public bool IsPaused { get; private set; }
+        public PauseMenuUI PauseMenu => _pauseMenuUI;
 
         private int _p1Pick = 0;
         private int _p2Pick = 2;
@@ -34,6 +36,7 @@ namespace FightingGame.View
 
         private Texture2D _whiteTex;
         private readonly CharacterSelectUI _charSelectUI = new CharacterSelectUI();
+        private readonly PauseMenuUI _pauseMenuUI = new PauseMenuUI();
         private GUIStyle _headerStyle;
         private GUIStyle _rightHeaderStyle;
         private GUIStyle _timerStyle;
@@ -172,8 +175,23 @@ namespace FightingGame.View
             sr.sortingOrder = order;
         }
 
+        public void PauseGame(int defaultSelection = 6)
+        {
+            if (InCharacterSelect) return;
+            IsPaused = true;
+            if (Runner != null) Runner.IsPaused = true;
+            _pauseMenuUI.Open(defaultSelection);
+        }
+
+        public void ResumeGame()
+        {
+            IsPaused = false;
+            if (Runner != null) Runner.IsPaused = false;
+        }
+
         public void LaunchMatchFromSelect()
         {
+            ResumeGame();
             InCharacterSelect = false;
             _p1TrailRatio = 1f;
             _p2TrailRatio = 1f;
@@ -204,6 +222,7 @@ namespace FightingGame.View
 
         public void OpenCharacterSelect()
         {
+            ResumeGame();
             Runner.StopSession();
             InCharacterSelect = true;
             if (Destruction != null) Destruction.ResetDestruction();
@@ -212,8 +231,23 @@ namespace FightingGame.View
 
         public void ReturnToMainMenu()
         {
+            ResumeGame();
             if (Runner != null) Runner.StopSession();
             SceneManager.LoadScene("MainMenuScene");
+        }
+
+        private void OnDestroy()
+        {
+            if (Runner != null) Runner.IsPaused = false;
+        }
+
+        private void Update()
+        {
+            // Press ESC during an active match to open the Pause Menu (PauseMenuUI handles ESC while open)
+            if (!InCharacterSelect && !IsPaused && Input.GetKeyDown(KeyCode.Escape))
+            {
+                PauseGame();
+            }
         }
 
         private void LateUpdate()
@@ -265,20 +299,23 @@ namespace FightingGame.View
                 }
             }
 
-            // Smooth HP damage trail
-            float p1Target = Mathf.Clamp01(s.P1.Health / (float)Mathf.Max(1, s.P1.MaxHealth));
-            float p2Target = Mathf.Clamp01(s.P2.Health / (float)Mathf.Max(1, s.P2.MaxHealth));
-            _p1TrailRatio = p1Target > _p1TrailRatio ? p1Target : Mathf.MoveTowards(_p1TrailRatio, p1Target, Time.deltaTime * 0.55f);
-            _p2TrailRatio = p2Target > _p2TrailRatio ? p2Target : Mathf.MoveTowards(_p2TrailRatio, p2Target, Time.deltaTime * 0.55f);
+            // Smooth HP damage trail (freezes while paused)
+            if (!IsPaused)
+            {
+                float p1Target = Mathf.Clamp01(s.P1.Health / (float)Mathf.Max(1, s.P1.MaxHealth));
+                float p2Target = Mathf.Clamp01(s.P2.Health / (float)Mathf.Max(1, s.P2.MaxHealth));
+                _p1TrailRatio = p1Target > _p1TrailRatio ? p1Target : Mathf.MoveTowards(_p1TrailRatio, p1Target, Time.deltaTime * 0.55f);
+                _p2TrailRatio = p2Target > _p2TrailRatio ? p2Target : Mathf.MoveTowards(_p2TrailRatio, p2Target, Time.deltaTime * 0.55f);
+            }
 
-            // Observe state for Ultimate Attack environmental destruction FX
-            if (Destruction != null && !InCharacterSelect)
+            // Observe state for Ultimate Attack environmental destruction FX (freezes while paused)
+            if (Destruction != null && !InCharacterSelect && !IsPaused)
             {
                 Destruction.ObserveState(in s, Time.deltaTime);
             }
 
-            // Dynamic fighting camera + hitstop & Ultimate destruction shake
-            if (MainCam != null)
+            // Dynamic fighting camera + hitstop & Ultimate destruction shake (freezes while paused)
+            if (MainCam != null && !IsPaused)
             {
                 float p1x = s.P1.PosX * INV_SCALE;
                 float p2x = s.P2.PosX * INV_SCALE;
@@ -341,6 +378,39 @@ namespace FightingGame.View
             }
 
             DrawMatchHUD();
+
+            if (IsPaused)
+            {
+                bool destEnabled = Destruction == null || Destruction.EffectsEnabled;
+                PauseMenuAction pauseAction = _pauseMenuUI.Draw(
+                    Runner.State,
+                    Runner.Mode,
+                    ref _cpuDiffIndex,
+                    ref ShowHitboxes,
+                    ref destEnabled);
+
+                Runner.CpuDifficulty = (AIDifficulty)_cpuDiffIndex;
+                if (Destruction != null) Destruction.EffectsEnabled = destEnabled;
+
+                if (pauseAction == PauseMenuAction.Resume)
+                {
+                    ResumeGame();
+                }
+                else if (pauseAction == PauseMenuAction.RestartMatch)
+                {
+                    ResumeGame();
+                    if (Destruction != null) Destruction.ResetDestruction();
+                    Runner.ResetMatch();
+                }
+                else if (pauseAction == PauseMenuAction.CharacterSelect)
+                {
+                    OpenCharacterSelect();
+                }
+                else if (pauseAction == PauseMenuAction.ReturnToMainMenu)
+                {
+                    ReturnToMainMenu();
+                }
+            }
         }
 
         private void DrawCharacterSelectOverlay()
@@ -387,7 +457,7 @@ namespace FightingGame.View
             float timerW = 88f;
             float barW = Mathf.Max(140f, (w - margin * 2f - timerW - 24f) * 0.5f);
             float barH = 26f;
-            float topY = 16f;
+            float topY = IsPaused ? (56f * Mathf.Min(w / 1280f, Screen.height / 720f)) : 16f;
 
             // P1 Portrait + HP Bar + Damage Trail
             Texture2D p1Port = FighterSpriteLibrary.GetPortrait(s.P1.CharacterId);
@@ -479,7 +549,9 @@ namespace FightingGame.View
                 GUI.Label(new Rect(0, Screen.height * 0.34f, w, 64), msg, _bannerStyle);
             }
 
-            // Bottom Control & Telemetry Footer
+            // Bottom Control & Telemetry Footer (hidden while Pause Menu's bottom description bar is shown)
+            if (IsPaused) return;
+
             float panelH = 68f;
             Rect footer = new Rect(14, Screen.height - panelH - 10, w - 28, panelH);
             DrawRect(footer, new Color(0.05f, 0.07f, 0.12f, 0.86f));
@@ -490,12 +562,17 @@ namespace FightingGame.View
             GUILayout.EndHorizontal();
 
             GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Pause (Esc)", GUILayout.Width(88))) PauseGame();
             if (GUILayout.Button("Main Menu", GUILayout.Width(86))) ReturnToMainMenu();
             if (GUILayout.Button("Char Select", GUILayout.Width(90))) OpenCharacterSelect();
-            if (GUILayout.Button("Restart", GUILayout.Width(68))) Runner.ResetMatch();
+            if (GUILayout.Button("Restart", GUILayout.Width(68)))
+            {
+                if (Destruction != null) Destruction.ResetDestruction();
+                Runner.ResetMatch();
+            }
             ShowHitboxes = GUILayout.Toggle(ShowHitboxes, " Hitboxes", GUILayout.Width(82));
             GUILayout.FlexibleSpace();
-            GUILayout.Label("P1: WASD + J(Light)/K(Heavy)/L(Fireball) | W+L or →↓↘(Uppercut) | K+L(Super) | Cancel: J→K→L/Super", _labelStyle);
+            GUILayout.Label("P1: WASD + J(Light)/K(Heavy)/L(Fireball) | W+L or →↓↘(Uppercut) | K+L(Super) | ESC=Pause", _labelStyle);
             GUILayout.EndHorizontal();
             GUILayout.EndArea();
         }

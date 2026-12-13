@@ -47,6 +47,7 @@ namespace FightingGame.Netcode
         public bool SyncTestDesyncDetected { get; private set; }
         public string PluginVersionText { get; private set; } = "Checking...";
         public bool IsSessionActive => _sessionActive;
+        public bool IsPaused { get; set; }
 
         private FightGameState _state;
         private float _accumulator;
@@ -293,6 +294,12 @@ namespace FightingGame.Netcode
         {
             if (!_sessionActive) return;
 
+            if (IsPaused && Mode != FightSessionMode.GGPOOnline)
+            {
+                _accumulator = 0f;
+                return;
+            }
+
             if (Mode == FightSessionMode.GGPOOnline && GGPO.Session.IsStarted())
             {
                 GGPO.Session.Idle(0);
@@ -352,7 +359,7 @@ namespace FightingGame.Netcode
 
             if (!GGPO.Session.IsStarted() || _localPlayerHandle == GGPO.INVALID_HANDLE) return;
 
-            long localInput = FightInputReader.ReadPlayer1Input();
+            long localInput = IsPaused ? 0 : FightInputReader.ReadPlayer1Input();
             int addResult = GGPO.Session.AddLocalInput(_localPlayerHandle, localInput);
             if (!GGPO.SUCCEEDED(addResult)) return;
 

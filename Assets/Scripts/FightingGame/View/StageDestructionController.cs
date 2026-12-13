@@ -13,6 +13,7 @@ namespace FightingGame.View
     public class StageDestructionController : MonoBehaviour
     {
         private const float INV_SCALE = 1f / FightGameState.FIXED_SCALE;
+        public bool EffectsEnabled = true;
 
         private enum DebrisKind
         {
@@ -226,7 +227,7 @@ namespace FightingGame.View
 
             // 1. Detect Ultimate Activation (SuperFlash start) -> pre-impact tremor + wind gust!
             bool superFlashNow = state.SuperFlashFrames > 0;
-            if (superFlashNow && !_lastSuperFlashActive)
+            if (EffectsEnabled && superFlashNow && !_lastSuperFlashActive)
             {
                 FighterState owner = state.SuperFlashOwner == 1 ? state.P2 : state.P1;
                 ref readonly var prof = ref FighterRoster.Get(owner.CharacterId);
@@ -238,7 +239,7 @@ namespace FightingGame.View
             if (state.P1.Action == FighterAction.AttackSuper)
             {
                 ref readonly var prof1 = ref FighterRoster.Get(state.P1.CharacterId);
-                if (!_p1SuperImpacted && state.P1.ActionFrame >= prof1.Super.Startup + 2)
+                if (EffectsEnabled && !_p1SuperImpacted && state.P1.ActionFrame >= prof1.Super.Startup + 2)
                 {
                     _p1SuperImpacted = true;
                     float ix = (state.P1.PosX + state.P1.Facing * prof1.Super.ReachX) * INV_SCALE;
@@ -255,7 +256,7 @@ namespace FightingGame.View
             if (state.P2.Action == FighterAction.AttackSuper)
             {
                 ref readonly var prof2 = ref FighterRoster.Get(state.P2.CharacterId);
-                if (!_p2SuperImpacted && state.P2.ActionFrame >= prof2.Super.Startup + 2)
+                if (EffectsEnabled && !_p2SuperImpacted && state.P2.ActionFrame >= prof2.Super.Startup + 2)
                 {
                     _p2SuperImpacted = true;
                     float ix = (state.P2.PosX + state.P2.Facing * prof2.Super.ReachX) * INV_SCALE;
