@@ -9,21 +9,25 @@ namespace FightingGame.View
         Ryujin = 0,
         Kaze = 1,
         Kumiko = 2,
-        Volt = 3
+        Volt = 3,
+        Sigma = 4,
+        Gizmo = 5
     }
 
     public class FighterSpriteSet
     {
         public FighterSpriteStyle Style;
         public Sprite[] Idle;
-        public Sprite[] Light;      // Ryujin: 6f | Kaze: 12f Normal Punch | Kumiko: 5f Garuda Strike
-        public Sprite[] Heavy;      // Ryujin: 6f | Kaze: 12f Red Shield Charge | Kumiko: 6f Garuda Triple Slash
-        public Sprite[] Kick;       // Ryujin: 6f | Kumiko: 6f Garuda Air Strike
-        public Sprite[] Block;      // Ryujin: 6f | Kumiko: 5f Garuda Shield
-        public Sprite[] Hit;        // Ryujin: 6f | Kaze: 12f Fall & Knockdown
-        public Sprite[] Victory;    // Ryujin: 6f | Kaze: 12f Victory Pose | Kumiko: 6f Victory Flourish
+        public Sprite[] Light;      // Ryujin: 6f | Kaze: 12f | Kumiko: 5f | Volt: 4f | Sigma: 6f Ruler Strike | Gizmo: 4f Set-Square
+        public Sprite[] Heavy;      // Ryujin: 6f | Kaze: 12f | Kumiko: 6f | Volt: 4f | Sigma: 6f Overhead Slam | Gizmo: 4f Long Ruler
+        public Sprite[] Kick;       // Ryujin: 6f | Kumiko: 6f | Sigma: 6f High & Low Kicks
+        public Sprite[] Block;      // Ryujin: 6f | Kumiko: 5f | Volt: 4f | Gizmo: 4f Guard
+        public Sprite[] Special;    // Gizmo: 4f Giant Compass / Jangka Thrust
+        public Sprite[] Hit;        // Ryujin: 6f | Kaze: 12f | Sigma: 6f Being Hit
+        public Sprite[] Knockdown;  // Sigma: 6f Full Knockdown + Ground Impact + Getting Up
+        public Sprite[] Victory;    // Ryujin: 6f | Kaze: 12f | Kumiko: 6f | Volt: 12f | Sigma: 6f Victory Pose
         public Sprite[] JumpHeavy;  // Ryujin: 6f
-        public Sprite[] Ultimate;   // Ryujin: 6f | Kaze: 12f Red Devil Aura Punch | Kumiko: 6f Garuda Talon Strike
+        public Sprite[] Ultimate;   // Ryujin: 6f | Kaze: 12f | Kumiko: 6f | Volt: 12f | Sigma: 6f Math Overload | Gizmo: 4f Stationery Barrage
         public Sprite[] Taunt;      // Ryujin: 6f
         public Sprite[] HitFX;      // Kaze: 12f Red Impact Burst VFX
         public Texture2D Portrait;
@@ -38,6 +42,8 @@ namespace FightingGame.View
         private static FighterSpriteSet _kazeSet;
         private static FighterSpriteSet _kumikoSet;
         private static FighterSpriteSet _voltSet;
+        private static FighterSpriteSet _sigmaSet;
+        private static FighterSpriteSet _gizmoSet;
 
         public static void Reload()
         {
@@ -46,6 +52,8 @@ namespace FightingGame.View
             _kazeSet = null;
             _kumikoSet = null;
             _voltSet = null;
+            _sigmaSet = null;
+            _gizmoSet = null;
             EnsureLoaded();
         }
 
@@ -111,6 +119,34 @@ namespace FightingGame.View
                 Portrait = Resources.Load<Texture2D>("Sprites/Volt/Volt_Portrait")
             };
             if (volt.IsValid) _voltSet = volt;
+
+            var sigma = new FighterSpriteSet
+            {
+                Style = FighterSpriteStyle.Sigma,
+                Idle = LoadSorted("Sprites/Sigma/Sigma_Idle"),
+                Light = LoadSorted("Sprites/Sigma/Sigma_Light"),
+                Heavy = LoadSorted("Sprites/Sigma/Sigma_Heavy"),
+                Kick = LoadSorted("Sprites/Sigma/Sigma_Kick"),
+                Hit = LoadSorted("Sprites/Sigma/Sigma_Hit"),
+                Knockdown = LoadSorted("Sprites/Sigma/Sigma_Knockdown"),
+                Victory = LoadSorted("Sprites/Sigma/Sigma_Victory"),
+                Ultimate = LoadSorted("Sprites/Sigma/Sigma_Ultimate"),
+                Portrait = Resources.Load<Texture2D>("Sprites/Sigma/Sigma_Portrait")
+            };
+            if (sigma.IsValid) _sigmaSet = sigma;
+
+            var gizmo = new FighterSpriteSet
+            {
+                Style = FighterSpriteStyle.Gizmo,
+                Idle = LoadSorted("Sprites/Gizmo/Gizmo_Idle"),
+                Light = LoadSorted("Sprites/Gizmo/Gizmo_Light"),
+                Block = LoadSorted("Sprites/Gizmo/Gizmo_Block"),
+                Heavy = LoadSorted("Sprites/Gizmo/Gizmo_Heavy"),
+                Special = LoadSorted("Sprites/Gizmo/Gizmo_Special"),
+                Ultimate = LoadSorted("Sprites/Gizmo/Gizmo_Ultimate"),
+                Portrait = Resources.Load<Texture2D>("Sprites/Gizmo/Gizmo_Portrait")
+            };
+            if (gizmo.IsValid) _gizmoSet = gizmo;
         }
 
         private static Sprite[] LoadSorted(string resourcePath)
@@ -146,6 +182,8 @@ namespace FightingGame.View
             if (characterId == 1) return _kazeSet;
             if (characterId == 2) return _kumikoSet;
             if (characterId == 3) return _voltSet;
+            if (characterId == 4) return _sigmaSet;
+            if (characterId == 5) return _gizmoSet;
             return null;
         }
 
@@ -175,7 +213,337 @@ namespace FightingGame.View
             {
                 return ResolveVoltFrame(set, in state, in profile, out extraTiltDeg, out extraOffsetY);
             }
+            if (set.Style == FighterSpriteStyle.Sigma)
+            {
+                return ResolveSigmaFrame(set, in state, in profile, out extraTiltDeg, out extraOffsetY);
+            }
+            if (set.Style == FighterSpriteStyle.Gizmo)
+            {
+                return ResolveGizmoFrame(set, in state, in profile, out extraTiltDeg, out extraOffsetY);
+            }
             return ResolveRyujinFrame(set, in state, in profile, out extraTiltDeg, out extraOffsetY);
+        }
+
+        private static Sprite ResolveSigmaFrame(FighterSpriteSet set, in FighterState state, in FighterProfile profile, out float extraTiltDeg, out float extraOffsetY)
+        {
+            extraTiltDeg = 0f;
+            extraOffsetY = 0f;
+            int f = Math.Max(0, state.ActionFrame);
+
+            switch (state.Action)
+            {
+                case FighterAction.Idle:
+                    return PickLoop(set.Idle, f / 8);
+
+                case FighterAction.WalkForward:
+                {
+                    int step = (f / 6) % 4;
+                    extraTiltDeg = -3.5f;
+                    extraOffsetY = (step == 1 || step == 3) ? 0.04f : 0f;
+                    if (step == 0) return Pick(set.Light, 0, set.Idle);
+                    if (step == 1) return Pick(set.Light, 1, set.Idle);
+                    if (step == 2) return Pick(set.Kick, 2, set.Idle);
+                    return Pick(set.Idle, 3, set.Idle);
+                }
+
+                case FighterAction.WalkBack:
+                {
+                    int step = (f / 7) % 4;
+                    extraTiltDeg = 2.5f;
+                    extraOffsetY = (step == 1 || step == 3) ? 0.03f : 0f;
+                    if (step == 0) return Pick(set.Light, 5, set.Idle);
+                    if (step == 1) return Pick(set.Idle, 4, set.Idle);
+                    if (step == 2) return Pick(set.Kick, 5, set.Idle);
+                    return Pick(set.Idle, 1, set.Idle);
+                }
+
+                case FighterAction.Crouch:
+                    return Pick(set.Kick, 3, set.Idle);
+
+                case FighterAction.Jump:
+                {
+                    extraTiltDeg = state.VelY > 60 ? -7f : 4f;
+                    return state.VelY > 60 ? Pick(set.Kick, 0, set.Idle) : Pick(set.Light, 1, set.Idle);
+                }
+
+                case FighterAction.AttackLight:
+                {
+                    // Full 6-frame Wooden Ruler Strike
+                    int idx = MapProgress(f, Math.Max(1, profile.Light.TotalFrames), 6);
+                    return Pick(set.Light, idx, set.Idle);
+                }
+
+                case FighterAction.AttackHeavy:
+                {
+                    if (!state.IsGrounded)
+                    {
+                        int aIdx = f < profile.Heavy.Startup ? 0 : (f < profile.Heavy.Startup + profile.Heavy.Active + 3 ? 1 : 2);
+                        return Pick(set.Kick, aIdx, set.Heavy);
+                    }
+                    // Full 6-frame Two-Handed Overhead Ruler Slam!
+                    int idx = MapProgress(f, Math.Max(1, profile.Heavy.TotalFrames), 6);
+                    return Pick(set.Heavy, idx, set.Light);
+                }
+
+                case FighterAction.AttackLowKick:
+                {
+                    // Dedicated Low Kick Sweep (Kick frames 3 -> 4 -> 5)
+                    int kIdx;
+                    if (f < profile.Heavy.Startup) kIdx = 3;
+                    else if (f < profile.Heavy.Startup + profile.Heavy.Active + 5) kIdx = 4;
+                    else kIdx = 5;
+                    return Pick(set.Kick, kIdx, set.Heavy);
+                }
+
+                case FighterAction.AttackSpecial:
+                {
+                    // Formula Barrage Projectile Cast (Ultimate frames 0 -> 2 -> 3 -> 5)
+                    int step = MapProgress(f, Math.Max(1, profile.Fireball.TotalFrames), 4);
+                    int[] seq = { 0, 2, 3, 5 };
+                    return Pick(set.Ultimate, seq[step], set.Light);
+                }
+
+                case FighterAction.AttackUppercut:
+                {
+                    // Rising High Kick Anti-Air (Kick frames 0 -> 1 -> 2 -> 5)
+                    int uIdx;
+                    if (f < profile.Uppercut.Startup) uIdx = 0;
+                    else if (f < profile.Uppercut.Startup + profile.Uppercut.Active + 2) uIdx = 1;
+                    else if (f < profile.Uppercut.TotalFrames - 5) uIdx = 2;
+                    else uIdx = 5;
+                    return Pick(set.Kick, uIdx, set.Heavy);
+                }
+
+                case FighterAction.AttackSuper:
+                {
+                    // FULL 6-frame MATHEMATICAL OVERLOAD! (Charge -> Equation Ring -> Formula Beam -> 3x Barrage -> Detonation -> Finish)
+                    int idx = MapProgress(f, Math.Max(1, profile.Super.TotalFrames), 6);
+                    return Pick(set.Ultimate, idx, set.Heavy);
+                }
+
+                case FighterAction.Blockstun:
+                {
+                    // Authoritative ruler guard / crossed-arm block
+                    return Pick(set.Victory, f < 6 ? 3 : 2, set.Light);
+                }
+
+                case FighterAction.Hitstun:
+                {
+                    if (!state.IsGrounded) return Pick(set.Knockdown, state.VelY > 0 ? 1 : 2, set.Hit);
+                    int hIdx = MapProgress(f, Math.Max(6, state.StunFrames + 4), 6);
+                    return Pick(set.Hit, hIdx, set.Idle);
+                }
+
+                case FighterAction.Knockdown:
+                {
+                    // Dedicated 6-frame Knockdown: Hit (0) -> Airborne (1) -> Falling (2) -> Ground Impact Dust (3) -> Flat (4)
+                    if (state.StunFrames == 0 || !state.IsGrounded)
+                    {
+                        if (f < 3) return Pick(set.Knockdown, 0, set.Hit);
+                        return Pick(set.Knockdown, state.VelY > 25 ? 1 : 2, set.Hit);
+                    }
+                    return Pick(set.Knockdown, f < 10 ? 3 : 4, set.Hit);
+                }
+
+                case FighterAction.Wakeup:
+                {
+                    // Dedicated Getting-Up kneeling frame (Knockdown[5]) -> Ready Stance!
+                    if (f < 12) return Pick(set.Knockdown, 5, set.Idle);
+                    return Pick(set.Idle, 0, set.Idle);
+                }
+
+                case FighterAction.Knockout:
+                {
+                    if (state.StunFrames == 0 || !state.IsGrounded)
+                    {
+                        if (f < 4) return Pick(set.Knockdown, 0, set.Hit);
+                        return Pick(set.Knockdown, state.VelY > 25 ? 1 : 2, set.Hit);
+                    }
+                    return Pick(set.Knockdown, f < 14 ? 3 : 4, set.Hit);
+                }
+
+                case FighterAction.Victory:
+                {
+                    // Full 6-frame Strict Teacher Victory Pose (Relax -> Adjust Tie -> Ruler Tap -> Cross Arms -> Salute -> Idle)
+                    int idx = Math.Min(5, f / 18);
+                    return Pick(set.Victory, idx, set.Idle);
+                }
+
+                case FighterAction.Taunt:
+                {
+                    // Adjust Tie & Authoritative Ruler Tap
+                    if (f < 12) return Pick(set.Victory, 1, set.Idle);
+                    if (f < 26) return Pick(set.Victory, 2, set.Idle);
+                    if (f < 40) return Pick(set.Victory, 3, set.Idle);
+                    return Pick(set.Victory, 4, set.Idle);
+                }
+
+                default:
+                    return PickLoop(set.Idle, f / 8);
+            }
+        }
+
+        private static Sprite ResolveGizmoFrame(FighterSpriteSet set, in FighterState state, in FighterProfile profile, out float extraTiltDeg, out float extraOffsetY)
+        {
+            extraTiltDeg = 0f;
+            extraOffsetY = 0f;
+            int f = Math.Max(0, state.ActionFrame);
+
+            switch (state.Action)
+            {
+                case FighterAction.Idle:
+                    // 4-frame nervous trembling set-square loop
+                    return PickLoop(set.Idle, f / 8);
+
+                case FighterAction.WalkForward:
+                {
+                    int step = (f / 6) % 4;
+                    extraTiltDeg = -4f;
+                    extraOffsetY = (step == 1 || step == 3) ? 0.04f : 0f;
+                    if (step == 0) return Pick(set.Light, 0, set.Idle);
+                    if (step == 1) return Pick(set.Idle, 1, set.Idle);
+                    if (step == 2) return Pick(set.Special, 0, set.Idle);
+                    return Pick(set.Idle, 3, set.Idle);
+                }
+
+                case FighterAction.WalkBack:
+                {
+                    int step = (f / 7) % 4;
+                    extraTiltDeg = 3.5f;
+                    extraOffsetY = (step == 1 || step == 3) ? 0.03f : 0f;
+                    if (step == 0) return Pick(set.Block, 0, set.Idle);
+                    if (step == 1) return Pick(set.Block, 1, set.Idle);
+                    if (step == 2) return Pick(set.Idle, 2, set.Idle);
+                    return Pick(set.Block, 3, set.Idle);
+                }
+
+                case FighterAction.Crouch:
+                    extraOffsetY = -0.10f;
+                    return Pick(set.Idle, 2, set.Idle);
+
+                case FighterAction.Jump:
+                {
+                    extraTiltDeg = state.VelY > 60 ? -8f : 4f;
+                    return state.VelY > 60 ? Pick(set.Heavy, 0, set.Idle) : Pick(set.Block, 1, set.Idle);
+                }
+
+                case FighterAction.AttackLight:
+                {
+                    // Full 4-frame Awkward Set-Square Thrust!
+                    int idx = MapProgress(f, Math.Max(1, profile.Light.TotalFrames), 4);
+                    return Pick(set.Light, idx, set.Idle);
+                }
+
+                case FighterAction.AttackHeavy:
+                {
+                    // Full 4-frame Two-Handed Long Wooden Ruler Slam!
+                    int idx = MapProgress(f, Math.Max(1, profile.Heavy.TotalFrames), 4);
+                    return Pick(set.Heavy, idx, set.Light);
+                }
+
+                case FighterAction.AttackLowKick:
+                {
+                    // Low Long-Ruler Sweep
+                    extraTiltDeg = -9f;
+                    extraOffsetY = -0.08f;
+                    int idx = MapProgress(f, Math.Max(1, profile.Heavy.TotalFrames), 4);
+                    return Pick(set.Heavy, idx, set.Light);
+                }
+
+                case FighterAction.AttackSpecial:
+                {
+                    // Full 4-frame Giant Compass / Jangka Long Lunge Thrust!
+                    int idx = MapProgress(f, Math.Max(1, profile.Fireball.TotalFrames), 4);
+                    return Pick(set.Special, idx, set.Light);
+                }
+
+                case FighterAction.AttackUppercut:
+                {
+                    // Panicked Rising Overhead Ruler Swing
+                    int step = MapProgress(f, Math.Max(1, profile.Uppercut.TotalFrames), 4);
+                    int[] seq = { 0, 1, 1, 3 };
+                    return Pick(set.Heavy, seq[step], set.Light);
+                }
+
+                case FighterAction.AttackSuper:
+                {
+                    // FULL 4-frame ULTIMATE STATIONERY BARRAGE! (Unzip Backpack -> Erupting Books/Rulers -> Full Beam Throw -> Paper Recovery)
+                    int idx = MapProgress(f, Math.Max(1, profile.Super.TotalFrames), 4);
+                    return Pick(set.Ultimate, idx, set.Heavy);
+                }
+
+                case FighterAction.Blockstun:
+                {
+                    // Full 4-frame Set-Square Guard / Block Impact!
+                    int bIdx;
+                    if (f < 2) bIdx = 0;
+                    else if (f < 5) bIdx = 1;
+                    else if (f < 11) bIdx = 2;
+                    else bIdx = 3;
+                    return Pick(set.Block, bIdx, set.Idle);
+                }
+
+                case FighterAction.Hitstun:
+                {
+                    extraTiltDeg = state.IsGrounded ? 18f : 32f;
+                    extraOffsetY = state.IsGrounded ? 0.02f : 0.10f;
+                    return Pick(set.Block, f < 5 ? 2 : 1, set.Idle);
+                }
+
+                case FighterAction.Knockdown:
+                {
+                    if (state.StunFrames == 0 || !state.IsGrounded)
+                    {
+                        extraTiltDeg = state.VelY > 25 ? 48f : 74f;
+                        extraOffsetY = 0.22f;
+                        return Pick(set.Ultimate, 3, set.Idle);
+                    }
+                    float bounce = f < 8 ? Mathf.Sin(f * 0.45f) * 0.12f : 0f;
+                    extraTiltDeg = 88f;
+                    extraOffsetY = 0.24f + bounce;
+                    return Pick(set.Block, 1, set.Idle);
+                }
+
+                case FighterAction.Wakeup:
+                {
+                    if (f < 10) { extraOffsetY = -0.07f; return Pick(set.Idle, 2, set.Idle); }
+                    return Pick(set.Idle, 0, set.Idle);
+                }
+
+                case FighterAction.Knockout:
+                {
+                    if (state.StunFrames == 0 || !state.IsGrounded)
+                    {
+                        extraTiltDeg = state.VelY > 25 ? 52f : 76f;
+                        extraOffsetY = 0.24f;
+                        return Pick(set.Ultimate, 3, set.Idle);
+                    }
+                    float bounce = f < 10 ? Mathf.Sin(f * 0.38f) * 0.14f : 0f;
+                    extraTiltDeg = 88f;
+                    extraOffsetY = 0.22f + bounce;
+                    return Pick(set.Block, 1, set.Idle);
+                }
+
+                case FighterAction.Victory:
+                {
+                    // Relieved Stationery Victory!
+                    if (f < 22) return Pick(set.Ultimate, 3, set.Idle);
+                    if (f < 48) return Pick(set.Special, 0, set.Idle);
+                    if (f < 78) return Pick(set.Heavy, 0, set.Idle);
+                    return Pick(set.Idle, 0, set.Idle);
+                }
+
+                case FighterAction.Taunt:
+                {
+                    // Glowing Backpack Power-Up Tease
+                    if (f < 16) return Pick(set.Ultimate, 0, set.Idle);
+                    if (f < 36) return Pick(set.Special, 0, set.Idle);
+                    return Pick(set.Ultimate, 3, set.Idle);
+                }
+
+                default:
+                    return PickLoop(set.Idle, f / 8);
+            }
         }
 
         private static Sprite ResolveVoltFrame(FighterSpriteSet set, in FighterState state, in FighterProfile profile, out float extraTiltDeg, out float extraOffsetY)

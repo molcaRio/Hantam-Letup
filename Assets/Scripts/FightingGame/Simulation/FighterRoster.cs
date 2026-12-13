@@ -30,7 +30,7 @@ namespace FightingGame.Simulation
 
     public static class FighterRoster
     {
-        public const int COUNT = 4;
+        public const int COUNT = 6;
 
         private static readonly FighterProfile[] Profiles =
         {
@@ -230,6 +230,106 @@ namespace FightingGame.Simulation
                 SecondaryColor = new Color(0.38f, 0.48f, 0.58f, 1f),
                 AccentColor = new Color(0.18f, 0.90f, 0.52f, 1f),
                 EnergyColor = new Color(0.20f, 0.96f, 0.58f, 1f),
+                BodyWidthScale = 1000,
+                BodyHeightScale = 1000
+            },
+
+            // 4: SIGMA - Math Enforcer (Guru Matematika - Penggaris Kayu & Mathematical Overload)
+            new FighterProfile
+            {
+                Id = 4,
+                Name = "SIGMA",
+                Archetype = "Math Enforcer",
+                MaxHealth = 1040,
+                WalkForwardSpeed = 108,
+                WalkBackSpeed = 86,
+                JumpVelY = 335,
+                JumpVelX = 90,
+                ProjectileSpeed = 240,
+                Light = new AttackData
+                {
+                    Startup = 4, Active = 4, Recovery = 8,
+                    Damage = 62, ChipDamage = 10, Hitstun = 15, Blockstun = 10, Hitstop = 4,
+                    Pushback = 140, ReachX = 980, OffsetY = 1280, HalfW = 500, HalfH = 230
+                },
+                Heavy = new AttackData
+                {
+                    Startup = 10, Active = 6, Recovery = 16,
+                    Damage = 148, ChipDamage = 26, Hitstun = 24, Blockstun = 15, Hitstop = 8,
+                    Pushback = 250, ReachX = 1220, OffsetY = 1140, HalfW = 630, HalfH = 340
+                },
+                Fireball = new AttackData
+                {
+                    Startup = 11, Active = 4, Recovery = 19,
+                    Damage = 112, ChipDamage = 22, Hitstun = 21, Blockstun = 13, Hitstop = 6,
+                    Pushback = 205, ReachX = 980, OffsetY = 1160, HalfW = 360, HalfH = 260
+                },
+                Uppercut = new AttackData
+                {
+                    Startup = 4, Active = 10, Recovery = 22,
+                    Damage = 165, ChipDamage = 28, Hitstun = 28, Blockstun = 15, Hitstop = 8,
+                    Pushback = 225, ReachX = 720, OffsetY = 1580, HalfW = 520, HalfH = 620
+                },
+                Super = new AttackData
+                {
+                    Startup = 6, Active = 14, Recovery = 22,
+                    Damage = 310, ChipDamage = 62, Hitstun = 38, Blockstun = 19, Hitstop = 13,
+                    Pushback = 400, ReachX = 1700, OffsetY = 1200, HalfW = 1120, HalfH = 460
+                },
+                PrimaryColor = new Color(0.94f, 0.48f, 0.16f, 1f),
+                SecondaryColor = new Color(0.46f, 0.38f, 0.28f, 1f),
+                AccentColor = new Color(1.00f, 0.80f, 0.26f, 1f),
+                EnergyColor = new Color(1.00f, 0.72f, 0.18f, 1f),
+                BodyWidthScale = 1000,
+                BodyHeightScale = 1000
+            },
+
+            // 5: GIZMO - Stationery Tactician (Siswa Kutubuku - Penggaris, Jangka & Stationery Barrage)
+            new FighterProfile
+            {
+                Id = 5,
+                Name = "GIZMO",
+                Archetype = "Stationery Tactician",
+                MaxHealth = 940,
+                WalkForwardSpeed = 128,
+                WalkBackSpeed = 106,
+                JumpVelY = 360,
+                JumpVelX = 112,
+                ProjectileSpeed = 290,
+                Light = new AttackData
+                {
+                    Startup = 3, Active = 4, Recovery = 7,
+                    Damage = 54, ChipDamage = 8, Hitstun = 14, Blockstun = 9, Hitstop = 4,
+                    Pushback = 120, ReachX = 960, OffsetY = 1260, HalfW = 490, HalfH = 220
+                },
+                Heavy = new AttackData
+                {
+                    Startup = 8, Active = 5, Recovery = 15,
+                    Damage = 128, ChipDamage = 22, Hitstun = 23, Blockstun = 14, Hitstop = 7,
+                    Pushback = 255, ReachX = 1300, OffsetY = 1140, HalfW = 660, HalfH = 300
+                },
+                Fireball = new AttackData
+                {
+                    Startup = 9, Active = 4, Recovery = 16,
+                    Damage = 110, ChipDamage = 22, Hitstun = 21, Blockstun = 13, Hitstop = 6,
+                    Pushback = 220, ReachX = 1120, OffsetY = 1180, HalfW = 420, HalfH = 240
+                },
+                Uppercut = new AttackData
+                {
+                    Startup = 4, Active = 9, Recovery = 20,
+                    Damage = 140, ChipDamage = 22, Hitstun = 26, Blockstun = 13, Hitstop = 7,
+                    Pushback = 200, ReachX = 740, OffsetY = 1540, HalfW = 500, HalfH = 600
+                },
+                Super = new AttackData
+                {
+                    Startup = 6, Active = 14, Recovery = 20,
+                    Damage = 285, ChipDamage = 58, Hitstun = 36, Blockstun = 18, Hitstop = 12,
+                    Pushback = 385, ReachX = 1680, OffsetY = 1200, HalfW = 1080, HalfH = 440
+                },
+                PrimaryColor = new Color(0.90f, 0.93f, 0.97f, 1f),
+                SecondaryColor = new Color(0.24f, 0.34f, 0.50f, 1f),
+                AccentColor = new Color(0.24f, 0.76f, 1.00f, 1f),
+                EnergyColor = new Color(1.00f, 0.84f, 0.30f, 1f),
                 BodyWidthScale = 1000,
                 BodyHeightScale = 1000
             }

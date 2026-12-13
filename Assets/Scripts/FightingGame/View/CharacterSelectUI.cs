@@ -15,6 +15,8 @@ namespace FightingGame.View
         private Texture2D _kazeCard;
         private Texture2D _kumikoCard;
         private Texture2D _voltCard;
+        private Texture2D _sigmaCard;
+        private Texture2D _gizmoCard;
         private Texture2D _steelPlateGrad;
         private Texture2D _goldActiveGrad;
         private Texture2D _redActiveGrad;
@@ -52,6 +54,8 @@ namespace FightingGame.View
                 _kazeCard = Resources.Load<Texture2D>("UI/CharSelect_Kaze");
                 _kumikoCard = Resources.Load<Texture2D>("UI/CharSelect_Kumiko");
                 _voltCard = Resources.Load<Texture2D>("UI/CharSelect_Volt");
+                _sigmaCard = Resources.Load<Texture2D>("UI/CharSelect_Sigma");
+                _gizmoCard = Resources.Load<Texture2D>("UI/CharSelect_Gizmo");
 
                 _steelPlateGrad = MakeVertGrad(new Color(0.35f, 0.38f, 0.43f, 1f), new Color(0.18f, 0.20f, 0.24f, 1f));
                 _goldActiveGrad = MakeVertGrad(new Color(0.84f, 0.40f, 0.14f, 1f), new Color(0.46f, 0.16f, 0.06f, 1f));
@@ -335,15 +339,17 @@ namespace FightingGame.View
             // Draw Fighter Portrait
             DrawFighterPortrait(portraitRect, pickedId, isP1, scale);
 
-            // 2x2 Fighter Roster Buttons
-            float btnGap = 8f * scale;
-            float fBtnW = (controlsRect.width - btnGap) * 0.5f;
-            float fBtnH = 44f * scale;
+            // 2-column Fighter Roster Buttons (scales cleanly for 4 or 6+ fighters!)
+            int cols = 2;
+            int rows = Mathf.CeilToInt(FighterRoster.COUNT / (float)cols);
+            float btnGap = (rows > 2 ? 5f : 8f) * scale;
+            float fBtnW = (controlsRect.width - btnGap * (cols - 1)) / cols;
+            float fBtnH = (rows > 2 ? 32f : 44f) * scale;
 
             for (int i = 0; i < FighterRoster.COUNT; i++)
             {
-                int col = i % 2;
-                int row = i / 2;
+                int col = i % cols;
+                int row = i / cols;
                 Rect br = new Rect(
                     controlsRect.x + col * (fBtnW + btnGap),
                     controlsRect.y + row * (fBtnH + btnGap),
@@ -364,14 +370,14 @@ namespace FightingGame.View
 
                 if (selected)
                 {
-                    Rect tag = new Rect(br.x + 5f * scale, br.y + 3f * scale, 32f * scale, 16f * scale);
+                    Rect tag = new Rect(br.x + 5f * scale, br.y + 3f * scale, 32f * scale, 15f * scale);
                     DrawRect(tag, isP1 ? new Color(0.85f, 0.58f, 0.14f, 0.96f) : new Color(0.82f, 0.16f, 0.16f, 0.96f));
                     GUI.Label(tag, badgeText, _badgeStyle);
                 }
             }
 
-            // Dark Beveled Stats Box below the 2x2 buttons
-            float statsY = controlsRect.y + (fBtnH + btnGap) * 2f + 4f * scale;
+            // Dark Beveled Stats Box below the roster buttons
+            float statsY = controlsRect.y + rows * (fBtnH + btnGap) + 3f * scale;
             float statsH = Mathf.Max(60f * scale, controlsRect.yMax - statsY);
             Rect statsRect = new Rect(controlsRect.x, statsY, controlsRect.width, statsH);
             DrawRect(statsRect, new Color(0.05f, 0.05f, 0.06f, 0.86f));
@@ -397,6 +403,8 @@ namespace FightingGame.View
             else if (charId == 1 && _kazeCard != null) card = _kazeCard;
             else if (charId == 2 && _kumikoCard != null) card = _kumikoCard;
             else if (charId == 3 && _voltCard != null) card = _voltCard;
+            else if (charId == 4 && _sigmaCard != null) card = _sigmaCard;
+            else if (charId == 5 && _gizmoCard != null) card = _gizmoCard;
 
             if (card != null)
             {
