@@ -3,8 +3,41 @@ guid: 016224b3dfb76c24b9359cc7cf7afcdb
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5362339859161554089
-    second: Sigma_Ultimate_0
+      213: -3528161985162831736
+    second: Sigma_Ultimate_00
+  - first:
+      213: -3943206885549430221
+    second: Sigma_Ultimate_01
+  - first:
+      213: 5750911267828481949
+    second: Sigma_Ultimate_02
+  - first:
+      213: -5201794149953244749
+    second: Sigma_Ultimate_03
+  - first:
+      213: -4464061051361753828
+    second: Sigma_Ultimate_04
+  - first:
+      213: 1572539757614857040
+    second: Sigma_Ultimate_05
+  - first:
+      213: -5832704699934090051
+    second: Sigma_Ultimate_06
+  - first:
+      213: 4427018357329504991
+    second: Sigma_Ultimate_07
+  - first:
+      213: 1494048962191329194
+    second: Sigma_Ultimate_08
+  - first:
+      213: 1418203601721954866
+    second: Sigma_Ultimate_09
+  - first:
+      213: 1037165134519604450
+    second: Sigma_Ultimate_10
+  - first:
+      213: 5329822505522898708
+    second: Sigma_Ultimate_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,7 +107,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -102,7 +135,183 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sigma_Ultimate_0
+      name: Sigma_Ultimate_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 500
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fa9f26653023b51fbcb25daaabd296b
+      internalID: -3528161985162831736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Ultimate_01
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 600
+        width: 500
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5e7d48ea7f4586bf45df1fa7cb5a2eb
+      internalID: -3943206885549430221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Ultimate_02
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 600
+        width: 500
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0484093cedc80a28a6f04aac7f666206
+      internalID: 5750911267828481949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Ultimate_03
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 600
+        width: 500
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4f4b11fe04f88b3d34425b5ce1f9046
+      internalID: -5201794149953244749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Ultimate_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 500
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13b34b1067edf157ccbce103e3248236
+      internalID: -4464061051361753828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Ultimate_05
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 300
+        width: 500
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b58c05d7937ec21ff32e2a7fd70b97ac
+      internalID: 1572539757614857040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Ultimate_06
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 300
+        width: 500
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 908b1244e6cd51b8df606910fb1b613a
+      internalID: -5832704699934090051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Ultimate_07
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 300
+        width: 500
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f0466cc7d2b750e608c6fc6d85c2265
+      internalID: 4427018357329504991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Ultimate_08
       rect:
         serializedVersion: 2
         x: 0
@@ -117,14 +326,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ace004d2d911ea6409b0b9ea53dbc1c6
-      internalID: -5362339859161554089
+      spriteID: 04bb15e44911d9aacc00b495bf30b8d4
+      internalID: 1494048962191329194
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sigma_Ultimate_1
+      name: Sigma_Ultimate_09
       rect:
         serializedVersion: 2
         x: 500
@@ -139,14 +348,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9e2bdd7464b700b419ca6d164c68fc30
-      internalID: 4947818
+      spriteID: 18df7d1f2876b9ba09ede202c6749109
+      internalID: 1418203601721954866
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sigma_Ultimate_2
+      name: Sigma_Ultimate_10
       rect:
         serializedVersion: 2
         x: 1000
@@ -161,14 +370,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 653a8f389ef5c174dbcd03472bf1dc7c
-      internalID: 1670230860
+      spriteID: 96297d63da36afed22df657351a50829
+      internalID: 1037165134519604450
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sigma_Ultimate_3
+      name: Sigma_Ultimate_11
       rect:
         serializedVersion: 2
         x: 1500
@@ -183,52 +392,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0abc89e58981e7c4b8727121ca29ec31
-      internalID: -1550049125
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sigma_Ultimate_4
-      rect:
-        serializedVersion: 2
-        x: 2000
-        y: 0
-        width: 500
-        height: 300
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e5c7a978a423db24fb06e3798993141c
-      internalID: -1019915937
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sigma_Ultimate_5
-      rect:
-        serializedVersion: 2
-        x: 2500
-        y: 0
-        width: 500
-        height: 300
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4fedf2326b9dd7048aa7892f6b492059
-      internalID: -1783355476
+      spriteID: e60b3b4e0c02fade3bac2a532af0024a
+      internalID: 5329822505522898708
       vertices: []
       indices: 
       edges: []
@@ -237,7 +402,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 59cea01d3ee21454ebaad5e8ced22242
+    spriteID: 34ce289264350471bbd65675878af850
     internalID: 0
     vertices: []
     indices: 
@@ -247,12 +412,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Sigma_Ultimate_0: -5362339859161554089
-      Sigma_Ultimate_1: 4947818
-      Sigma_Ultimate_2: 1670230860
-      Sigma_Ultimate_3: -1550049125
-      Sigma_Ultimate_4: -1019915937
-      Sigma_Ultimate_5: -1783355476
+      Sigma_Ultimate_00: -3528161985162831736
+      Sigma_Ultimate_01: -3943206885549430221
+      Sigma_Ultimate_02: 5750911267828481949
+      Sigma_Ultimate_03: -5201794149953244749
+      Sigma_Ultimate_04: -4464061051361753828
+      Sigma_Ultimate_05: 1572539757614857040
+      Sigma_Ultimate_06: -5832704699934090051
+      Sigma_Ultimate_07: 4427018357329504991
+      Sigma_Ultimate_08: 1494048962191329194
+      Sigma_Ultimate_09: 1418203601721954866
+      Sigma_Ultimate_10: 1037165134519604450
+      Sigma_Ultimate_11: 5329822505522898708
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

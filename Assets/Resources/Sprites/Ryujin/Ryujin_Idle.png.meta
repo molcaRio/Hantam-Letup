@@ -3,8 +3,41 @@ guid: 91dbb2aefe6423640975e052f80fdc5f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1547877581688254338
-    second: Ryujin_Idle_0
+      213: 2027383267
+    second: Ryujin_Idle_00
+  - first:
+      213: 1551156760
+    second: Ryujin_Idle_01
+  - first:
+      213: 2101461463
+    second: Ryujin_Idle_02
+  - first:
+      213: 1575063192
+    second: Ryujin_Idle_03
+  - first:
+      213: 1353166196
+    second: Ryujin_Idle_04
+  - first:
+      213: -1138485042
+    second: Ryujin_Idle_05
+  - first:
+      213: 410620239
+    second: Ryujin_Idle_06
+  - first:
+      213: 222248993
+    second: Ryujin_Idle_07
+  - first:
+      213: 2006571165
+    second: Ryujin_Idle_08
+  - first:
+      213: 1522946436
+    second: Ryujin_Idle_09
+  - first:
+      213: 953603179
+    second: Ryujin_Idle_10
+  - first:
+      213: 1589484622
+    second: Ryujin_Idle_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,7 +107,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -106,9 +139,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 240
-        height: 280
+        y: 600
+        width: 400
+        height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +150,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d74759c630d68b3498c1f89e5bd56631
-      internalID: 1195457481
+      spriteID: 78d769e343c72199885ecc0621643c0b
+      internalID: 2027383267
       vertices: []
       indices: 
       edges: []
@@ -127,10 +160,10 @@ TextureImporter:
       name: Ryujin_Idle_01
       rect:
         serializedVersion: 2
-        x: 240
-        y: 0
-        width: 240
-        height: 280
+        x: 400
+        y: 600
+        width: 400
+        height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -139,8 +172,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6377f9524bb1ed044bfbfbab91139794
-      internalID: 1675093695
+      spriteID: 5c74c618f4aee662645840bc033044f1
+      internalID: 1551156760
       vertices: []
       indices: 
       edges: []
@@ -149,10 +182,10 @@ TextureImporter:
       name: Ryujin_Idle_02
       rect:
         serializedVersion: 2
-        x: 480
-        y: 0
-        width: 240
-        height: 280
+        x: 800
+        y: 600
+        width: 400
+        height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -161,8 +194,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c0af6cf623c77bd4fa845027a7458934
-      internalID: 1492928741
+      spriteID: 7d41c1d7467bf437197f107ce81bbf7b
+      internalID: 2101461463
       vertices: []
       indices: 
       edges: []
@@ -171,10 +204,10 @@ TextureImporter:
       name: Ryujin_Idle_03
       rect:
         serializedVersion: 2
-        x: 720
-        y: 0
-        width: 240
-        height: 280
+        x: 1200
+        y: 600
+        width: 400
+        height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -183,8 +216,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7bbf83581c4ea9148beb63818a862a49
-      internalID: -740430262
+      spriteID: 5de18e988034225b463a4f8e86ea2a9e
+      internalID: 1575063192
       vertices: []
       indices: 
       edges: []
@@ -193,10 +226,10 @@ TextureImporter:
       name: Ryujin_Idle_04
       rect:
         serializedVersion: 2
-        x: 960
-        y: 0
-        width: 240
-        height: 280
+        x: 0
+        y: 300
+        width: 400
+        height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -205,8 +238,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d760cf0448eeed4a80bc28ed4f9bcbb
-      internalID: 765982483
+      spriteID: 50a7ad744628302353f0a2dbedc1c9ca
+      internalID: 1353166196
       vertices: []
       indices: 
       edges: []
@@ -215,10 +248,10 @@ TextureImporter:
       name: Ryujin_Idle_05
       rect:
         serializedVersion: 2
-        x: 1200
-        y: 0
-        width: 240
-        height: 280
+        x: 400
+        y: 300
+        width: 400
+        height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -227,8 +260,140 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 700f1ab6ac2dbfe4d95513315c23bc13
-      internalID: 2127620415
+      spriteID: bc2418ce63a099a38f8caf5afc398c50
+      internalID: -1138485042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Idle_06
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 300
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1879914f3573f785b2ad6287a2ee3605
+      internalID: 410620239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Idle_07
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 300
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d3f4021dea6bf27503878530ba06ceb
+      internalID: 222248993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Idle_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7799d89d3980115f51b580260100746c
+      internalID: 2006571165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Idle_09
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ac65184ed771e463b7fab297b14be55
+      internalID: 1522946436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Idle_10
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38d6d46b44d3e649e94736ae0ffc5bd4
+      internalID: 953603179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Idle_11
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ebd9c4e7c75239282adb16197fa8619
+      internalID: 1589484622
       vertices: []
       indices: 
       edges: []
@@ -237,7 +402,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 7aea29189bbed9e41bb4a8b0c9f8188c
+    spriteID: cdda918a1d065d55729c8ab1e0091119
     internalID: 0
     vertices: []
     indices: 
@@ -247,12 +412,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Ryujin_Idle_00: 1195457481
-      Ryujin_Idle_01: 1675093695
-      Ryujin_Idle_02: 1492928741
-      Ryujin_Idle_03: -740430262
-      Ryujin_Idle_04: 765982483
-      Ryujin_Idle_05: 2127620415
+      Ryujin_Idle_00: 2027383267
+      Ryujin_Idle_01: 1551156760
+      Ryujin_Idle_02: 2101461463
+      Ryujin_Idle_03: 1575063192
+      Ryujin_Idle_04: 1353166196
+      Ryujin_Idle_05: -1138485042
+      Ryujin_Idle_06: 410620239
+      Ryujin_Idle_07: 222248993
+      Ryujin_Idle_08: 2006571165
+      Ryujin_Idle_09: 1522946436
+      Ryujin_Idle_10: 953603179
+      Ryujin_Idle_11: 1589484622
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

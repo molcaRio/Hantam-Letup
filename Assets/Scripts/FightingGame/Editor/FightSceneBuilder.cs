@@ -22,6 +22,10 @@ namespace FightingGame.Editor
             EnsureSpriteAsset("Assets/Resources/UI/MainMenu_BG.png");
             EnsureSpriteAsset("Assets/Resources/UI/MainMenu_Flag.png");
             EnsureSpriteAsset("Assets/Resources/UI/MainMenu_Logo.png");
+            EnsureSpriteAsset("Assets/Resources/UI/HantamLetup_ComicLogo.png");
+            EnsureSpriteAsset("Assets/Resources/Stage/Stage_RooftopSenja_BG.png");
+            EnsureSpriteAsset("Assets/Resources/Stage/Stage_SurabayaNeon_BG.png");
+            EnsureSpriteAsset("Assets/Resources/Stage/Stage_GerbangBali_BG.png");
             EnsureSpriteAsset("Assets/Resources/Stage/SchoolCourtyard_BG.png");
 
             CreateFightSceneOnly();
@@ -48,6 +52,8 @@ namespace FightingGame.Editor
             EnsureSpriteAsset("Assets/Resources/UI/MainMenu_BG.png");
             EnsureSpriteAsset("Assets/Resources/UI/MainMenu_Flag.png");
             EnsureSpriteAsset("Assets/Resources/UI/MainMenu_Logo.png");
+            EnsureSpriteAsset("Assets/Resources/UI/HantamLetup_ComicLogo.png");
+            EnsureSpriteAsset("Assets/Resources/Stage/Stage_RooftopSenja_BG.png");
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
@@ -57,7 +63,7 @@ namespace FightingGame.Editor
             cam.orthographic = true;
             cam.orthographicSize = 4.46f;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.06f, 0.04f, 0.06f, 1f);
+            cam.backgroundColor = new Color(0.047f, 0.035f, 0.078f, 1f);
             camGo.transform.position = new Vector3(0f, 0f, -10f);
             camGo.AddComponent<AudioListener>();
             camGo.AddComponent<UniversalAdditionalCameraData>();
@@ -65,36 +71,28 @@ namespace FightingGame.Editor
             var menuGo = new GameObject("MainMenuManager");
             menuGo.AddComponent<MainMenuController>();
 
-            // Visible Edit Mode Main Menu assets (automatically hidden when live waving flag & 3D logo take over in Play Mode)
+            // Visible Edit Mode Main Menu assets (automatically hidden when Play Mode takes over)
             var previewRoot = new GameObject("MainMenuEditPreview");
             const float bgW = 16f;
             const float bgH = 9f;
 
-            Sprite bgSp = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/UI/MainMenu_BG.png");
+            Sprite bgSp = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Stage/Stage_RooftopSenja_BG.png")
+                       ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/UI/MainMenu_BG.png");
             if (bgSp != null)
             {
                 CreateFittedSprite("MainMenuBackdrop", previewRoot.transform, bgSp,
                     new Vector3(0f, 0f, 0f), bgW, bgH, 0);
             }
 
-            Sprite flagSp = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/UI/MainMenu_Flag.png");
-            if (flagSp != null)
-            {
-                float poleX = (753.5f / 1024f - 0.5f) * bgW;
-                float poleTopY = (0.5f - 81f / 576f) * bgH;
-                CreateFittedSprite("FlagPreview_MerahPutih", previewRoot.transform, flagSp,
-                    new Vector3(poleX + 0.56f, poleTopY - 0.37f, -0.04f), 1.12f, 0.74f, 1);
-            }
-
-            Sprite logoSp = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/UI/MainMenu_Logo.png");
+            Sprite logoSp = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/UI/HantamLetup_ComicLogo.png")
+                         ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/UI/MainMenu_Logo.png");
             if (logoSp != null)
             {
-                float logoX = (503f / 1024f - 0.5f) * bgW;
-                float logoY = (0.5f - 122f / 576f) * bgH;
-                float logoW = (416f / 1024f) * bgW * 1.04f;
-                float logoH = (196f / 576f) * bgH * 1.04f;
+                float logoAspect = logoSp.bounds.size.x / Mathf.Max(0.01f, logoSp.bounds.size.y);
+                float logoH = 2.85f;
+                float logoW = logoH * logoAspect;
                 CreateFittedSprite("LogoPreview_HantamLetup", previewRoot.transform, logoSp,
-                    new Vector3(logoX, logoY, -0.35f), logoW, logoH, 4);
+                    new Vector3(0f, 2.20f, -0.35f), logoW, logoH, 4);
             }
 
             EditorSceneManager.SaveScene(scene, MainMenuScenePath);
@@ -116,6 +114,9 @@ namespace FightingGame.Editor
         private static void CreateFightSceneOnly()
         {
             Directory.CreateDirectory(Path.Combine(Application.dataPath, "Scenes"));
+            EnsureSpriteAsset("Assets/Resources/Stage/Stage_RooftopSenja_BG.png");
+            EnsureSpriteAsset("Assets/Resources/Stage/Stage_SurabayaNeon_BG.png");
+            EnsureSpriteAsset("Assets/Resources/Stage/Stage_GerbangBali_BG.png");
             EnsureSpriteAsset("Assets/Resources/Stage/SchoolCourtyard_BG.png");
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -126,7 +127,7 @@ namespace FightingGame.Editor
             cam.orthographic = true;
             cam.orthographicSize = 4.25f;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.06f, 0.08f, 0.14f, 1f);
+            cam.backgroundColor = new Color(0.047f, 0.035f, 0.078f, 1f);
             camGo.transform.position = new Vector3(0f, 2.25f, -10f);
             camGo.AddComponent<AudioListener>();
             camGo.AddComponent<UniversalAdditionalCameraData>();
@@ -135,30 +136,31 @@ namespace FightingGame.Editor
             var arenaGo = new GameObject("StageArena");
             var destruction = arenaGo.AddComponent<StageDestructionController>();
 
-            Sprite stageSp = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Stage/SchoolCourtyard_BG.png");
+            Sprite stageSp = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Stage/Stage_RooftopSenja_BG.png")
+                          ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Stage/SchoolCourtyard_BG.png");
             if (stageSp != null)
             {
-                CreateFittedSprite("SchoolCourtyardBackdrop", arenaGo.transform, stageSp,
-                    new Vector3(0f, 5.35f, 4f), 27.02f, 15.20f, -20);
+                CreateFittedSprite("ArenaBackdrop", arenaGo.transform, stageSp,
+                    new Vector3(0f, 3.25f, 4f), 21.60f, 12.15f, -20);
             }
 
-            // Player 1 (Ryujin) visible right on the school court in Edit Mode!
+            // Player 1 (Patriot) visible right on the school court in Edit Mode!
             var p1Go = new GameObject("Player1_View");
             p1Go.transform.position = new Vector3(-2.2f, 0f, 0f);
             var p1View = p1Go.AddComponent<FighterView>();
-            AttachFighterEditPreview(p1Go.transform, "Assets/Resources/Sprites/Ryujin/Ryujin_Idle.png", 1f);
+            AttachFighterEditPreview(p1Go.transform, "Assets/Resources/Sprites/Ryujin/Ryujin_Idle.png", 1f, 0);
 
             // Player 2 (Kumiko) visible right on the school court in Edit Mode!
             var p2Go = new GameObject("Player2_View");
             p2Go.transform.position = new Vector3(2.2f, 0f, 0f);
             var p2View = p2Go.AddComponent<FighterView>();
-            AttachFighterEditPreview(p2Go.transform, "Assets/Resources/Sprites/Kumiko/Kumiko_Idle.png", -1f);
+            AttachFighterEditPreview(p2Go.transform, "Assets/Resources/Sprites/Kumiko/Kumiko_Idle.png", -1f, 2);
 
             var managerGo = new GameObject("FightManager");
             var runner = managerGo.AddComponent<FightGGPORunner>();
             runner.Mode = FightSessionMode.VsCPU;
             runner.CpuDifficulty = AIDifficulty.Normal;
-            runner.P1CharacterId = 0; // Ryujin
+            runner.P1CharacterId = 0; // Patriot
             runner.P2CharacterId = 2; // Kumiko
             runner.AutoStartOnPlay = false;
 
@@ -173,7 +175,7 @@ namespace FightingGame.Editor
             EditorSceneManager.SaveScene(scene, ScenePath);
         }
 
-        private static void AttachFighterEditPreview(Transform fighterRoot, string sheetAssetPath, float facing)
+        private static void AttachFighterEditPreview(Transform fighterRoot, string sheetAssetPath, float facing, int characterId)
         {
             Object[] all = AssetDatabase.LoadAllAssetsAtPath(sheetAssetPath);
             Sprite firstFrame = null;
@@ -193,10 +195,11 @@ namespace FightingGame.Editor
 
             if (firstFrame == null) return;
 
+            float visualScale = FighterSpriteLibrary.GetVisualScale(characterId);
             var previewGo = new GameObject("EditModePreview");
             previewGo.transform.SetParent(fighterRoot, false);
             previewGo.transform.localPosition = Vector3.zero;
-            previewGo.transform.localScale = new Vector3(facing * 1.12f, 1.12f, 1f);
+            previewGo.transform.localScale = new Vector3(facing * visualScale, visualScale, 1f);
 
             var sr = previewGo.AddComponent<SpriteRenderer>();
             sr.sprite = firstFrame;

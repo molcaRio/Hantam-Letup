@@ -3,8 +3,41 @@ guid: 19d2a7c79c500af41abe825b971a5f26
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5246815114049388172
-    second: Sigma_Kick_0
+      213: 959917198516573722
+    second: Sigma_Kick_00
+  - first:
+      213: -3324828555602012510
+    second: Sigma_Kick_01
+  - first:
+      213: -762533897814995770
+    second: Sigma_Kick_02
+  - first:
+      213: -2972032605098922887
+    second: Sigma_Kick_03
+  - first:
+      213: 9169623820689030532
+    second: Sigma_Kick_04
+  - first:
+      213: 5031612530732197418
+    second: Sigma_Kick_05
+  - first:
+      213: -709831901402082113
+    second: Sigma_Kick_06
+  - first:
+      213: -4293190451647767447
+    second: Sigma_Kick_07
+  - first:
+      213: -3034405487297551778
+    second: Sigma_Kick_08
+  - first:
+      213: -313536638819348883
+    second: Sigma_Kick_09
+  - first:
+      213: 7105519390617330983
+    second: Sigma_Kick_10
+  - first:
+      213: 6962580643516407754
+    second: Sigma_Kick_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,7 +107,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -102,7 +135,183 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sigma_Kick_0
+      name: Sigma_Kick_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cf75148124170aa5892fde1d2707cea
+      internalID: 959917198516573722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Kick_01
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 600
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 815eb84cd5762d86e30ea6c0fed32271
+      internalID: -3324828555602012510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Kick_02
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 600
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 627903d68fe021fffda4ea5d9764433c
+      internalID: -762533897814995770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Kick_03
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 600
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e48891f908871a05d832f4d7a0a6d365
+      internalID: -2972032605098922887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Kick_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33dbb348cde788c5a85f56bfda1f669a
+      internalID: 9169623820689030532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Kick_05
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 300
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a4f7079cc08f6b5fea6769c7a8ec0fa
+      internalID: 5031612530732197418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Kick_06
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 300
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8ff732496d38c833d4c490a89318d7f
+      internalID: -709831901402082113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Kick_07
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 300
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4687d813bab332a16ee4e8bfd69ad89
+      internalID: -4293190451647767447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Kick_08
       rect:
         serializedVersion: 2
         x: 0
@@ -117,14 +326,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c0698c85cc21de74b9ad8a9157115a01
-      internalID: 5246815114049388172
+      spriteID: 1fa3bd8a98cf8190773c8257c1c03d37
+      internalID: -3034405487297551778
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sigma_Kick_1
+      name: Sigma_Kick_09
       rect:
         serializedVersion: 2
         x: 460
@@ -139,14 +348,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a7f3627d03d20b341b3ee88016f7a72a
-      internalID: 180003662
+      spriteID: 20d6ba191def4281628680aa40d9b436
+      internalID: -313536638819348883
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sigma_Kick_2
+      name: Sigma_Kick_10
       rect:
         serializedVersion: 2
         x: 920
@@ -161,14 +370,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ad6c5d847dc7ae84e9a363de9857d891
-      internalID: 1394957978
+      spriteID: f3ede8311330087242d8457cb5176ac8
+      internalID: 7105519390617330983
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sigma_Kick_3
+      name: Sigma_Kick_11
       rect:
         serializedVersion: 2
         x: 1380
@@ -183,52 +392,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c4d49fd019c65e446a3fc41023a6b391
-      internalID: 1536713009
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sigma_Kick_4
-      rect:
-        serializedVersion: 2
-        x: 1840
-        y: 0
-        width: 460
-        height: 300
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b8247f26ce045a546bc1985f0f8cdc29
-      internalID: -620935923
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sigma_Kick_5
-      rect:
-        serializedVersion: 2
-        x: 2300
-        y: 0
-        width: 460
-        height: 300
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 02c5509232660f74c82108f68a40fc14
-      internalID: -831650425
+      spriteID: 662783d78597dbf875ea193ce175e903
+      internalID: 6962580643516407754
       vertices: []
       indices: 
       edges: []
@@ -237,7 +402,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 62d59d9ffa1c93048bfe281f42caa7d1
+    spriteID: 94198616e037604be8fd5c0740a0fe5d
     internalID: 0
     vertices: []
     indices: 
@@ -247,12 +412,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Sigma_Kick_0: 5246815114049388172
-      Sigma_Kick_1: 180003662
-      Sigma_Kick_2: 1394957978
-      Sigma_Kick_3: 1536713009
-      Sigma_Kick_4: -620935923
-      Sigma_Kick_5: -831650425
+      Sigma_Kick_00: 959917198516573722
+      Sigma_Kick_01: -3324828555602012510
+      Sigma_Kick_02: -762533897814995770
+      Sigma_Kick_03: -2972032605098922887
+      Sigma_Kick_04: 9169623820689030532
+      Sigma_Kick_05: 5031612530732197418
+      Sigma_Kick_06: -709831901402082113
+      Sigma_Kick_07: -4293190451647767447
+      Sigma_Kick_08: -3034405487297551778
+      Sigma_Kick_09: -313536638819348883
+      Sigma_Kick_10: 7105519390617330983
+      Sigma_Kick_11: 6962580643516407754
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -3,8 +3,41 @@ guid: 9848ecb3c6a79a54085e6dace54cf96e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7368653758993125211
-    second: Sigma_Heavy_0
+      213: 6269351807880189356
+    second: Sigma_Heavy_00
+  - first:
+      213: 3185295724848198411
+    second: Sigma_Heavy_01
+  - first:
+      213: 284197900495118467
+    second: Sigma_Heavy_02
+  - first:
+      213: 7459893682119881667
+    second: Sigma_Heavy_03
+  - first:
+      213: 8273851592798308622
+    second: Sigma_Heavy_04
+  - first:
+      213: -4208800748334587731
+    second: Sigma_Heavy_05
+  - first:
+      213: -8264385403476072024
+    second: Sigma_Heavy_06
+  - first:
+      213: 1134473656453310036
+    second: Sigma_Heavy_07
+  - first:
+      213: 5471811087057140842
+    second: Sigma_Heavy_08
+  - first:
+      213: 8155342682311865565
+    second: Sigma_Heavy_09
+  - first:
+      213: -6037302747305615851
+    second: Sigma_Heavy_10
+  - first:
+      213: -8192409194336938466
+    second: Sigma_Heavy_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,7 +107,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -102,7 +135,183 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sigma_Heavy_0
+      name: Sigma_Heavy_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b7bcdc4f6e90291854496d811784e25
+      internalID: 6269351807880189356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Heavy_01
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 600
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa74694c0bb4adc9fdb37be81a2a4019
+      internalID: 3185295724848198411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Heavy_02
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 600
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4cead3b8499f1cebc30c3a530b0808a
+      internalID: 284197900495118467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Heavy_03
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 600
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 148ef473dfd172b1179d775df4392286
+      internalID: 7459893682119881667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Heavy_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82fa28b1283f73181c61c4b27a5083bf
+      internalID: 8273851592798308622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Heavy_05
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 300
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f728353acfddc0be812bf3934392a0b0
+      internalID: -4208800748334587731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Heavy_06
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 300
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccb2757d2abf54e02a198d6f34807d44
+      internalID: -8264385403476072024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Heavy_07
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 300
+        width: 460
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5729c53c054af484d2ca9bc56569fd1
+      internalID: 1134473656453310036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Heavy_08
       rect:
         serializedVersion: 2
         x: 0
@@ -117,14 +326,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f37c62af00cb99844ab070651de32d5f
-      internalID: -7368653758993125211
+      spriteID: c9fd1f0a01e4f703b6dbfd531013b11f
+      internalID: 5471811087057140842
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sigma_Heavy_1
+      name: Sigma_Heavy_09
       rect:
         serializedVersion: 2
         x: 460
@@ -139,14 +348,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b59e62a07e021cd47acd5cea1a10230f
-      internalID: 1425485330
+      spriteID: c4b8c9dd0ec88eee1f2d970fd8254b8a
+      internalID: 8155342682311865565
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sigma_Heavy_2
+      name: Sigma_Heavy_10
       rect:
         serializedVersion: 2
         x: 920
@@ -161,14 +370,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d63ac2871bd9d9b439aa1750c27da946
-      internalID: 878576099
+      spriteID: c6ae0b392b01ee98d19bef44a0c764de
+      internalID: -6037302747305615851
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sigma_Heavy_3
+      name: Sigma_Heavy_11
       rect:
         serializedVersion: 2
         x: 1380
@@ -183,52 +392,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 53c3997cfc35a3747aa435bef6e9b448
-      internalID: 869098146
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sigma_Heavy_4
-      rect:
-        serializedVersion: 2
-        x: 1840
-        y: 0
-        width: 460
-        height: 300
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3329a07112fe09f4aba5d846a279906d
-      internalID: -662052322
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sigma_Heavy_5
-      rect:
-        serializedVersion: 2
-        x: 2300
-        y: 0
-        width: 460
-        height: 300
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0fdd05ea11cedf747bebc6901418b992
-      internalID: -1259694701
+      spriteID: 481f741931b3f2402774752494db41e9
+      internalID: -8192409194336938466
       vertices: []
       indices: 
       edges: []
@@ -237,7 +402,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: da8a7c6479ee64a49b2de64b76ab418a
+    spriteID: 38fdef302de147baa15cc344a3d22c94
     internalID: 0
     vertices: []
     indices: 
@@ -247,12 +412,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Sigma_Heavy_0: -7368653758993125211
-      Sigma_Heavy_1: 1425485330
-      Sigma_Heavy_2: 878576099
-      Sigma_Heavy_3: 869098146
-      Sigma_Heavy_4: -662052322
-      Sigma_Heavy_5: -1259694701
+      Sigma_Heavy_00: 6269351807880189356
+      Sigma_Heavy_01: 3185295724848198411
+      Sigma_Heavy_02: 284197900495118467
+      Sigma_Heavy_03: 7459893682119881667
+      Sigma_Heavy_04: 8273851592798308622
+      Sigma_Heavy_05: -4208800748334587731
+      Sigma_Heavy_06: -8264385403476072024
+      Sigma_Heavy_07: 1134473656453310036
+      Sigma_Heavy_08: 5471811087057140842
+      Sigma_Heavy_09: 8155342682311865565
+      Sigma_Heavy_10: -6037302747305615851
+      Sigma_Heavy_11: -8192409194336938466
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -3,8 +3,8 @@ guid: 8b43e7663e15fc842bf0651bdc55b8f2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2298849021634349264
-    second: Gizmo_Light_0
+      213: -1815624759
+    second: Gizmo_Light_00
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,7 +102,183 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Gizmo_Light_0
+      name: Gizmo_Light_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aef10c96c1f44c9da7c3cb63c0f9523a
+      internalID: -1815624759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Light_01
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 600
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b73d6a189614379a2c3eb86ff33bd3f
+      internalID: -1622819833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Light_02
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 600
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 256f03f54adc401895ee9a694f21aadb
+      internalID: -1337576468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Light_03
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 600
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62260cc076254aef9d7c4e92fc8f8def
+      internalID: -1116427406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Light_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d126131b78154b8597981fe1ff5d87b8
+      internalID: -1340881165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Light_05
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 300
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35390a5844854b5c971c080974f28692
+      internalID: -1674576934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Light_06
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 300
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afbaf35203db4491af9868889414ef35
+      internalID: -1426698505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Light_07
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 300
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 192ff34fcb8c4e46ba6ccb5d2fed55a3
+      internalID: -1574934602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Light_08
       rect:
         serializedVersion: 2
         x: 0
@@ -117,14 +293,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b4a92a35a1af5348a7c9e2c71ae5eb6
-      internalID: 2298849021634349264
+      spriteID: 83b09fb0c11740d6ad8225354eda539c
+      internalID: -1547396649
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gizmo_Light_1
+      name: Gizmo_Light_09
       rect:
         serializedVersion: 2
         x: 480
@@ -139,14 +315,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e976810520f9cc47a5e2ce90fad8478
-      internalID: 573095326
+      spriteID: 9e7c53dd0c8045ff914b44cbb86f24a5
+      internalID: -1447217990
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gizmo_Light_2
+      name: Gizmo_Light_10
       rect:
         serializedVersion: 2
         x: 960
@@ -161,14 +337,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ac50bdd5c0ca56945a88a575dc280fc4
-      internalID: 1638122618
+      spriteID: 59f5135ecb484c048e90e3475432e284
+      internalID: -1238277062
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gizmo_Light_3
+      name: Gizmo_Light_11
       rect:
         serializedVersion: 2
         x: 1440
@@ -183,8 +359,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b74982b6ea9b6324d867a6608f23ac5e
-      internalID: 1899960168
+      spriteID: 65850446149b428a92253398dd0f54a9
+      internalID: -1746540951
       vertices: []
       indices: 
       edges: []
@@ -193,7 +369,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 395433ace29164a44a1c812c9274bdd0
+    spriteID: 2d5934e4de124049ad0a9224de4e4adb
     internalID: 0
     vertices: []
     indices: 
@@ -203,10 +379,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Gizmo_Light_0: 2298849021634349264
-      Gizmo_Light_1: 573095326
-      Gizmo_Light_2: 1638122618
-      Gizmo_Light_3: 1899960168
+      Gizmo_Light_00: -1815624759
+      Gizmo_Light_01: -1622819833
+      Gizmo_Light_02: -1337576468
+      Gizmo_Light_03: -1116427406
+      Gizmo_Light_04: -1340881165
+      Gizmo_Light_05: -1674576934
+      Gizmo_Light_06: -1426698505
+      Gizmo_Light_07: -1574934602
+      Gizmo_Light_08: -1547396649
+      Gizmo_Light_09: -1447217990
+      Gizmo_Light_10: -1238277062
+      Gizmo_Light_11: -1746540951
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

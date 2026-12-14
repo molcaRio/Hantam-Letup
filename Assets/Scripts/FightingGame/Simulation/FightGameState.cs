@@ -23,7 +23,10 @@ namespace FightingGame.Simulation
         Knockout = 14,
         Victory = 15,
         Taunt = 16,
-        AttackLowKick = 17
+        AttackLowKick = 17,
+        HealingPrayer = 18,  // Aisyah: hold Heavy to channel prayer & restore HP
+        DivineGuard = 19,    // Aisyah: hold Special to raise book & emerald ward shield
+        SelfHeal = 20        // First Aid: grounded Self Heal (1.25s medical kit heal when HP < MaxHealth)
     }
 
     public struct FixBox
@@ -73,11 +76,14 @@ namespace FightingGame.Simulation
         public int ActionFrame;
         public int StunFrames;
         public int InvincibleFrames;
+        public int DanceOriginX;
         public int AttackHitConnected; // 0 = none, 1 = hit, 2 = blocked
         public int RoundsWon;
         public int ComboTakenCount; // hits currently being received in a combo
         public int LastComboDealt;  // displayed combo counter for attacker
         public int ComboDisplayTimer;
+        public int VariantToggle;   // deterministic alternating attack variant (e.g. Aisyah downward/upward whip)
+        public int ActionAux;       // deterministic per-action counter (e.g. prayer heal ticks / multi-lash stage)
         public long PrevInput;
         public MotionInputBuffer MotionBuffer;
         public ProjectileState Projectile;
@@ -92,7 +98,7 @@ namespace FightingGame.Simulation
         public const int MAX_HEALTH = 1000;
         public const int MAX_SUPER_METER = 1000;
         public const int ROUND_TIME_FRAMES = 99 * 60;
-        public const int SERIALIZED_SIZE = 384;
+        public const int SERIALIZED_SIZE = 400;
 
         public int FrameNumber;
         public int RoundNumber;
@@ -163,6 +169,8 @@ namespace FightingGame.Simulation
                 ComboTakenCount = 0,
                 LastComboDealt = 0,
                 ComboDisplayTimer = 0,
+                VariantToggle = 0,
+                ActionAux = 0,
                 PrevInput = 0,
                 MotionBuffer = default,
                 Projectile = default
@@ -239,6 +247,7 @@ namespace FightingGame.Simulation
             bw.Write(f.SuperMeter);
             bw.Write((int)f.Action);
             bw.Write(f.ActionFrame);
+            bw.Write(f.DanceOriginX);
             bw.Write(f.StunFrames);
             bw.Write(f.InvincibleFrames);
             bw.Write(f.AttackHitConnected);
@@ -246,6 +255,8 @@ namespace FightingGame.Simulation
             bw.Write(f.ComboTakenCount);
             bw.Write(f.LastComboDealt);
             bw.Write(f.ComboDisplayTimer);
+            bw.Write(f.VariantToggle);
+            bw.Write(f.ActionAux);
             bw.Write(f.PrevInput);
             f.MotionBuffer.Write(bw);
             bw.Write(f.Projectile.Active);
@@ -272,6 +283,7 @@ namespace FightingGame.Simulation
                 SuperMeter = br.ReadInt32(),
                 Action = (FighterAction)br.ReadInt32(),
                 ActionFrame = br.ReadInt32(),
+                DanceOriginX = br.ReadInt32(),
                 StunFrames = br.ReadInt32(),
                 InvincibleFrames = br.ReadInt32(),
                 AttackHitConnected = br.ReadInt32(),
@@ -279,6 +291,8 @@ namespace FightingGame.Simulation
                 ComboTakenCount = br.ReadInt32(),
                 LastComboDealt = br.ReadInt32(),
                 ComboDisplayTimer = br.ReadInt32(),
+                VariantToggle = br.ReadInt32(),
+                ActionAux = br.ReadInt32(),
                 PrevInput = br.ReadInt64(),
                 MotionBuffer = MotionInputBuffer.Read(br),
                 Projectile = new ProjectileState

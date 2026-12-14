@@ -3,8 +3,41 @@ guid: 99ea7efffa5a63348be7a648adfe82df
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -208044621850613252
-    second: Kumiko_Heavy_0
+      213: 6670414211668852263
+    second: Kumiko_Heavy_00
+  - first:
+      213: -2118394650626181415
+    second: Kumiko_Heavy_01
+  - first:
+      213: 2178023575025840901
+    second: Kumiko_Heavy_02
+  - first:
+      213: -7487282163010835645
+    second: Kumiko_Heavy_03
+  - first:
+      213: 5490765762710445935
+    second: Kumiko_Heavy_04
+  - first:
+      213: -1029597338682361302
+    second: Kumiko_Heavy_05
+  - first:
+      213: 2453229860214050813
+    second: Kumiko_Heavy_06
+  - first:
+      213: 3275445760556909989
+    second: Kumiko_Heavy_07
+  - first:
+      213: -6021138754105455613
+    second: Kumiko_Heavy_08
+  - first:
+      213: 1661326106924510307
+    second: Kumiko_Heavy_09
+  - first:
+      213: 8981594532264002571
+    second: Kumiko_Heavy_10
+  - first:
+      213: -238413209785214789
+    second: Kumiko_Heavy_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -34,7 +67,7 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 2048
+  maxTextureSize: 4096
   textureSettings:
     serializedVersion: 2
     filterMode: 1
@@ -87,7 +120,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -106,6 +139,182 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
+        y: 640
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09754b2a1b11d151813fc6f816558fd1
+      internalID: 6670414211668852263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Heavy_01
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb8b2da2906f24e5d28debefc68c76f4
+      internalID: -2118394650626181415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Heavy_02
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 640
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d37f73a625a6e23c4d53e4e1df9d21b
+      internalID: 2178023575025840901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Heavy_03
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 640
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fea5d5ba8ef3d023bcee949bf2dd93b6
+      internalID: -7487282163010835645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Heavy_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7b7b3ef866c994dcc282bb483aef15b
+      internalID: 5490765762710445935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Heavy_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 320
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 073ae07e862ba98dcec82a634df09a5f
+      internalID: -1029597338682361302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Heavy_06
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 320
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6db6c5c8dba2765c5b292403676e5508
+      internalID: 2453229860214050813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Heavy_07
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 320
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e95a397221fd2abecb3897c83760447
+      internalID: 3275445760556909989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Heavy_08
+      rect:
+        serializedVersion: 2
+        x: 0
         y: 0
         width: 640
         height: 320
@@ -117,14 +326,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77053d289ccb3234ca8b8c8bdb746f0a
-      internalID: -685604669
+      spriteID: 36f123acfdb45885774d92bff53d937b
+      internalID: -6021138754105455613
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kumiko_Heavy_01
+      name: Kumiko_Heavy_09
       rect:
         serializedVersion: 2
         x: 640
@@ -139,14 +348,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c9b2d28b915d7846ba3f0e92e983521
-      internalID: 759117263
+      spriteID: 54290499158f2e73428855418eddec82
+      internalID: 1661326106924510307
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kumiko_Heavy_02
+      name: Kumiko_Heavy_10
       rect:
         serializedVersion: 2
         x: 1280
@@ -161,14 +370,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4ff7dc925414cbe4792cb8e2a4f821f3
-      internalID: -1670388168
+      spriteID: c2e51600abb1476a96fdb11a6de91b29
+      internalID: 8981594532264002571
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kumiko_Heavy_03
+      name: Kumiko_Heavy_11
       rect:
         serializedVersion: 2
         x: 1920
@@ -183,52 +392,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 713a699c245758e4981d4a4562ded9c5
-      internalID: 1132524298
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Kumiko_Heavy_04
-      rect:
-        serializedVersion: 2
-        x: 2560
-        y: 0
-        width: 640
-        height: 320
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8d967a9cc84788f49a26ce82e5a10320
-      internalID: 922573111
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Kumiko_Heavy_05
-      rect:
-        serializedVersion: 2
-        x: 3200
-        y: 0
-        width: 640
-        height: 320
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 51aa7dbf5ad63a54ba98a8db562b21ca
-      internalID: 1037744934
+      spriteID: 15407730ccaceb127f72dac5bac22177
+      internalID: -238413209785214789
       vertices: []
       indices: 
       edges: []
@@ -237,7 +402,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 928d1355c5717c945a864d8f52a442d4
+    spriteID: 7238bde800ac30345c927fdf1755d6e5
     internalID: 0
     vertices: []
     indices: 
@@ -247,12 +412,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Kumiko_Heavy_00: -685604669
-      Kumiko_Heavy_01: 759117263
-      Kumiko_Heavy_02: -1670388168
-      Kumiko_Heavy_03: 1132524298
-      Kumiko_Heavy_04: 922573111
-      Kumiko_Heavy_05: 1037744934
+      Kumiko_Heavy_00: 6670414211668852263
+      Kumiko_Heavy_01: -2118394650626181415
+      Kumiko_Heavy_02: 2178023575025840901
+      Kumiko_Heavy_03: -7487282163010835645
+      Kumiko_Heavy_04: 5490765762710445935
+      Kumiko_Heavy_05: -1029597338682361302
+      Kumiko_Heavy_06: 2453229860214050813
+      Kumiko_Heavy_07: 3275445760556909989
+      Kumiko_Heavy_08: -6021138754105455613
+      Kumiko_Heavy_09: 1661326106924510307
+      Kumiko_Heavy_10: 8981594532264002571
+      Kumiko_Heavy_11: -238413209785214789
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

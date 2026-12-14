@@ -17,6 +17,7 @@ namespace FightingGame.Simulation
         public int OffsetY;
         public int HalfW;
         public int HalfH;
+        public bool StunsInsteadOfLaunch;
 
         public int TotalFrames => Startup + Active + Recovery;
         public bool IsActive(int frame) => frame >= Startup && frame < Startup + Active;
@@ -31,6 +32,51 @@ namespace FightingGame.Simulation
         public const int PROJECTILE_HALF_W = 340;
         public const int PROJECTILE_HALF_H = 250;
         public const int ROUNDS_TO_WIN = 2;
+        public const int PATRIOT_ID = 0;
+        public const int PRINCIPAL_ID = 1;
+        public const int KUMIKO_ID = 2;
+        public const int AISYAH_ID = 3;
+        public const int MATH_TEACHER_ID = 4;
+        public const int NERD_GUY_ID = 5;
+        public const int GUITARIST_BRO_ID = 6;
+        public const int FIRST_AID_ID = 7;
+        public const int DANCE_MACHINE_ID = FighterRoster.DANCE_MACHINE_ID;
+
+        // Deterministic First Aid (Id=7) Tusuk Ganda (2-hit Syringe) & Self Heal (1.25s = 75f) constants
+        public const int FIRST_AID_JAB1_START = 4;
+        public const int FIRST_AID_JAB1_END = 8;
+        public const int FIRST_AID_JAB2_START = 11;
+        public const int FIRST_AID_JAB2_END = 15;
+        public const int FIRST_AID_HEAL_DURATION = 75;
+        public const int FIRST_AID_HEAL_TICK_AMOUNT = 50;
+
+        // Deterministic 3-dive Garuda Nusantara Ultimate windows for Kumiko (Pancasila Teacher)
+        public const int KUMIKO_DIVE1_START = 8;
+        public const int KUMIKO_DIVE1_END = 18;
+        public const int KUMIKO_DIVE2_START = 22;
+        public const int KUMIKO_DIVE2_END = 32;
+        public const int KUMIKO_DIVE3_START = 36;
+        public const int KUMIKO_DIVE3_END = 50;
+
+        // Deterministic 4-loop Stationery Storm Ultimate windows for Nerd Guy (Id=5)
+        public const int NERD_WAVE1_START = 8;
+        public const int NERD_WAVE1_END = 18;
+        public const int NERD_WAVE2_START = 22;
+        public const int NERD_WAVE2_END = 32;
+        public const int NERD_WAVE3_START = 36;
+        public const int NERD_WAVE3_END = 46;
+        public const int NERD_WAVE4_START = 50;
+        public const int NERD_WAVE4_END = 62;
+
+        // Deterministic 3-lash Tasbih Zamrud Ultimate & Healing Prayer constants for Aisyah
+        public const int AISYAH_LASH1_START = 10;
+        public const int AISYAH_LASH1_END = 18;
+        public const int AISYAH_LASH2_START = 26;
+        public const int AISYAH_LASH2_END = 34;
+        public const int AISYAH_LASH3_START = 42;
+        public const int AISYAH_LASH3_END = 52;
+        public const int AISYAH_PRAY_TICK_FRAMES = 30;  // 0.5s @ 60fps -> +30 HP (60 HP/s = 6% max HP/s)
+        public const int AISYAH_PRAY_HEAL_AMOUNT = 30;
 
         public static void Step(ref FightGameState state, long p1Input, long p2Input)
         {
@@ -149,6 +195,8 @@ namespace FightingGame.Simulation
             ref readonly var profile = ref FighterRoster.Get(f.CharacterId);
             switch (f.Action)
             {
+                case FighterAction.AttackSpecial when f.CharacterId == FighterRoster.DANCE_MACHINE_ID:
+                    data = profile.Fireball; break;
                 case FighterAction.AttackLight:    data = profile.Light; break;
                 case FighterAction.AttackHeavy:    data = profile.Heavy; break;
                 case FighterAction.AttackLowKick:
@@ -169,6 +217,234 @@ namespace FightingGame.Simulation
             {
                 box = default;
                 return false;
+            }
+
+            if (f.CharacterId == DANCE_MACHINE_ID && f.Action == FighterAction.AttackSuper)
+            {
+                int beat = f.ActionFrame - data.Startup;
+                if (beat % 9 >= 4)
+                {
+                    box = default;
+                    return false;
+                }
+                if (beat < 27)
+                {
+                    data.StunsInsteadOfLaunch = true;
+                    data.Pushback = 0;
+                }
+                else
+                {
+                    data.StunsInsteadOfLaunch = false;
+                    data.Hitstop = 11;
+                }
+            }
+
+            // Aisyah (Tasbih Guardian) 3-lash Giant Tasbih Zamrud Ultimate hit windows
+            if (f.CharacterId == AISYAH_ID && f.Action == FighterAction.AttackSuper)
+            {
+                bool inLash1 = f.ActionFrame >= AISYAH_LASH1_START && f.ActionFrame <= AISYAH_LASH1_END;
+                bool inLash2 = f.ActionFrame >= AISYAH_LASH2_START && f.ActionFrame <= AISYAH_LASH2_END;
+                bool inLash3 = f.ActionFrame >= AISYAH_LASH3_START && f.ActionFrame <= AISYAH_LASH3_END;
+                if (!inLash1 && !inLash2 && !inLash3)
+                {
+                    box = default;
+                    return false;
+                }
+
+                if (!inLash3)
+                {
+                    data.Pushback = 70;
+                    data.Hitstop = 6;
+                    data.Hitstun = 28;
+                }
+                else
+                {
+                    data.Damage = 125;
+                    data.Pushback = 360;
+                    data.Hitstop = 12;
+                }
+
+                box = new FixBox
+                {
+                    CenterX = f.PosX + f.Facing * data.ReachX,
+                    CenterY = f.PosY + data.OffsetY,
+                    HalfW = data.HalfW,
+                    HalfH = data.HalfH
+                };
+                return true;
+            }
+
+            // Kumiko (Pancasila Teacher) signature moving/multi-hit hologram attack hitboxes
+            // (AttackLight is a crisp melee Bintang burst using profile.Light directly;
+            //  AttackSpecial summons the ranged Rantai projectile via ProjectileState)
+            if (f.CharacterId == KUMIKO_ID)
+            {
+                if (f.Action == FighterAction.AttackHeavy && f.IsGrounded)
+                {
+                    // Red Hologram Banteng emerging from BEHIND Kumiko (-1.55u) and charging forward (+4.45u)
+                    int t = f.ActionFrame - data.Startup;
+                    int bullDist = -1550 + t * 350;
+                    box = new FixBox
+                    {
+                        CenterX = f.PosX + f.Facing * bullDist,
+                        CenterY = f.PosY + data.OffsetY,
+                        HalfW = data.HalfW,
+                        HalfH = data.HalfH
+                    };
+                    return true;
+                }
+
+                if (f.Action == FighterAction.AttackSuper)
+                {
+                    // Golden Hologram Garuda Nusantara diving 3 separate times!
+                    bool inDive1 = f.ActionFrame >= KUMIKO_DIVE1_START && f.ActionFrame <= KUMIKO_DIVE1_END;
+                    bool inDive2 = f.ActionFrame >= KUMIKO_DIVE2_START && f.ActionFrame <= KUMIKO_DIVE2_END;
+                    bool inDive3 = f.ActionFrame >= KUMIKO_DIVE3_START && f.ActionFrame <= KUMIKO_DIVE3_END;
+                    if (!inDive1 && !inDive2 && !inDive3)
+                    {
+                        box = default;
+                        return false;
+                    }
+
+                    // Keep opponent in combo for dives 1 & 2; huge launch on climactic dive 3!
+                    if (!inDive3)
+                    {
+                        data.Pushback = 85;
+                        data.Hitstop = 6;
+                    }
+                    else
+                    {
+                        data.Pushback = 360;
+                        data.Hitstop = 12;
+                    }
+                }
+            }
+
+            // Nerd Guy (Id=5): Ultimate — Stationery Storm throws all backpack tools in 4 consecutive loops!
+            if (f.CharacterId == NERD_GUY_ID && f.Action == FighterAction.AttackSuper)
+            {
+                bool inW1 = f.ActionFrame >= NERD_WAVE1_START && f.ActionFrame <= NERD_WAVE1_END;
+                bool inW2 = f.ActionFrame >= NERD_WAVE2_START && f.ActionFrame <= NERD_WAVE2_END;
+                bool inW3 = f.ActionFrame >= NERD_WAVE3_START && f.ActionFrame <= NERD_WAVE3_END;
+                bool inW4 = f.ActionFrame >= NERD_WAVE4_START && f.ActionFrame <= NERD_WAVE4_END;
+                if (!inW1 && !inW2 && !inW3 && !inW4)
+                {
+                    box = default;
+                    return false;
+                }
+
+                // Waves 1..3 keep enemy trapped in rapid stationery barrage; Wave 4 delivers climactic knockback!
+                if (!inW4)
+                {
+                    data.Pushback = 70;
+                    data.Hitstop = 4;
+                }
+                else
+                {
+                    data.Pushback = 380;
+                    data.Hitstop = 11;
+                }
+            }
+
+            // Math Teacher (Id=4) ranged chalk throws (~2x Patriot reach) & hurled spinning Pythagoras chalkboard Ultimate
+            if (f.CharacterId == MATH_TEACHER_ID)
+            {
+                if (f.Action == FighterAction.AttackLight)
+                {
+                    // J — Chalk Throw: fast flying chalk traveling +1.20u -> +3.60u
+                    int t = f.ActionFrame - data.Startup;
+                    int chalkDist = 1200 + t * 265;
+                    box = new FixBox
+                    {
+                        CenterX = f.PosX + f.Facing * chalkDist,
+                        CenterY = f.PosY + data.OffsetY,
+                        HalfW = data.HalfW,
+                        HalfH = data.HalfH
+                    };
+                    return true;
+                }
+
+                if (f.Action == FighterAction.AttackHeavy && f.IsGrounded)
+                {
+                    // K — Heavy Chalk: farther flying chalk traveling +1.35u -> +4.55u
+                    int t = f.ActionFrame - data.Startup;
+                    int chalkDist = 1350 + t * 245;
+                    box = new FixBox
+                    {
+                        CenterX = f.PosX + f.Facing * chalkDist,
+                        CenterY = f.PosY + data.OffsetY,
+                        HalfW = data.HalfW,
+                        HalfH = data.HalfH
+                    };
+                    return true;
+                }
+
+                if (f.Action == FighterAction.AttackSuper)
+                {
+                    // UJIAN AKHIR: spinning Pythagoras chalkboard hurled across the arena (+1.20u -> +5.20u)
+                    int t = f.ActionFrame - data.Startup;
+                    int boardDist = 1200 + t * 235;
+                    box = new FixBox
+                    {
+                        CenterX = f.PosX + f.Facing * boardDist,
+                        CenterY = f.PosY + data.OffsetY,
+                        HalfW = data.HalfW,
+                        HalfH = data.HalfH
+                    };
+                    return true;
+                }
+            }
+
+            // First Aid (Id=7): Tusuk Ganda (2-hit rapid cyan syringe jabs) & AMBULANCE RUSH charging across arena!
+            if (f.CharacterId == FIRST_AID_ID)
+            {
+                if (f.Action == FighterAction.AttackLight)
+                {
+                    bool inJab1 = f.ActionFrame >= FIRST_AID_JAB1_START && f.ActionFrame <= FIRST_AID_JAB1_END;
+                    bool inJab2 = f.ActionFrame >= FIRST_AID_JAB2_START && f.ActionFrame <= FIRST_AID_JAB2_END;
+                    if (!inJab1 && !inJab2)
+                    {
+                        box = default;
+                        return false;
+                    }
+
+                    int reach = inJab1 ? data.ReachX : data.ReachX + 120;
+                    if (inJab1)
+                    {
+                        data.Pushback = 50;
+                        data.Hitstop = 3;
+                        data.Hitstun = 18;
+                    }
+                    else
+                    {
+                        data.Pushback = 135;
+                        data.Hitstop = 5;
+                    }
+
+                    box = new FixBox
+                    {
+                        CenterX = f.PosX + f.Facing * reach,
+                        CenterY = f.PosY + data.OffsetY,
+                        HalfW = data.HalfW,
+                        HalfH = data.HalfH
+                    };
+                    return true;
+                }
+
+                if (f.Action == FighterAction.AttackSuper)
+                {
+                    // AMBULANCE RUSH: speeding emergency ambulance charging from behind (-2.6u -> +5.45u)
+                    int t = f.ActionFrame - data.Startup;
+                    int ambDist = -2600 + t * 350;
+                    box = new FixBox
+                    {
+                        CenterX = f.PosX + f.Facing * ambDist,
+                        CenterY = f.PosY + data.OffsetY,
+                        HalfW = data.HalfW,
+                        HalfH = data.HalfH
+                    };
+                    return true;
+                }
             }
 
             box = new FixBox
@@ -271,6 +547,91 @@ namespace FightingGame.Simulation
                 return;
             }
 
+            if (f.Action == FighterAction.HealingPrayer)
+            {
+                // Aisyah: hold Heavy (K) to channel Healing Prayer (+30 HP every 0.5s = 60 HP/s, interrupted on hit!)
+                bool holdHeavy = FightInputReader.Has(input, FightInputFlags.Heavy);
+                bool interruptMove = FightInputReader.Has(input, FightInputFlags.Left) ||
+                                     FightInputReader.Has(input, FightInputFlags.Right) ||
+                                     FightInputReader.Has(input, FightInputFlags.Up);
+                bool pressOther = FightInputReader.JustPressed(input, f.PrevInput, FightInputFlags.Light) ||
+                                  FightInputReader.JustPressed(input, f.PrevInput, FightInputFlags.Special);
+
+                // Allow immediate cancel into Super (K+L) or Light/Special
+                if (pressOther && TryStartAttackFromInput(ref state, playerIdx, ref f, in profile, input, allowLight: true, allowHeavy: false, allowSpecials: true, allowSuper: true))
+                {
+                    return;
+                }
+
+                f.VelX = 0;
+                ApplyPhysics(ref f);
+
+                if (f.ActionFrame > 0 && (f.ActionFrame % AISYAH_PRAY_TICK_FRAMES) == 0 && f.Health < f.MaxHealth)
+                {
+                    int heal = Math.Min(AISYAH_PRAY_HEAL_AMOUNT, f.MaxHealth - f.Health);
+                    f.Health += heal;
+                    f.ActionAux++;
+                    AddMeter(ref f, 12);
+                }
+
+                if (!f.IsGrounded || interruptMove || (!holdHeavy && f.ActionFrame >= 10))
+                {
+                    f.Action = f.IsGrounded ? FighterAction.Idle : FighterAction.Jump;
+                    f.ActionFrame = 0;
+                }
+                return;
+            }
+
+            if (f.Action == FighterAction.DivineGuard)
+            {
+                // Aisyah: hold Special (L) to raise her green book with emerald ward shield (0 chip vs normal attacks)
+                bool holdSpec = FightInputReader.Has(input, FightInputFlags.Special);
+                if (FightInputReader.JustPressed(input, f.PrevInput, FightInputFlags.Heavy) &&
+                    TryStartAttackFromInput(ref state, playerIdx, ref f, in profile, input, allowLight: false, allowHeavy: false, allowSpecials: false, allowSuper: true))
+                {
+                    return;
+                }
+
+                f.VelX = 0;
+                ApplyPhysics(ref f);
+
+                if (!f.IsGrounded || (!holdSpec && f.ActionFrame >= 12))
+                {
+                    f.Action = f.IsGrounded ? FighterAction.Idle : FighterAction.Jump;
+                    f.ActionFrame = 0;
+                }
+                return;
+            }
+
+            if (f.Action == FighterAction.SelfHeal)
+            {
+                // First Aid: grounded Self Heal (1.25s = 75 frames), restores +150 HP in 3 medical ticks (+50 each)
+                bool pressAttack = FightInputReader.JustPressed(input, f.PrevInput, FightInputFlags.Heavy) ||
+                                   FightInputReader.JustPressed(input, f.PrevInput, FightInputFlags.Special);
+                if (pressAttack && TryStartAttackFromInput(ref state, playerIdx, ref f, in profile, input, allowLight: false, allowHeavy: false, allowSpecials: false, allowSuper: true, isCancel: true))
+                {
+                    return;
+                }
+
+                f.VelX = 0;
+                ApplyPhysics(ref f);
+
+                if ((f.ActionFrame == 25 || f.ActionFrame == 50 || f.ActionFrame == 72) && f.Health < f.MaxHealth)
+                {
+                    int heal = Math.Min(FIRST_AID_HEAL_TICK_AMOUNT, f.MaxHealth - f.Health);
+                    f.Health += heal;
+                    f.ActionAux++;
+                    AddMeter(ref f, 10);
+                }
+
+                if (!f.IsGrounded || f.ActionFrame >= FIRST_AID_HEAL_DURATION)
+                {
+                    f.Action = f.IsGrounded ? FighterAction.Idle : FighterAction.Jump;
+                    f.ActionFrame = 0;
+                }
+                return;
+            }
+
             if (f.Action == FighterAction.Taunt)
             {
                 // Mid-taunt swagger meter bonus
@@ -299,8 +660,25 @@ namespace FightingGame.Simulation
 
                 AttackData data = GetAttackData(in profile, f.Action);
 
-                // Fireball spawns projectile on startup frame
-                if (f.Action == FighterAction.AttackSpecial &&
+                // First Aid Tusuk Ganda: reset hit flag on frame 11 for the 2nd rapid syringe jab!
+                if (f.CharacterId == FIRST_AID_ID &&
+                    f.Action == FighterAction.AttackLight &&
+                    f.ActionFrame == FIRST_AID_JAB2_START)
+                {
+                    f.AttackHitConnected = 0;
+                }
+
+                if (f.CharacterId == FighterRoster.DANCE_MACHINE_ID && f.Action == FighterAction.AttackSpecial)
+                {
+                    int otherX = playerIdx == 0 ? state.P2.PosX : state.P1.PosX;
+                    int gap = (otherX - f.PosX) * f.Facing - 1150;
+                    f.VelX = 0;
+                    if (f.ActionFrame < data.Startup)
+                        f.VelX = f.Facing * Math.Min(480, Math.Max(0, gap));
+                    else if (!data.IsActive(f.ActionFrame))
+                        f.VelX = (f.DanceOriginX - f.PosX) / (data.TotalFrames - f.ActionFrame + 1);
+                }
+                else if (f.Action == FighterAction.AttackSpecial &&
                     f.ActionFrame == data.Startup &&
                     f.Projectile.Active == 0)
                 {
@@ -316,6 +694,12 @@ namespace FightingGame.Simulation
                     };
                 }
 
+                // Kepala Sekolah (Id=1) Heavy Uppercut forward power lunge on startup
+                if (f.CharacterId == PRINCIPAL_ID && f.Action == FighterAction.AttackHeavy && f.IsGrounded && f.ActionFrame == data.Startup)
+                {
+                    f.VelX = f.Facing * 115;
+                }
+
                 // Rising Uppercut lunge impulse on startup
                 if (f.Action == FighterAction.AttackUppercut && f.ActionFrame == data.Startup)
                 {
@@ -324,9 +708,104 @@ namespace FightingGame.Simulation
                 }
 
                 // Super forward rush burst
-                if (f.Action == FighterAction.AttackSuper && f.ActionFrame == data.Startup)
+                if (f.Action == FighterAction.AttackSuper)
                 {
-                    f.VelX = f.Facing * 195;
+                    if (f.CharacterId == FighterRoster.DANCE_MACHINE_ID)
+                    {
+                        int beat = f.ActionFrame - data.Startup;
+                        if (beat >= 0 && beat < data.Active && beat % 9 == 0)
+                            f.AttackHitConnected = 0;
+                        f.VelX = beat < 0 ? f.Facing * 125 : 0;
+                    }
+                    else if (f.CharacterId == AISYAH_ID)
+                    {
+                        // Reset hit flag at each of the 3 alternating Giant Tasbih Zamrud lashes!
+                        if (f.ActionFrame == AISYAH_LASH1_START ||
+                            f.ActionFrame == AISYAH_LASH2_START ||
+                            f.ActionFrame == AISYAH_LASH3_START)
+                        {
+                            f.AttackHitConnected = 0;
+                        }
+                        f.VelX = 0;
+                    }
+                    else if (f.CharacterId == KUMIKO_ID)
+                    {
+                        // Reset hit flag at the start of each of the 3 Garuda dive beats!
+                        if (f.ActionFrame == KUMIKO_DIVE1_START ||
+                            f.ActionFrame == KUMIKO_DIVE2_START ||
+                            f.ActionFrame == KUMIKO_DIVE3_START)
+                        {
+                            f.AttackHitConnected = 0;
+                        }
+                    }
+                    else if (f.CharacterId == NERD_GUY_ID)
+                    {
+                        // Reset hit flag at the start of each of the 4 Stationery Storm throw loops!
+                        if (f.ActionFrame == NERD_WAVE1_START ||
+                            f.ActionFrame == NERD_WAVE2_START ||
+                            f.ActionFrame == NERD_WAVE3_START ||
+                            f.ActionFrame == NERD_WAVE4_START)
+                        {
+                            f.AttackHitConnected = 0;
+                        }
+                        f.VelX = 0;
+                    }
+                    else if (f.CharacterId == PATRIOT_ID)
+                    {
+                        // ONE PUNCH: stay planted charging golden orb -> explosive rapid dash -> single devastating strike!
+                        int dashStart = Math.Max(1, data.Startup - 3);
+                        if (f.ActionFrame < dashStart)
+                        {
+                            f.VelX = 0;
+                        }
+                        else if (f.ActionFrame == dashStart)
+                        {
+                            f.VelX = f.Facing * 440;
+                        }
+                        else if (f.ActionFrame == data.Startup)
+                        {
+                            f.VelX = f.Facing * 240;
+                        }
+                        else if (f.ActionFrame == data.Startup + data.Active)
+                        {
+                            f.VelX = 0;
+                        }
+                    }
+                    else if (f.CharacterId == PRINCIPAL_ID)
+                    {
+                        // TATA TERTIB: stays planted proclaiming rulebook -> explosive crimson bull-charge -> rising uppercut smash!
+                        int dashStart = Math.Max(1, data.Startup - 3);
+                        if (f.ActionFrame < dashStart)
+                        {
+                            f.VelX = 0;
+                        }
+                        else if (f.ActionFrame == dashStart)
+                        {
+                            f.VelX = f.Facing * 360;
+                        }
+                        else if (f.ActionFrame == data.Startup)
+                        {
+                            f.VelX = f.Facing * 185;
+                        }
+                        else if (f.ActionFrame == data.Startup + data.Active)
+                        {
+                            f.VelX = 0;
+                        }
+                    }
+                    else if (f.CharacterId == MATH_TEACHER_ID)
+                    {
+                        // UJIAN AKHIR: stays firmly planted writing a²+b²=c² on the chalkboard, then hurls it forward!
+                        f.VelX = 0;
+                    }
+                    else if (f.CharacterId == FIRST_AID_ID)
+                    {
+                        // AMBULANCE RUSH: stays planted signalling the speeding emergency ambulance!
+                        f.VelX = 0;
+                    }
+                    else if (f.ActionFrame == data.Startup)
+                    {
+                        f.VelX = f.Facing * (data.StunsInsteadOfLaunch ? 80 : 195);
+                    }
                 }
 
                 ApplyPhysics(ref f);
@@ -422,17 +901,17 @@ namespace FightingGame.Simulation
             if (f.Action == FighterAction.AttackLight)
             {
                 // Light -> Heavy, Special, or Super
-                return TryStartAttackFromInput(ref state, playerIdx, ref f, in profile, input, allowLight: false, allowHeavy: true, allowSpecials: true, allowSuper: true);
+                return TryStartAttackFromInput(ref state, playerIdx, ref f, in profile, input, allowLight: false, allowHeavy: true, allowSpecials: true, allowSuper: true, isCancel: true);
             }
             if (f.Action == FighterAction.AttackHeavy || f.Action == FighterAction.AttackLowKick)
             {
                 // Heavy / Low Sweep -> Special or Super
-                return TryStartAttackFromInput(ref state, playerIdx, ref f, in profile, input, allowLight: false, allowHeavy: false, allowSpecials: true, allowSuper: true);
+                return TryStartAttackFromInput(ref state, playerIdx, ref f, in profile, input, allowLight: false, allowHeavy: false, allowSpecials: true, allowSuper: true, isCancel: true);
             }
             if (f.Action == FighterAction.AttackSpecial || f.Action == FighterAction.AttackUppercut)
             {
                 // Special -> Super Cancel!
-                return TryStartAttackFromInput(ref state, playerIdx, ref f, in profile, input, allowLight: false, allowHeavy: false, allowSpecials: false, allowSuper: true);
+                return TryStartAttackFromInput(ref state, playerIdx, ref f, in profile, input, allowLight: false, allowHeavy: false, allowSpecials: false, allowSuper: true, isCancel: true);
             }
             return false;
         }
@@ -446,7 +925,8 @@ namespace FightingGame.Simulation
             bool allowLight,
             bool allowHeavy,
             bool allowSpecials,
-            bool allowSuper)
+            bool allowSuper,
+            bool isCancel = false)
         {
             bool pressLight = FightInputReader.JustPressed(input, f.PrevInput, FightInputFlags.Light);
             bool pressHeavy = FightInputReader.JustPressed(input, f.PrevInput, FightInputFlags.Heavy);
@@ -466,9 +946,10 @@ namespace FightingGame.Simulation
                 if (superShortcut || f.MotionBuffer.HasDoubleQCF())
                 {
                     f.SuperMeter = 0;
-                    f.InvincibleFrames = 14;
+                    bool longStartupSuper = f.CharacterId == PATRIOT_ID || f.CharacterId == PRINCIPAL_ID || f.CharacterId == MATH_TEACHER_ID || f.CharacterId == FIRST_AID_ID;
+                    f.InvincibleFrames = longStartupSuper ? profile.Super.Startup + 4 : 14;
                     StartAttack(ref f, FighterAction.AttackSuper);
-                    state.SuperFlashFrames = 18;
+                    state.SuperFlashFrames = longStartupSuper ? 22 : 18;
                     state.SuperFlashOwner = playerIdx;
                     return true;
                 }
@@ -487,9 +968,19 @@ namespace FightingGame.Simulation
                 }
 
                 bool qcfInput = pressSpecial || ((pressLight || pressHeavy) && f.MotionBuffer.HasQCF());
+                if (f.CharacterId == AISYAH_ID && pressSpecial && !holdUp)
+                {
+                    // Aisyah L · Divine Book Guard (blocks attacks with emerald aura & 0 chip damage!)
+                    f.Action = FighterAction.DivineGuard;
+                    f.ActionFrame = 0;
+                    f.AttackHitConnected = 0;
+                    f.VelX = 0;
+                    return true;
+                }
                 if (qcfInput && f.Projectile.Active == 0)
                 {
                     AddMeter(ref f, 40);
+                    if (f.CharacterId == FighterRoster.DANCE_MACHINE_ID) f.DanceOriginX = f.PosX;
                     StartAttack(ref f, FighterAction.AttackSpecial);
                     return true;
                 }
@@ -498,14 +989,40 @@ namespace FightingGame.Simulation
             // 3. NORMALS
             if (allowHeavy && pressHeavy)
             {
-                AddMeter(ref f, 25);
                 bool holdDown = FightInputReader.Has(input, FightInputFlags.Down);
+                if (f.CharacterId == AISYAH_ID && f.IsGrounded && !holdDown)
+                {
+                    // Aisyah K · Healing Prayer (hold to channel prayer & restore HP)
+                    f.Action = FighterAction.HealingPrayer;
+                    f.ActionFrame = 0;
+                    f.ActionAux = 0;
+                    f.AttackHitConnected = 0;
+                    f.VelX = 0;
+                    return true;
+                }
+                if (f.CharacterId == FIRST_AID_ID && f.IsGrounded && !holdDown && !isCancel && f.Health < f.MaxHealth)
+                {
+                    // First Aid K · Self Heal (1.25s grounded heal when HP < MaxHealth!)
+                    f.Action = FighterAction.SelfHeal;
+                    f.ActionFrame = 0;
+                    f.ActionAux = 0;
+                    f.AttackHitConnected = 0;
+                    f.VelX = 0;
+                    return true;
+                }
+                AddMeter(ref f, 25);
                 StartAttack(ref f, (f.IsGrounded && holdDown) ? FighterAction.AttackLowKick : FighterAction.AttackHeavy);
                 return true;
             }
             if (allowLight && pressLight)
             {
                 AddMeter(ref f, 15);
+                if (f.CharacterId == AISYAH_ID)
+                {
+                    // Alternate downward (0) and upward (1) Tasbih Whip on each cast
+                    f.ActionAux = f.VariantToggle & 1;
+                    f.VariantToggle ^= 1;
+                }
                 StartAttack(ref f, FighterAction.AttackLight);
                 return true;
             }
@@ -595,11 +1112,16 @@ namespace FightingGame.Simulation
             FixBox hurtbox = GetHurtbox(in defender);
             if (!hitbox.Overlaps(in hurtbox)) return;
 
+            bool isSuper = attacker.Action == FighterAction.AttackSuper;
+            bool isKumikoEarlyDive = isSuper && attacker.CharacterId == KUMIKO_ID && attacker.ActionFrame < KUMIKO_DIVE3_START;
+            bool isAisyahEarlyLash = isSuper && attacker.CharacterId == AISYAH_ID && attacker.ActionFrame < AISYAH_LASH3_START;
+            bool isNerdEarlyWave = isSuper && attacker.CharacterId == NERD_GUY_ID && attacker.ActionFrame < NERD_WAVE4_START;
+            bool isDanceMachineEarlyBeat = isSuper && attacker.CharacterId == DANCE_MACHINE_ID &&
+                                           (attacker.ActionFrame - FighterRoster.Get(DANCE_MACHINE_ID).Super.Startup) < 27;
             bool isHeavyKnockdown = attacker.Action == FighterAction.AttackHeavy ||
                                     attacker.Action == FighterAction.AttackLowKick ||
                                     attacker.Action == FighterAction.AttackUppercut ||
-                                    attacker.Action == FighterAction.AttackSuper;
-            bool isSuper = attacker.Action == FighterAction.AttackSuper;
+                                    (isSuper && !isKumikoEarlyDive && !isAisyahEarlyLash && !isNerdEarlyWave && !isDanceMachineEarlyBeat);
             int sparkX = (hitbox.CenterX + hurtbox.CenterX) / 2;
             int sparkY = hitbox.CenterY;
 
@@ -646,11 +1168,15 @@ namespace FightingGame.Simulation
         {
             bool holdingBack = (defender.Facing == 1 && FightInputReader.Has(defenderInput, FightInputFlags.Left)) ||
                                (defender.Facing == -1 && FightInputReader.Has(defenderInput, FightInputFlags.Right));
-            bool canBlock = defender.IsGrounded && holdingBack &&
-                            (defender.Action == FighterAction.Idle ||
-                             defender.Action == FighterAction.WalkBack ||
-                             defender.Action == FighterAction.Crouch ||
-                             defender.Action == FighterAction.Blockstun);
+            bool aisyahBookWard = defender.CharacterId == AISYAH_ID && defender.IsGrounded &&
+                                  (defender.Action == FighterAction.DivineGuard ||
+                                   (defender.Action == FighterAction.Blockstun && FightInputReader.Has(defenderInput, FightInputFlags.Special)));
+            bool canBlock = aisyahBookWard ||
+                            (defender.IsGrounded && holdingBack &&
+                             (defender.Action == FighterAction.Idle ||
+                              defender.Action == FighterAction.WalkBack ||
+                              defender.Action == FighterAction.Crouch ||
+                              defender.Action == FighterAction.Blockstun));
 
             int pushDir = attacker.PosX <= defender.PosX ? 1 : -1;
             state.HitstopFrames = Math.Max(state.HitstopFrames, data.Hitstop);
@@ -661,11 +1187,30 @@ namespace FightingGame.Simulation
             if (canBlock)
             {
                 state.HitSparkBlocked = 1;
-                defender.Health = Math.Max(1, defender.Health - data.ChipDamage);
+                // Aisyah's Divine Book Guard wards off non-Super attacks for 0 chip damage!
+                // Kumiko's Green Hologram Pohon Beringin Shield halves incoming chip damage & braces pushback!
+                int chip;
+                if (defender.CharacterId == AISYAH_ID)
+                {
+                    chip = isSuper ? Math.Max(1, data.ChipDamage / 2) : 0;
+                }
+                else if (defender.CharacterId == KUMIKO_ID || defender.CharacterId == NERD_GUY_ID)
+                {
+                    // Kumiko's Beringin Shield & Nerd Guy's giant backpack block halve incoming chip damage!
+                    chip = Math.Max(1, data.ChipDamage / 2);
+                }
+                else
+                {
+                    chip = data.ChipDamage;
+                }
+                int blockPush = (defender.CharacterId == KUMIKO_ID || defender.CharacterId == AISYAH_ID)
+                    ? (data.Pushback * 3) / 8
+                    : data.Pushback / 2;
+                defender.Health = Math.Max(1, defender.Health - chip);
                 defender.Action = FighterAction.Blockstun;
                 defender.ActionFrame = 0;
                 defender.StunFrames = data.Blockstun;
-                defender.VelX = pushDir * (data.Pushback / 2);
+                defender.VelX = pushDir * blockPush;
                 AddMeter(ref attacker, 35);
                 AddMeter(ref defender, 45);
                 return true;
@@ -694,6 +1239,15 @@ namespace FightingGame.Simulation
                     defender.VelY = 260;
                     if (defender.PosY <= 0) defender.PosY = 20;
                     state.HitstopFrames = Math.Max(state.HitstopFrames, 14);
+                }
+                else if (data.StunsInsteadOfLaunch)
+                {
+                    // Sonic stun super (e.g., Guitarist Bro - Sonic Solo): stuns opponent in place for full Hitstun (96f = 1.6s @ 60fps)
+                    defender.Action = FighterAction.Hitstun;
+                    defender.ActionFrame = 0;
+                    defender.StunFrames = data.Hitstun;
+                    defender.VelX = pushDir * (data.Pushback / 2);
+                    if (!defender.IsGrounded) defender.VelY = 60;
                 }
                 else if (launches)
                 {
@@ -827,7 +1381,9 @@ namespace FightingGame.Simulation
                    action == FighterAction.Wakeup ||
                    action == FighterAction.Knockout ||
                    action == FighterAction.Victory ||
-                   action == FighterAction.Taunt;
+                   action == FighterAction.Taunt ||
+                   action == FighterAction.HealingPrayer ||
+                   action == FighterAction.SelfHeal;
         }
     }
 }

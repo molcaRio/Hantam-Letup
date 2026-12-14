@@ -3,8 +3,41 @@ guid: b644d71a068601d41b8d69a6838f117a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1088652271804791433
-    second: Sigma_Knockdown_0
+      213: 5363371054638607629
+    second: Sigma_Knockdown_00
+  - first:
+      213: 2327225337177428108
+    second: Sigma_Knockdown_01
+  - first:
+      213: 4509150150492484382
+    second: Sigma_Knockdown_02
+  - first:
+      213: -109580356978387710
+    second: Sigma_Knockdown_03
+  - first:
+      213: 8599194874142004881
+    second: Sigma_Knockdown_04
+  - first:
+      213: -40382197375268754
+    second: Sigma_Knockdown_05
+  - first:
+      213: -1946227291346325913
+    second: Sigma_Knockdown_06
+  - first:
+      213: 5079370628941728279
+    second: Sigma_Knockdown_07
+  - first:
+      213: -1877887130022273286
+    second: Sigma_Knockdown_08
+  - first:
+      213: 6177828084377630471
+    second: Sigma_Knockdown_09
+  - first:
+      213: -3017074600460377878
+    second: Sigma_Knockdown_10
+  - first:
+      213: -5980466739022522439
+    second: Sigma_Knockdown_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,7 +107,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -102,7 +135,183 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sigma_Knockdown_0
+      name: Sigma_Knockdown_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9d274047250da4aff28d1dfa27241c2
+      internalID: 5363371054638607629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Knockdown_01
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 600
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b86d1200d10df92af1cefe7f783ad9c
+      internalID: 2327225337177428108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Knockdown_02
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 600
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 512dc7da217fca33bfa449022b021ca1
+      internalID: 4509150150492484382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Knockdown_03
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 600
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf264e60b8d5bc02b87229c78564120f
+      internalID: -109580356978387710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Knockdown_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36f57e2fff6cd8c5db68efcf7f5b8141
+      internalID: 8599194874142004881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Knockdown_05
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 300
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 644a9673fd715fc71167ec7241c6794b
+      internalID: -40382197375268754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Knockdown_06
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 300
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c82ffe5cf1eb6fbd3fef6577d90c22ee
+      internalID: -1946227291346325913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Knockdown_07
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 300
+        width: 480
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f7fb4668f350c727ff646a671f68fa2
+      internalID: 5079370628941728279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sigma_Knockdown_08
       rect:
         serializedVersion: 2
         x: 0
@@ -117,14 +326,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6c9c57be44ed1cf4b880606cafaefe1a
-      internalID: 1088652271804791433
+      spriteID: 0ac36bb33a0e276ad8f1fbdaa0a5acca
+      internalID: -1877887130022273286
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sigma_Knockdown_1
+      name: Sigma_Knockdown_09
       rect:
         serializedVersion: 2
         x: 480
@@ -139,14 +348,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e837d4c47511f784f911335e3e78c7e3
-      internalID: 5620649
+      spriteID: 6ad843f9089d205c43d0145f5197425b
+      internalID: 6177828084377630471
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sigma_Knockdown_2
+      name: Sigma_Knockdown_10
       rect:
         serializedVersion: 2
         x: 960
@@ -161,14 +370,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f66b78c78a03854fbf8ff63604f8c19
-      internalID: -967627163
+      spriteID: 47fc131b2a73ec397ac2aca27122b3d7
+      internalID: -3017074600460377878
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sigma_Knockdown_3
+      name: Sigma_Knockdown_11
       rect:
         serializedVersion: 2
         x: 1440
@@ -183,52 +392,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c3a34c7e5012e74da258eede15d321e
-      internalID: -668705623
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sigma_Knockdown_4
-      rect:
-        serializedVersion: 2
-        x: 1920
-        y: 0
-        width: 480
-        height: 300
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a16842708255c254e880db6d6902fc7b
-      internalID: 326901530
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sigma_Knockdown_5
-      rect:
-        serializedVersion: 2
-        x: 2400
-        y: 0
-        width: 480
-        height: 300
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ecf1e1611c02c4d49a88c31c3a475876
-      internalID: 327210073
+      spriteID: ec4c647764349457e34e52dd50c5ee9a
+      internalID: -5980466739022522439
       vertices: []
       indices: 
       edges: []
@@ -237,7 +402,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: e03dfda07b2e082498edc2f136ce3879
+    spriteID: 7bbba9136ba458c9f700a1ece800717c
     internalID: 0
     vertices: []
     indices: 
@@ -247,12 +412,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Sigma_Knockdown_0: 1088652271804791433
-      Sigma_Knockdown_1: 5620649
-      Sigma_Knockdown_2: -967627163
-      Sigma_Knockdown_3: -668705623
-      Sigma_Knockdown_4: 326901530
-      Sigma_Knockdown_5: 327210073
+      Sigma_Knockdown_00: 5363371054638607629
+      Sigma_Knockdown_01: 2327225337177428108
+      Sigma_Knockdown_02: 4509150150492484382
+      Sigma_Knockdown_03: -109580356978387710
+      Sigma_Knockdown_04: 8599194874142004881
+      Sigma_Knockdown_05: -40382197375268754
+      Sigma_Knockdown_06: -1946227291346325913
+      Sigma_Knockdown_07: 5079370628941728279
+      Sigma_Knockdown_08: -1877887130022273286
+      Sigma_Knockdown_09: 6177828084377630471
+      Sigma_Knockdown_10: -3017074600460377878
+      Sigma_Knockdown_11: -5980466739022522439
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

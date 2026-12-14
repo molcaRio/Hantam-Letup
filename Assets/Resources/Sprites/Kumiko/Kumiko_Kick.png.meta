@@ -3,8 +3,41 @@ guid: 995c55527513dca42a819ef72c743aad
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3588505368138698124
-    second: Kumiko_Kick_0
+      213: -53961161812085916
+    second: Kumiko_Kick_00
+  - first:
+      213: -8728954713603741026
+    second: Kumiko_Kick_01
+  - first:
+      213: 1527574321440818801
+    second: Kumiko_Kick_02
+  - first:
+      213: 5374609505904212768
+    second: Kumiko_Kick_03
+  - first:
+      213: -3459203391776470872
+    second: Kumiko_Kick_04
+  - first:
+      213: 3692721291484364041
+    second: Kumiko_Kick_05
+  - first:
+      213: -6054371320460969267
+    second: Kumiko_Kick_06
+  - first:
+      213: 2732997324763218675
+    second: Kumiko_Kick_07
+  - first:
+      213: 7294224970445055817
+    second: Kumiko_Kick_08
+  - first:
+      213: -5081025259322995124
+    second: Kumiko_Kick_09
+  - first:
+      213: -2806229606956161909
+    second: Kumiko_Kick_10
+  - first:
+      213: 4968459301212532225
+    second: Kumiko_Kick_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -34,7 +67,7 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 2048
+  maxTextureSize: 4096
   textureSettings:
     serializedVersion: 2
     filterMode: 1
@@ -87,7 +120,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -106,6 +139,182 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
+        y: 640
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84f836b7d420ee99f2b57311c64ba170
+      internalID: -53961161812085916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Kick_01
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8a4c3b67cd261078289160d4e842064
+      internalID: -8728954713603741026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Kick_02
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 640
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b15e662e9c6ca71b61e4842a1504ff1a
+      internalID: 1527574321440818801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Kick_03
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 640
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14b7cdd68cef35016d155e57b17d4e56
+      internalID: 5374609505904212768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Kick_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ceb67fafb6251bb2080890972a26678
+      internalID: -3459203391776470872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Kick_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 320
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05ce763cf0fb19660392987fc3723ff5
+      internalID: 3692721291484364041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Kick_06
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 320
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4a95d035d4849db098864a2076c428d
+      internalID: -6054371320460969267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Kick_07
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 320
+        width: 640
+        height: 320
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8e3ad1eb4de7601f0464c5a1fcf4739
+      internalID: 2732997324763218675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kumiko_Kick_08
+      rect:
+        serializedVersion: 2
+        x: 0
         y: 0
         width: 640
         height: 320
@@ -117,14 +326,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 096786abfbc82294e9b3beb978949bcb
-      internalID: -1389278434
+      spriteID: 0e2b8a2df968456f3f342327ce146c83
+      internalID: 7294224970445055817
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kumiko_Kick_01
+      name: Kumiko_Kick_09
       rect:
         serializedVersion: 2
         x: 640
@@ -139,14 +348,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 413e48b4f3e780141ad3fcc070818058
-      internalID: 2130277953
+      spriteID: baf4185f5a3f5cb26aca0c9b0d56066d
+      internalID: -5081025259322995124
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kumiko_Kick_02
+      name: Kumiko_Kick_10
       rect:
         serializedVersion: 2
         x: 1280
@@ -161,14 +370,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a2bbea51b61ca6a45a2cc164f0fce71f
-      internalID: -486235041
+      spriteID: f0c145d82e5ea5f0057bdd1decac3b43
+      internalID: -2806229606956161909
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kumiko_Kick_03
+      name: Kumiko_Kick_11
       rect:
         serializedVersion: 2
         x: 1920
@@ -183,52 +392,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c22ac23c4befaef43a00bbfd81a09a80
-      internalID: 1616352343
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Kumiko_Kick_04
-      rect:
-        serializedVersion: 2
-        x: 2560
-        y: 0
-        width: 640
-        height: 320
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c52f47ebc46174a4381c1281bfabd010
-      internalID: -1227977988
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Kumiko_Kick_05
-      rect:
-        serializedVersion: 2
-        x: 3200
-        y: 0
-        width: 640
-        height: 320
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c43204a50eabe324b8ddc517a70bca53
-      internalID: -1964212447
+      spriteID: c9df0b9efe9c9985d1df1a5839585918
+      internalID: 4968459301212532225
       vertices: []
       indices: 
       edges: []
@@ -237,7 +402,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 53c9122df9d0c0d429abab078a85963e
+    spriteID: 4a3231d58bbdf41461dc8743e31c75b1
     internalID: 0
     vertices: []
     indices: 
@@ -247,12 +412,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Kumiko_Kick_00: -1389278434
-      Kumiko_Kick_01: 2130277953
-      Kumiko_Kick_02: -486235041
-      Kumiko_Kick_03: 1616352343
-      Kumiko_Kick_04: -1227977988
-      Kumiko_Kick_05: -1964212447
+      Kumiko_Kick_00: -53961161812085916
+      Kumiko_Kick_01: -8728954713603741026
+      Kumiko_Kick_02: 1527574321440818801
+      Kumiko_Kick_03: 5374609505904212768
+      Kumiko_Kick_04: -3459203391776470872
+      Kumiko_Kick_05: 3692721291484364041
+      Kumiko_Kick_06: -6054371320460969267
+      Kumiko_Kick_07: 2732997324763218675
+      Kumiko_Kick_08: 7294224970445055817
+      Kumiko_Kick_09: -5081025259322995124
+      Kumiko_Kick_10: -2806229606956161909
+      Kumiko_Kick_11: 4968459301212532225
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

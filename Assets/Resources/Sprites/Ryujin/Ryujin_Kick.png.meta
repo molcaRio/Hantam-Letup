@@ -3,8 +3,41 @@ guid: eb080bf9937ad004db76d7022a2268eb
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8348059842658020981
-    second: Ryujin_Kick_0
+      213: -76624553
+    second: Ryujin_Kick_00
+  - first:
+      213: 245819139
+    second: Ryujin_Kick_01
+  - first:
+      213: 450866388
+    second: Ryujin_Kick_02
+  - first:
+      213: -1021038476
+    second: Ryujin_Kick_03
+  - first:
+      213: 1356381888
+    second: Ryujin_Kick_04
+  - first:
+      213: 2137493316
+    second: Ryujin_Kick_05
+  - first:
+      213: 1535586204
+    second: Ryujin_Kick_06
+  - first:
+      213: -58872923
+    second: Ryujin_Kick_07
+  - first:
+      213: 1166368393
+    second: Ryujin_Kick_08
+  - first:
+      213: -1542892132
+    second: Ryujin_Kick_09
+  - first:
+      213: 441743257
+    second: Ryujin_Kick_10
+  - first:
+      213: 1695781243
+    second: Ryujin_Kick_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,7 +107,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -106,8 +139,8 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 500
+        y: 600
+        width: 400
         height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -117,8 +150,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c71fbeae2f83af5488d365a7cfc4f91e
-      internalID: -2044537430
+      spriteID: fb6ecd57bab59ef39bb6a38ec4cb036b
+      internalID: -76624553
       vertices: []
       indices: 
       edges: []
@@ -127,9 +160,9 @@ TextureImporter:
       name: Ryujin_Kick_01
       rect:
         serializedVersion: 2
-        x: 500
-        y: 0
-        width: 500
+        x: 400
+        y: 600
+        width: 400
         height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -139,8 +172,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d897a4792ed0bff4cac0f76458f53819
-      internalID: -1300974206
+      spriteID: 0ea6e70320aeaa8003bacdca36040f71
+      internalID: 245819139
       vertices: []
       indices: 
       edges: []
@@ -149,9 +182,9 @@ TextureImporter:
       name: Ryujin_Kick_02
       rect:
         serializedVersion: 2
-        x: 1000
-        y: 0
-        width: 500
+        x: 800
+        y: 600
+        width: 400
         height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -161,8 +194,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d09501ec6f207954294bc497bcc91613
-      internalID: -1624237050
+      spriteID: 1adfacd40e01ff9edc32bfc5952faa4c
+      internalID: 450866388
       vertices: []
       indices: 
       edges: []
@@ -171,9 +204,9 @@ TextureImporter:
       name: Ryujin_Kick_03
       rect:
         serializedVersion: 2
-        x: 1500
-        y: 0
-        width: 500
+        x: 1200
+        y: 600
+        width: 400
         height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -183,8 +216,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0294b6f2ef159734c9f2f56a860f525f
-      internalID: -1705012486
+      spriteID: c32430740309cc4f6e50bff74dd67546
+      internalID: -1021038476
       vertices: []
       indices: 
       edges: []
@@ -193,9 +226,9 @@ TextureImporter:
       name: Ryujin_Kick_04
       rect:
         serializedVersion: 2
-        x: 2000
-        y: 0
-        width: 500
+        x: 0
+        y: 300
+        width: 400
         height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -205,8 +238,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d2b69982748ff8459f8b9f026aaf063
-      internalID: -1829188159
+      spriteID: 50d8bec09859811a5dc713cc70e03819
+      internalID: 1356381888
       vertices: []
       indices: 
       edges: []
@@ -215,9 +248,9 @@ TextureImporter:
       name: Ryujin_Kick_05
       rect:
         serializedVersion: 2
-        x: 2500
-        y: 0
-        width: 500
+        x: 400
+        y: 300
+        width: 400
         height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -227,8 +260,140 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc4b1f86b520530458c06dfe4e24e093
-      internalID: 611105570
+      spriteID: 7f678f441149f45a6eb7f779fa645b1a
+      internalID: 2137493316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Kick_06
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 300
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b872f9cd6798718ab8376dc8a872089
+      internalID: 1535586204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Kick_07
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 300
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc7daba5f0b4818e0751259302c8ca41
+      internalID: -58872923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Kick_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45855e893a8e72102d8e837e53b9ebc0
+      internalID: 1166368393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Kick_09
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a409559c9de5929143b94bd9aa052ed9
+      internalID: -1542892132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Kick_10
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a547799044984ceec976cfc271c51a2
+      internalID: 441743257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Kick_11
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6513917b508598d8255a00d6497cfed6
+      internalID: 1695781243
       vertices: []
       indices: 
       edges: []
@@ -237,7 +402,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 58794aefea4865248b010775308ec235
+    spriteID: 679992af95193d9e71165235a2fa1ed9
     internalID: 0
     vertices: []
     indices: 
@@ -247,12 +412,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Ryujin_Kick_00: -2044537430
-      Ryujin_Kick_01: -1300974206
-      Ryujin_Kick_02: -1624237050
-      Ryujin_Kick_03: -1705012486
-      Ryujin_Kick_04: -1829188159
-      Ryujin_Kick_05: 611105570
+      Ryujin_Kick_00: -76624553
+      Ryujin_Kick_01: 245819139
+      Ryujin_Kick_02: 450866388
+      Ryujin_Kick_03: -1021038476
+      Ryujin_Kick_04: 1356381888
+      Ryujin_Kick_05: 2137493316
+      Ryujin_Kick_06: 1535586204
+      Ryujin_Kick_07: -58872923
+      Ryujin_Kick_08: 1166368393
+      Ryujin_Kick_09: -1542892132
+      Ryujin_Kick_10: 441743257
+      Ryujin_Kick_11: 1695781243
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

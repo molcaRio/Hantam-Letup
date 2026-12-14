@@ -2,33 +2,92 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using FightingGame.Netcode;
 using FightingGame.Simulation;
+using FightingGame.WebJoystick;
 
 namespace FightingGame.View
 {
+    /// <summary>
+    /// Reworked Comic Pop-Art Main Menu styled after the Paradigm Island / hand-drawn graphic novel reference:
+    /// - Left column (~43%): white comic smoke-cloud panel, teal halftone patch, tilted HANTAM LETUP header,
+    ///   6 skewed speech-bubble-tailed menu banners (warm comic yellow + coral-red KELUAR!) with witty subtext,
+    ///   cartoon white gloved pointing hand indicator, and peeking comic dice.
+    /// - Center gap & right margin: crisp, unblurred live rooftop stage backdrop + drifting embers.
+    /// - Right-center column (~36%): two-tier KONTROL reference card (PEMAIN 1 & PEMAIN 2 / HP)
+    ///   with stylized slate/cyan keycap diagrams, crisp white callout pills, and overlapping pastel-pink note.
+    /// </summary>
     public class MainMenuController : MonoBehaviour
     {
         private const string FIGHT_SCENE_NAME = "FightScene";
-        private const float BG_WORLD_W = 16f;
-        private const float BG_WORLD_H = 9f;
+        private const float BG_WORLD_W = 16.0f;
+        private const float BG_WORLD_H = 9.0f;
 
-        // Normalized interior of the artwork's copper menu frame (1024x576: x=368..655, y=321..486)
-        private const float MENU_NORM_X0 = 374f / 1024f;
-        private const float MENU_NORM_X1 = 650f / 1024f;
-        private const float MENU_NORM_Y0 = 327f / 576f; // from top
-        private const float MENU_NORM_Y1 = 481f / 576f; // from top
-
-        private static readonly string[] MenuLabels =
+        private struct ComicMenuItem
         {
-            "ARCADE (1P VS CPU)",
-            "VERSUS (LOCAL 2P)",
-            "SYNCTEST (ROLLBACK TEST)",
-            "ONLINE (GGPO P2P)",
-            "COMMAND LIST (HOW TO PLAY)",
-            "EXIT GAME"
+            public string Title;
+            public string Subtext;
+            public string IconGlyph;
+            public float TiltDeg;
+            public bool IsDangerRed;
+        }
+
+        private static readonly ComicMenuItem[] MenuItems =
+        {
+            new ComicMenuItem
+            {
+                Title = "STORY MODE!",
+                Subtext = "Tembus 5 stage acak & hadapi Kepala Sekolah!",
+                IconGlyph = "★",
+                TiltDeg = -3.4f,
+                IsDangerRed = false
+            },
+            new ComicMenuItem
+            {
+                Title = "LAWAN CPU!",
+                Subtext = "Adu jotos cepat lawan AI paling sengit...",
+                IconGlyph = "▶",
+                TiltDeg = -2.1f,
+                IsDangerRed = false
+            },
+            new ComicMenuItem
+            {
+                Title = "DUEL LOKAL!",
+                Subtext = "Tantang temanmu di satu keyboard!",
+                IconGlyph = "⚔",
+                TiltDeg = -0.8f,
+                IsDangerRed = false
+            },
+            new ComicMenuItem
+            {
+                Title = "ONLINE GGPO!",
+                Subtext = "Rollback netcode mulus tanpa lag!",
+                IconGlyph = "⚡",
+                TiltDeg = 0.6f,
+                IsDangerRed = false
+            },
+            new ComicMenuItem
+            {
+                Title = "JOYSTICK HP!",
+                Subtext = "Scan QR, sulap HP jadi stik tempur!",
+                IconGlyph = "◈",
+                TiltDeg = 1.8f,
+                IsDangerRed = false
+            },
+            new ComicMenuItem
+            {
+                Title = "KELUAR!",
+                Subtext = "...seriusan? Baru juga mulai?",
+                IconGlyph = "✖",
+                TiltDeg = 3.8f,
+                IsDangerRed = true
+            }
         };
+
+        private static bool _hasShownSplashOnce;
 
         public int SelectedIndex { get; private set; }
         public bool ShowCommandList { get; private set; }
+        public bool ShowQrJoystick { get; private set; }
+        public bool ShowTitleSplash { get; private set; }
         public bool HasReferenceBackdrop { get; private set; }
         public bool HasWavingFlag { get; private set; }
         public bool HasInteractiveLogo { get; private set; }
@@ -36,23 +95,19 @@ namespace FightingGame.View
 
         private Camera _cam;
         private Transform _stageRoot;
+        private Transform _bgTransform;
         private Interactive3DLogo _logo3D;
         private Transform _logoGlow;
         private SpriteRenderer _logoGlowSr;
-        private Transform _sunbeamA;
-        private SpriteRenderer _sunbeamASr;
-        private Transform _sunbeamB;
-        private SpriteRenderer _sunbeamBSr;
+        private Texture2D _logoTex;
 
         private EmberParticle[] _embers;
         private Vector3 _camBasePos;
         private float _camBaseOrtho;
-
-        private Texture2D _whiteTex;
-        private GUIStyle _menuItemStyle;
-        private GUIStyle _menuSelectedStyle;
-        private GUIStyle _popupTitleStyle;
-        private GUIStyle _popupBodyStyle;
+        private Vector2 _lastMenuMousePos = new Vector2(-999f, -999f);
+        private float _handSmoothY = -1f;
+        private float _splashElapsed;
+        private float _menuEnterFlash;
 
         private struct EmberParticle
         {
@@ -73,16 +128,24 @@ namespace FightingGame.View
             if (_cam != null)
             {
                 _cam.orthographic = true;
+                _cam.backgroundColor = ArcadeStyleUI.BgDark;
                 _camBasePos = new Vector3(0f, 0f, -10f);
                 _cam.transform.position = _camBasePos;
             }
 
+            if (!_hasShownSplashOnce)
+            {
+                ShowTitleSplash = true;
+                _hasShownSplashOnce = true;
+                _splashElapsed = 0f;
+            }
+
             BuildMainMenuStage();
+            WebJoystickServer.EnsureInstance();
         }
 
         private void BuildMainMenuStage()
         {
-            // Hide static Edit Mode preview cleanly so live waving flag + 3D interactive logo take over in Play Mode
             var editPreview = GameObject.Find("MainMenuEditPreview");
             if (editPreview != null)
             {
@@ -94,12 +157,13 @@ namespace FightingGame.View
             var stageGo = new GameObject("HantamLetupStage");
             _stageRoot = stageGo.transform;
 
-            // 1. Reference Artwork Background Quad (exact 16x9 world units)
-            Texture2D bgTex = Resources.Load<Texture2D>("UI/MainMenu_BG");
+            Texture2D bgTex = Resources.Load<Texture2D>("Stage/Stage_RooftopSenja_BG")
+                           ?? Resources.Load<Texture2D>("UI/MainMenu_BG");
             HasReferenceBackdrop = bgTex != null;
 
             var bgGo = new GameObject("ArtworkBackdrop");
             bgGo.transform.SetParent(_stageRoot, false);
+            _bgTransform = bgGo.transform;
             var bgMf = bgGo.AddComponent<MeshFilter>();
             var bgMr = bgGo.AddComponent<MeshRenderer>();
             bgMf.sharedMesh = CreateQuadMesh(BG_WORLD_W, BG_WORLD_H);
@@ -112,62 +176,35 @@ namespace FightingGame.View
             }
             else
             {
-                bgMat.color = new Color(0.10f, 0.06f, 0.12f, 1f);
+                bgMat.color = ArcadeStyleUI.BgDark;
             }
             bgMr.sharedMaterial = bgMat;
             bgMr.sortingOrder = 0;
 
-            // 2. Animated Waving Bendera Merah Putih pinned to exact flagpole (x=753/1024, y=80/576)
-            Texture2D flagTex = Resources.Load<Texture2D>("UI/MainMenu_Flag");
-            if (flagTex != null)
-            {
-                var flagGo = new GameObject("WavingFlag_MerahPutih");
-                flagGo.transform.SetParent(_stageRoot, false);
-                float poleWorldX = (753.5f / 1024f - 0.5f) * BG_WORLD_W;
-                float poleTopWorldY = (0.5f - 81f / 576f) * BG_WORLD_H;
-                flagGo.transform.localPosition = new Vector3(poleWorldX, poleTopWorldY, -0.04f);
-
-                var flag = flagGo.AddComponent<WavingFlagRenderer>();
-                flag.Initialize(flagTex, 1.12f, 0.74f);
-                HasWavingFlag = true;
-            }
-
-            // 2.5. Interactive 2D-looking-3D Extruded "HANTAM LETUP" Title Logo!
-            //      Artwork crop was x=295..711 (center=503/1024), y=24..220 (center=122/576)
-            Texture2D logoTex = Resources.Load<Texture2D>("UI/MainMenu_Logo");
-            if (logoTex != null)
+            _logoTex = Resources.Load<Texture2D>("UI/HantamLetup_ComicLogo")
+                    ?? Resources.Load<Texture2D>("UI/MainMenu_Logo");
+            if (_logoTex != null)
             {
                 var logoGo = new GameObject("Interactive3DLogo_HantamLetup");
                 logoGo.transform.SetParent(_stageRoot, false);
-                float logoCenterX = (503f / 1024f - 0.5f) * BG_WORLD_W;
-                float logoCenterY = (0.5f - 122f / 576f) * BG_WORLD_H;
-                float logoWorldW = (416f / 1024f) * BG_WORLD_W * 1.04f;
-                float logoWorldH = (196f / 576f) * BG_WORLD_H * 1.04f;
-                logoGo.transform.localPosition = new Vector3(logoCenterX, logoCenterY, -0.35f);
+                float aspect = _logoTex.width / (float)Mathf.Max(1, _logoTex.height);
+                float logoH = 3.55f;
+                float logoW = logoH * aspect;
+                logoGo.transform.localPosition = new Vector3(0f, 0.42f, -0.35f);
 
                 _logo3D = logoGo.AddComponent<Interactive3DLogo>();
-                _logo3D.Initialize(logoTex, logoWorldW, logoWorldH, _cam);
+                _logo3D.ExtrusionLayers = 6;
+                _logo3D.ExtrusionDepth = 0.16f;
+                _logo3D.Initialize(_logoTex, logoW, logoH, _cam);
                 _logo3D.OnLogoBurst = SpawnLogoImpactEmbers;
                 HasInteractiveLogo = true;
             }
 
-            // 3. Atmospheric Sunset God-Rays & Fiery Explosion Title Glow
             _logoGlow = CreateSpriteFX("LogoFieryGlow", _stageRoot, FighterView.GetCircleSprite(),
-                new Vector3(0f, 2.22f, -0.05f), new Vector3(7.2f, 3.8f, 1f),
-                new Color(1.0f, 0.56f, 0.14f, 0.16f), 2, out _logoGlowSr);
+                new Vector3(0f, 2.32f, -0.05f), new Vector3(7.5f, 4.0f, 1f),
+                new Color(1.0f, 0.45f, 0.08f, 0.18f), 2, out _logoGlowSr);
 
-            _sunbeamA = CreateSpriteFX("SunsetBeamA", _stageRoot, FighterView.GetWhiteSprite(),
-                new Vector3(-1.4f, 1.8f, -0.06f), new Vector3(1.8f, 11.5f, 1f),
-                new Color(1.0f, 0.74f, 0.30f, 0.045f), 3, out _sunbeamASr);
-            _sunbeamA.localRotation = Quaternion.Euler(0f, 0f, -24f);
-
-            _sunbeamB = CreateSpriteFX("SunsetBeamB", _stageRoot, FighterView.GetWhiteSprite(),
-                new Vector3(1.9f, 1.6f, -0.06f), new Vector3(1.4f, 11.5f, 1f),
-                new Color(1.0f, 0.62f, 0.22f, 0.04f), 3, out _sunbeamBSr);
-            _sunbeamB.localRotation = Quaternion.Euler(0f, 0f, 22f);
-
-            // 4. Floating Fiery Embers & Courtyard Sparks Pool
-            BuildEmberPool(48);
+            BuildEmberPool(44);
         }
 
         private void BuildEmberPool(int count)
@@ -181,20 +218,20 @@ namespace FightingGame.View
 
             for (int i = 0; i < count; i++)
             {
-                float x = (float)(rng.NextDouble() * 17.0 - 8.5);
-                float y = (float)(rng.NextDouble() * 10.0 - 5.0);
-                float size = (float)(0.055 + rng.NextDouble() * 0.11);
-                bool brightGold = rng.NextDouble() > 0.45;
-                Color col = brightGold
-                    ? new Color(1.0f, 0.84f, 0.28f, 0.88f)
-                    : new Color(1.0f, 0.42f, 0.12f, 0.85f);
+                float x = (float)(rng.NextDouble() * 16.0 - 8.0);
+                float y = (float)(rng.NextDouble() * 9.0 - 4.5);
+                float size = (float)(0.05 + rng.NextDouble() * 0.09);
+                bool brightCore = rng.NextDouble() > 0.45;
+                Color col = brightCore
+                    ? new Color(1.0f, 0.98f, 0.73f, 0.90f)
+                    : new Color(1.0f, 0.47f, 0.00f, 0.85f);
 
                 Transform tf = CreateSpriteFX($"Ember_{i}", emberRoot, circle,
-                    new Vector3(x, y, -0.08f), new Vector3(size * 1.9f, size * 0.65f, 1f),
+                    new Vector3(x, y, -0.08f), new Vector3(size * 1.4f, size * 0.85f, 1f),
                     col, 6, out SpriteRenderer sr);
 
-                float vx = (float)(0.55 + rng.NextDouble() * 1.15);
-                float vy = (float)(0.45 + rng.NextDouble() * 0.95);
+                float vx = (float)(0.25 + rng.NextDouble() * 0.70) * (rng.NextDouble() > 0.3 ? 1f : -1f);
+                float vy = (float)(0.50 + rng.NextDouble() * 1.05);
                 tf.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(vy, vx) * Mathf.Rad2Deg);
 
                 _embers[i] = new EmberParticle
@@ -205,7 +242,7 @@ namespace FightingGame.View
                     Vel = new Vector2(vx, vy),
                     BaseScale = size,
                     Phase = (float)(rng.NextDouble() * Mathf.PI * 2.0),
-                    Speed = (float)(3.5 + rng.NextDouble() * 4.5),
+                    Speed = (float)(3.8 + rng.NextDouble() * 4.5),
                     BaseColor = col
                 };
             }
@@ -258,29 +295,35 @@ namespace FightingGame.View
         {
             if (_cam == null) return;
 
-            // Fit 16:9 artwork cleanly to fill the screen without cropping key art (cover with tiny breathing margin for parallax)
             float screenAspect = Screen.width / Mathf.Max(1f, (float)Screen.height);
             float bgAspect = BG_WORLD_W / BG_WORLD_H;
             float baseSize = screenAspect >= bgAspect
                 ? (BG_WORLD_W / screenAspect) * 0.5f
                 : BG_WORLD_H * 0.5f;
 
-            // Keep full HANTAM LETUP logo & footer comfortably framed while leaving subtle parallax margin
-            _camBaseOrtho = baseSize * 0.992f;
-            float breathe = Mathf.Sin(Time.unscaledTime * 0.85f) * 0.015f;
+            // Keep crisp 1:1 framing without over-zooming the background artwork!
+            _camBaseOrtho = baseSize * 0.985f;
+            float breathe = Mathf.Sin(Time.unscaledTime * 0.65f) * 0.02f;
             _cam.orthographicSize = _camBaseOrtho + breathe;
 
+            float t = Time.unscaledTime;
             float mx = Mathf.Clamp((Input.mousePosition.x / Mathf.Max(1f, Screen.width)) * 2f - 1f, -1f, 1f);
             float my = Mathf.Clamp((Input.mousePosition.y / Mathf.Max(1f, Screen.height)) * 2f - 1f, -1f, 1f);
-            float maxOffsetX = Mathf.Max(0.01f, (BG_WORLD_W * 0.5f) - (_cam.orthographicSize * screenAspect));
+            float maxOffsetX = Mathf.Max(0.02f, (BG_WORLD_W * 0.5f) - (_cam.orthographicSize * screenAspect));
             float maxOffsetY = Mathf.Max(0.01f, (BG_WORLD_H * 0.5f) - _cam.orthographicSize);
 
+            float driftX = Mathf.Sin(t * 0.25f) * Mathf.Min(0.18f, maxOffsetX * 0.65f);
             Vector3 targetPos = new Vector3(
-                Mathf.Clamp(mx * 0.10f, -maxOffsetX, maxOffsetX),
-                Mathf.Clamp(my * 0.03f, -maxOffsetY, maxOffsetY),
+                Mathf.Clamp(driftX + mx * 0.08f, -maxOffsetX, maxOffsetX),
+                Mathf.Clamp(my * 0.04f, -maxOffsetY, maxOffsetY),
                 -10f);
 
-            _cam.transform.position = Vector3.Lerp(_cam.transform.position, targetPos, Time.unscaledDeltaTime * 4.5f);
+            _cam.transform.position = Vector3.Lerp(_cam.transform.position, targetPos, Time.unscaledDeltaTime * 4.0f);
+
+            if (_logo3D != null)
+            {
+                _logo3D.gameObject.SetActive(ShowTitleSplash);
+            }
         }
 
         private void UpdateAtmosphericEffects()
@@ -288,89 +331,110 @@ namespace FightingGame.View
             float t = Time.unscaledTime;
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
 
-            // Fiery explosion pulse behind HANTAM LETUP logo
             if (_logoGlow != null)
             {
-                float pulse = 0.5f + 0.5f * Mathf.Sin(t * 2.6f);
-                float flicker = 0.5f + 0.5f * Mathf.Sin(t * 7.3f);
-                float alpha = 0.10f + pulse * 0.08f + flicker * 0.03f;
-                _logoGlowSr.color = new Color(1.0f, 0.54f + pulse * 0.12f, 0.14f, alpha);
-                float s = 1f + pulse * 0.06f;
-                _logoGlow.localScale = new Vector3(7.2f * s, 3.8f * s, 1f);
+                _logoGlow.gameObject.SetActive(ShowTitleSplash);
             }
 
-            // Gentle drifting sunset god-rays
-            if (_sunbeamA != null)
-            {
-                _sunbeamA.localPosition = new Vector3(-1.4f + Mathf.Sin(t * 0.45f) * 0.45f, 1.8f, -0.06f);
-                _sunbeamASr.color = new Color(1.0f, 0.74f, 0.30f, 0.032f + 0.022f * Mathf.Sin(t * 1.1f));
-            }
-            if (_sunbeamB != null)
-            {
-                _sunbeamB.localPosition = new Vector3(1.9f + Mathf.Cos(t * 0.38f) * 0.45f, 1.6f, -0.06f);
-                _sunbeamBSr.color = new Color(1.0f, 0.62f, 0.22f, 0.028f + 0.020f * Mathf.Cos(t * 0.9f));
-            }
-
-            // Drifting glowing embers across the sunset courtyard
             if (_embers == null) return;
             for (int i = 0; i < _embers.Length; i++)
             {
                 ref var e = ref _embers[i];
-                float sway = Mathf.Sin(t * 2.1f + e.Phase) * 0.35f;
+                float sway = Mathf.Sin(t * 2.2f + e.Phase) * 0.35f;
                 e.Pos.x += (e.Vel.x + sway) * dt;
                 e.Pos.y += e.Vel.y * dt;
 
-                if (e.Pos.x > 8.6f) e.Pos.x = -8.6f;
-                if (e.Pos.y > 5.0f) { e.Pos.y = -5.0f; e.Pos.x = ((e.Pos.x + 12f) % 16f) - 8f; }
+                if (e.Pos.x > 8.2f) e.Pos.x = -8.2f;
+                if (e.Pos.x < -8.2f) e.Pos.x = 8.2f;
+                if (e.Pos.y > 4.7f) { e.Pos.y = -4.7f; e.Pos.x = ((e.Pos.x + 12f) % 16f) - 8f; }
 
                 e.Tf.localPosition = e.Pos;
                 float twinkle = 0.45f + 0.55f * Mathf.Sin(t * e.Speed + e.Phase);
                 float sc = e.BaseScale * (0.75f + 0.45f * twinkle);
-                e.Tf.localScale = new Vector3(sc * 2.0f, sc * 0.65f, 1f);
+                e.Tf.localScale = new Vector3(sc * 1.45f, sc * 0.85f, 1f);
                 e.Sr.color = new Color(e.BaseColor.r, e.BaseColor.g, e.BaseColor.b, e.BaseColor.a * twinkle);
             }
         }
 
         private void HandleKeyboardNavigation()
         {
-            if (ShowCommandList)
+            WebMenuInput.SampleOncePerFrame();
+            MenuPlayerPulse web = WebMenuInput.Any;
+            bool webPause = FightInputReader.ConsumeWebPauseToggle();
+
+            if (ShowTitleSplash)
             {
-                if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
+                _splashElapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                // Ignore accidental key hold during first 0.25s of fade-in
+                if (_splashElapsed > 0.25f && (Input.anyKeyDown || web.AnyPressed || webPause))
                 {
-                    ShowCommandList = false;
+                    DismissSplashToMainMenu();
                 }
                 return;
             }
 
-            if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+            if (_menuEnterFlash > 0f)
             {
-                SelectedIndex = (SelectedIndex - 1 + MenuLabels.Length) % MenuLabels.Length;
+                _menuEnterFlash = Mathf.Max(0f, _menuEnterFlash - Time.unscaledDeltaTime * 3.8f);
+            }
+
+            if (ShowQrJoystick)
+            {
+                if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Backspace) || webPause)
+                {
+                    ShowQrJoystick = false;
+                }
+                return;
+            }
+
+            if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow) || web.Up)
+            {
+                SelectedIndex = (SelectedIndex - 1 + MenuItems.Length) % MenuItems.Length;
                 if (_logo3D != null) _logo3D.TriggerMenuBump(-1);
             }
-            else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
+            else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow) || web.Down)
             {
-                SelectedIndex = (SelectedIndex + 1) % MenuLabels.Length;
+                SelectedIndex = (SelectedIndex + 1) % MenuItems.Length;
                 if (_logo3D != null) _logo3D.TriggerMenuBump(1);
             }
-            else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.J))
+            else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space) ||
+                     Input.GetKeyDown(KeyCode.J) || web.Confirm)
             {
                 ActivateMenuItem(SelectedIndex);
             }
+            else if (Input.GetKeyDown(KeyCode.Escape) || web.Cancel)
+            {
+                ShowTitleSplash = true;
+                _splashElapsed = 0.35f;
+            }
+        }
+
+        private void DismissSplashToMainMenu()
+        {
+            ShowTitleSplash = false;
+            _menuEnterFlash = 0.85f;
+            SpawnLogoImpactEmbers(Vector3.zero);
         }
 
         public void ActivateMenuItem(int index)
         {
-            SelectedIndex = Mathf.Clamp(index, 0, MenuLabels.Length - 1);
+            SelectedIndex = Mathf.Clamp(index, 0, MenuItems.Length - 1);
 
             switch (SelectedIndex)
             {
-                case 0: EnterFightScene(FightSessionMode.VsCPU); break;
-                case 1: EnterFightScene(FightSessionMode.Local2P); break;
-                case 2: EnterFightScene(FightSessionMode.RollbackSyncTest); break;
+                case 0: EnterStoryMode(); break;
+                case 1: EnterFightScene(FightSessionMode.VsCPU); break;
+                case 2: EnterFightScene(FightSessionMode.Local2P); break;
                 case 3: EnterFightScene(FightSessionMode.GGPOOnline); break;
-                case 4: ShowCommandList = !ShowCommandList; break;
+                case 4: ShowQrJoystick = !ShowQrJoystick; break;
                 case 5: QuitApplication(); break;
             }
+        }
+
+        public void EnterStoryMode()
+        {
+            MatchLaunchConfig.SetStoryMode();
+            SceneManager.LoadScene(FIGHT_SCENE_NAME);
         }
 
         public void EnterFightScene(FightSessionMode mode)
@@ -388,74 +452,10 @@ namespace FightingGame.View
 #endif
         }
 
-        private Rect GetProjectedMenuRect()
-        {
-            if (_cam == null)
-            {
-                return new Rect(Screen.width * 0.36f, Screen.height * 0.56f, Screen.width * 0.28f, Screen.height * 0.27f);
-            }
-
-            Vector3 worldTL = new Vector3((MENU_NORM_X0 - 0.5f) * BG_WORLD_W, (0.5f - MENU_NORM_Y0) * BG_WORLD_H, 0f);
-            Vector3 worldBR = new Vector3((MENU_NORM_X1 - 0.5f) * BG_WORLD_W, (0.5f - MENU_NORM_Y1) * BG_WORLD_H, 0f);
-
-            Vector3 scrTL = _cam.WorldToScreenPoint(worldTL);
-            Vector3 scrBR = _cam.WorldToScreenPoint(worldBR);
-
-            float guiX = scrTL.x;
-            float guiY = Screen.height - scrTL.y;
-            float guiW = scrBR.x - scrTL.x;
-            float guiH = (Screen.height - scrBR.y) - guiY;
-            return new Rect(guiX, guiY, Mathf.Max(140f, guiW), Mathf.Max(110f, guiH));
-        }
-
-        private void EnsureStyles(int fontSize)
-        {
-            if (_whiteTex == null)
-            {
-                _whiteTex = new Texture2D(1, 1);
-                _whiteTex.SetPixel(0, 0, Color.white);
-                _whiteTex.Apply();
-            }
-
-            if (_menuItemStyle == null)
-            {
-                _menuItemStyle = new GUIStyle(GUI.skin.label)
-                {
-                    fontStyle = FontStyle.Bold,
-                    wordWrap = false,
-                    clipping = TextClipping.Overflow,
-                    alignment = TextAnchor.MiddleLeft,
-                    padding = new RectOffset(8, 6, 0, 0),
-                    normal = { textColor = new Color(0.95f, 0.93f, 0.89f, 0.96f) }
-                };
-                _menuSelectedStyle = new GUIStyle(_menuItemStyle)
-                {
-                    normal = { textColor = new Color(1.00f, 0.92f, 0.42f, 1f) }
-                };
-                _popupTitleStyle = new GUIStyle(GUI.skin.label)
-                {
-                    fontSize = 22,
-                    fontStyle = FontStyle.Bold,
-                    alignment = TextAnchor.MiddleCenter,
-                    normal = { textColor = new Color(1.00f, 0.84f, 0.25f, 1f) }
-                };
-                _popupBodyStyle = new GUIStyle(GUI.skin.label)
-                {
-                    fontSize = 14,
-                    wordWrap = true,
-                    normal = { textColor = new Color(0.94f, 0.94f, 0.97f, 1f) }
-                };
-            }
-
-            _menuItemStyle.fontSize = fontSize;
-            _menuSelectedStyle.fontSize = fontSize + 1;
-        }
-
         private void SpawnLogoImpactEmbers(Vector3 origin)
         {
             if (_embers == null || _embers.Length == 0) return;
-            // Repurpose 10 embers to burst dramatically outward from the wiggled/punched 3D logo!
-            int burstCount = Mathf.Min(10, _embers.Length);
+            int burstCount = Mathf.Min(12, _embers.Length);
             int startIdx = UnityEngine.Random.Range(0, _embers.Length);
             for (int k = 0; k < burstCount; k++)
             {
@@ -472,95 +472,413 @@ namespace FightingGame.View
 
         private void OnGUI()
         {
-            Rect menuBox = GetProjectedMenuRect();
-            int fontSize = Mathf.Clamp(Mathf.RoundToInt(Mathf.Min(menuBox.height / 13.6f, menuBox.width / 19.5f)), 10, 21);
-            EnsureStyles(fontSize);
+            ArcadeStyleUI.EnsureInit();
+            ComicPopArtMenuTextures.EnsureBuilt();
 
-            float padX = menuBox.width * 0.035f;
-            float padY = menuBox.height * 0.04f;
-            float rowH = (menuBox.height - padY * 2f) / MenuLabels.Length;
-            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 6.0f);
+            float w = Screen.width;
+            float h = Screen.height;
+            float scale = Mathf.Min(w / 1280f, h / 720f);
 
-            for (int i = 0; i < MenuLabels.Length; i++)
+            if (ShowTitleSplash)
             {
-                Rect row = new Rect(menuBox.x + padX, menuBox.y + padY + i * rowH, menuBox.width - padX * 2f, rowH - 2f);
-                bool hovered = !ShowCommandList && row.Contains(Event.current.mousePosition);
-                if (hovered && Event.current.type == EventType.Repaint)
+                DrawTitleSplashOverlay(w, h, scale);
+                return;
+            }
+
+            // Top-right utility buttons (Sound + Fullscreen + QR Pill)
+            ArcadeStyleUI.DrawTopRightUtilities(w, scale);
+            if (WebJoystickOverlayUI.DrawTopRightQrPill(w, scale))
+            {
+                ShowQrJoystick = !ShowQrJoystick;
+            }
+
+            if (ShowQrJoystick)
+            {
+                if (WebJoystickOverlayUI.DrawModal(w, h, scale, useSpeechBubbleBack: false, drawDimBackdrop: true))
+                {
+                    ShowQrJoystick = false;
+                }
+                return;
+            }
+
+            // 1. LEFT COMIC POP-ART MENU COLUMN (~42% width, matching reference!)
+            DrawLeftComicMenuColumn(w, h, scale);
+
+            // 2. RIGHT-CENTER "KONTROL" COMIC CARD (~35% width, matching reference!)
+            DrawRightControlsPanel(w, h, scale);
+
+            // Brief crisp comic flash when transitioning from Splash Screen into Main Menu
+            if (_menuEnterFlash > 0.01f)
+            {
+                ArcadeStyleUI.DrawRect(new Rect(0, 0, w, h), new Color(1f, 0.96f, 0.78f, _menuEnterFlash * 0.55f));
+            }
+        }
+
+        private void DrawLeftComicMenuColumn(float w, float h, float scale)
+        {
+            float colW = Mathf.Clamp(w * 0.42f, 370f * scale, 560f * scale);
+
+            // Hand-drawn Nano Banana comic smoke-cloud + halftone panel backing the left column
+            if (ComicPopArtMenuTextures.SmokeCloudPanel != null)
+            {
+                float panelW = ComicPopArtMenuTextures.HasNanoBananaLeftPanel ? colW + 115f * scale : colW + 46f * scale;
+                GUI.DrawTexture(new Rect(-12f * scale, -6f * scale, panelW, h + 12f * scale),
+                    ComicPopArtMenuTextures.SmokeCloudPanel, ScaleMode.StretchToFill);
+            }
+
+            // Fallback procedural halftone patch only if Nano Banana left panel isn't loaded
+            if (!ComicPopArtMenuTextures.HasNanoBananaLeftPanel && ComicPopArtMenuTextures.HalftoneTeal != null)
+            {
+                GUI.DrawTexture(new Rect(-8f * scale, -8f * scale, colW * 0.96f, 152f * scale),
+                    ComicPopArtMenuTextures.HalftoneTeal, ScaleMode.StretchToFill);
+            }
+
+            // Peeking hand-drawn 3D comic dice behind lower-right edge of menu stack (1:1 square, zero stretch!)
+            if (ComicPopArtMenuTextures.ComicDie != null)
+            {
+                float dieSz = Mathf.Clamp(230f * scale, 150f, 285f);
+                DrawRotatedTexture(new Rect(colW - dieSz * 0.62f, h * 0.54f, dieSz, dieSz), ComicPopArtMenuTextures.ComicDie, 6f);
+            }
+
+            // Big Bold Tilted Top-Left Comic Header ("HANTAM LETUP!") with generous headroom so it never clips
+            Rect titleRect = new Rect(22f * scale, 18f * scale, colW + 24f * scale, 110f * scale);
+            ArcadeStyleUI.DrawComicHeading(
+                titleRect,
+                "HANTAM LETUP!",
+                Mathf.Clamp(Mathf.RoundToInt(84f * scale), 48, 108),
+                -6.2f,
+                ComicPopArtMenuTextures.ComicCream,
+                strokePx: 6.2f * scale,
+                hotDropShadow: true,
+                align: TextAnchor.MiddleLeft);
+
+            // Stacked Tilted Comic Speech-Bubble Banners
+            float btnW = Mathf.Clamp(colW - 56f * scale, 300f * scale, 470f * scale);
+            float btnH = Mathf.Clamp((h - 158f * scale) / MenuItems.Length - 5f * scale, 66f * scale, 90f * scale);
+            float gap = Mathf.Clamp(5f * scale, 3f, 9f);
+            float startX = 48f * scale;
+            float startY = 128f * scale;
+
+            Vector2 mousePos = Event.current.mousePosition;
+            bool mouseMoved = (mousePos - _lastMenuMousePos).sqrMagnitude > 1.5f;
+            if (mouseMoved && Event.current.type == EventType.Repaint)
+            {
+                _lastMenuMousePos = mousePos;
+            }
+
+            float targetHandY = startY + SelectedIndex * (btnH + gap) + btnH * 0.5f;
+            if (_handSmoothY < 0f) _handSmoothY = targetHandY;
+            _handSmoothY = Mathf.Lerp(_handSmoothY, targetHandY, Time.unscaledDeltaTime * 16f);
+
+            for (int i = 0; i < MenuItems.Length; i++)
+            {
+                ComicMenuItem item = MenuItems[i];
+                float rowY = startY + i * (btnH + gap);
+                // Slight horizontal stagger for dynamic graphic-novel stack
+                float staggerX = (i == SelectedIndex) ? 10f * scale : (i % 2 == 1 ? 6f * scale : 0f);
+                Rect row = new Rect(startX + staggerX, rowY, btnW, btnH);
+
+                if (mouseMoved && row.Contains(mousePos) && Event.current.type == EventType.Repaint)
                 {
                     SelectedIndex = i;
                 }
 
                 bool selected = i == SelectedIndex;
-                if (selected)
+                if (DrawComicSpeechMenuBanner(row, item, selected, scale))
                 {
-                    // Glowing fiery amber selection bar matching the Hantam Letup reference design
-                    DrawRect(new Rect(row.x - 2, row.y - 1, row.width + 4, row.height + 2),
-                        new Color(1.0f, 0.48f, 0.14f, 0.72f + pulse * 0.25f));
-                    DrawRect(row, new Color(0.42f, 0.14f, 0.06f, 0.92f));
-                    DrawRect(new Rect(row.x, row.y, 4f, row.height), new Color(1.0f, 0.86f, 0.28f, 1f));
-                }
-
-                string prefix = selected ? "▶ " : "   ";
-                if (GUI.Button(row, prefix + MenuLabels[i], selected ? _menuSelectedStyle : _menuItemStyle))
-                {
-                    if (!ShowCommandList)
-                    {
-                        ActivateMenuItem(i);
-                    }
+                    ActivateMenuItem(i);
                 }
             }
 
-            if (ShowCommandList)
+            // Cartoon White Gloved Pointing Hand floating on left edge (1:1 square, zero stretch!)
+            if (ComicPopArtMenuTextures.GlovedHand != null)
             {
-                DrawCommandListPopup(Screen.width, Screen.height);
+                float handSz = Mathf.Clamp(88f * scale, 58f, 108f);
+                float poke = Mathf.Sin(Time.unscaledTime * 7.5f) * 5f * scale;
+                Rect handRect = new Rect(6f * scale + poke, _handSmoothY - handSz * 0.5f, handSz, handSz);
+                DrawRotatedTexture(handRect, ComicPopArtMenuTextures.GlovedHand, MenuItems[SelectedIndex].TiltDeg * 0.6f);
             }
         }
 
-        private void DrawCommandListPopup(float w, float h)
+        private bool DrawComicSpeechMenuBanner(Rect r, ComicMenuItem item, bool selected, float scale)
         {
-            float pw = Mathf.Min(650f, w - 40f);
-            float ph = Mathf.Min(360f, h - 40f);
-            Rect r = new Rect((w - pw) * 0.5f, (h - ph) * 0.5f, pw, ph);
+            Matrix4x4 prevMatrix = GUI.matrix;
+            float tilt = item.TiltDeg + (selected ? -0.8f : 0f);
+            GUIUtility.RotateAroundPivot(tilt, r.center);
 
-            DrawRect(new Rect(0, 0, w, h), new Color(0f, 0f, 0f, 0.72f));
-            DrawRect(new Rect(r.x - 3, r.y - 3, r.width + 6, r.height + 6), new Color(0.95f, 0.52f, 0.16f, 0.95f));
-            DrawRect(r, new Color(0.08f, 0.06f, 0.08f, 0.97f));
+            Texture2D tex = item.IsDangerRed
+                ? (selected ? ComicPopArtMenuTextures.BannerCoralHot : ComicPopArtMenuTextures.BannerCoral)
+                : (selected ? ComicPopArtMenuTextures.BannerYellowHot : ComicPopArtMenuTextures.BannerYellow);
 
-            GUILayout.BeginArea(new Rect(r.x + 22f, r.y + 18f, r.width - 44f, r.height - 36f));
-            GUILayout.Label("HANTAM LETUP — COMMAND LIST & CONTROLS", _popupTitleStyle);
-            GUILayout.Space(12);
-            GUILayout.Label(
-                "PLAYER 1:  W/A/S/D (Move/Jump/Crouch)   |   J = Light   |   K = High Kick   |   L = Special   |   T = Taunt\n" +
-                "PLAYER 2:  Arrow Keys                   |   U = Light   |   I = High Kick   |   O = Special   |   P = Taunt\n" +
-                "BLOCK:     Hold BACK away from opponent while grounded (Hold DOWN+BACK for Low Guard).\n\n" +
-                "SPECIAL MOTIONS, SWEEPS & COMBO CANCELS:\n" +
-                "• LOW SWEEP:      S + K  (Down + Heavy — Trips opponent into Hard Knockdown!)\n" +
-                "• DIVING HEAVY:   W + K  (Jump + Heavy — Airborne Diving Strike!)\n" +
-                "• FIREBALL:       ↓ ↘ → + Attack  (or press L)\n" +
-                "• RISING DRAGON:  → ↓ ↘ + Attack  (or W + L) — Invincible Anti-Air!\n" +
-                "• ULTIMATE FIST:  ↓ ↘ → ↓ ↘ → + Attack  (or K + L when Super Meter = 100%)\n" +
-                "• TAUNT PROVOKE:  T (P1) / P (P2) — Provoke opponent for +40 Super Meter!\n" +
-                "• CANCEL CHAIN:   Light → High/Low Kick → Fireball / Uppercut → Ultimate!",
-                _popupBodyStyle);
-
-            GUILayout.FlexibleSpace();
-            GUILayout.BeginHorizontal();
-            GUILayout.FlexibleSpace();
-            if (GUILayout.Button("CLOSE  (ESC / ENTER)", GUILayout.Width(200), GUILayout.Height(36)))
+            if (tex != null)
             {
-                ShowCommandList = false;
+                GUI.DrawTexture(r, tex, ScaleMode.StretchToFill);
             }
-            GUILayout.FlexibleSpace();
-            GUILayout.EndHorizontal();
-            GUILayout.EndArea();
+
+            // Left Square Icon Badge (white box with thick black ink border)
+            float iconSz = Mathf.Clamp(38f * scale, 26f, 46f);
+            Rect iconBox = new Rect(r.x + r.width * 0.115f, r.y + 10f * scale, iconSz, iconSz);
+            ArcadeStyleUI.DrawRect(new Rect(iconBox.x + 3f, iconBox.y + 3f, iconBox.width, iconBox.height), ComicPopArtMenuTextures.ComicInk);
+            ArcadeStyleUI.DrawRect(iconBox, ComicPopArtMenuTextures.ComicCream);
+            ArcadeStyleUI.DrawBorder(iconBox, ComicPopArtMenuTextures.ComicInk, 3.5f);
+            ArcadeStyleUI.DrawBodyText(iconBox, item.IconGlyph, Mathf.Clamp(Mathf.RoundToInt(22f * scale), 14, 28),
+                ComicPopArtMenuTextures.ComicInk, TextAnchor.MiddleCenter);
+
+            // Bold All-Caps Comic Title (larger cream-white with heavy black outline)
+            float textX = iconBox.xMax + 11f * scale;
+            float textW = r.xMax - textX - 22f * scale;
+            Rect titleR = new Rect(textX, r.y + 5f * scale, textW, r.height * 0.52f);
+            ArcadeStyleUI.DrawComicHeading(
+                titleR,
+                item.Title,
+                Mathf.Clamp(Mathf.RoundToInt(36f * scale), 22, 46),
+                0f,
+                ComicPopArtMenuTextures.ComicCream,
+                strokePx: 3.8f * scale,
+                hotDropShadow: false,
+                align: TextAnchor.MiddleLeft);
+
+            // Playful Black Handwritten Subtext below title
+            Rect subR = new Rect(textX + 2f * scale, r.y + r.height * 0.54f, textW, r.height * 0.34f);
+            ArcadeStyleUI.DrawBodyText(
+                subR,
+                item.Subtext,
+                Mathf.Clamp(Mathf.RoundToInt(13.5f * scale), 9, 17),
+                ComicPopArtMenuTextures.ComicInk,
+                TextAnchor.MiddleLeft);
+
+            GUI.matrix = prevMatrix;
+
+            return GUI.Button(r, GUIContent.none, GUIStyle.none);
         }
 
-        private void DrawRect(Rect rect, Color color)
+        private void DrawRightControlsPanel(float w, float h, float scale)
         {
-            Color prev = GUI.color;
-            GUI.color = color;
-            GUI.DrawTexture(rect, _whiteTex);
-            GUI.color = prev;
+            // Positioned on right-center leaving a clean vertical window in center for the live rooftop background
+            float cardW = Mathf.Clamp(w * 0.355f, 340f * scale, 470f * scale);
+            float cardH = Mathf.Clamp(h * 0.80f, 470f * scale, 590f * scale);
+            float cardX = Mathf.Clamp(w * 0.565f, w - cardW - 56f * scale, w - cardW - 26f * scale);
+            float cardY = Mathf.Clamp(62f * scale, 46f, 78f);
+            Rect card = new Rect(cardX, cardY, cardW, cardH);
+
+            // Hard comic drop shadow + outer black frame
+            ArcadeStyleUI.DrawRect(new Rect(card.x + 7f * scale, card.y + 7f * scale, card.width, card.height), new Color(0f, 0f, 0f, 0.72f));
+            ArcadeStyleUI.DrawRect(card, ComicPopArtMenuTextures.ComicInk);
+
+            // Solid Black Top Header Bar ("KONTROL")
+            float headH = Mathf.Clamp(66f * scale, 46f, 80f);
+            Rect headRect = new Rect(card.x, card.y, card.width, headH);
+            ArcadeStyleUI.DrawComicHeading(
+                headRect,
+                "KONTROL",
+                Mathf.Clamp(Mathf.RoundToInt(48f * scale), 28, 60),
+                0f,
+                ComicPopArtMenuTextures.ComicCream,
+                strokePx: 2.5f * scale,
+                hotDropShadow: false);
+
+            // Two stacked warm-yellow sub-cards inside the black frame
+            float pad = 8f * scale;
+            float innerW = card.width - pad * 2f;
+            float subH = (card.height - headH - pad * 3f) * 0.5f;
+
+            // --- TOP SUB-CARD: PEMAIN 1 (P1) ---
+            Rect p1Card = new Rect(card.x + pad, headRect.yMax + pad * 0.5f, innerW, subH);
+            DrawControlsSubCard(p1Card, "PEMAIN 1 (P1)", scale, isP1: true);
+
+            // --- BOTTOM SUB-CARD: PEMAIN 2 / JOYSTICK HP ---
+            Rect p2Card = new Rect(card.x + pad, p1Card.yMax + pad, innerW, subH);
+            DrawControlsSubCard(p2Card, "PEMAIN 2 / JOYSTICK HP", scale, isP1: false);
+
+            // --- OVERLAPPING PASTEL-PINK EDITOR'S NOTE AT BOTTOM-RIGHT (signature detail!) ---
+            float noteW = Mathf.Clamp(cardW * 0.78f, 250f * scale, 365f * scale);
+            float noteH = Mathf.Clamp(44f * scale, 32f, 54f);
+            Rect noteRect = new Rect(card.xMax - noteW + 14f * scale, card.yMax - noteH * 0.52f, noteW, noteH);
+            ArcadeStyleUI.DrawRect(new Rect(noteRect.x + 4f, noteRect.y + 4f, noteRect.width, noteRect.height), ComicPopArtMenuTextures.ComicInk);
+            ArcadeStyleUI.DrawRect(noteRect, ComicPopArtMenuTextures.ComicPinkNote);
+            ArcadeStyleUI.DrawBorder(noteRect, ComicPopArtMenuTextures.ComicInk, 2.5f);
+            ArcadeStyleUI.DrawBodyText(
+                new Rect(noteRect.x + 10f * scale, noteRect.y, noteRect.width - 16f * scale, noteRect.height),
+                "★ Catatan: Menangkan 2 ronde · 99 dtk · Cancel: J → K → L → K+L!",
+                Mathf.Clamp(Mathf.RoundToInt(12f * scale), 8, 15),
+                ComicPopArtMenuTextures.ComicInk,
+                TextAnchor.MiddleLeft);
+        }
+
+        private void DrawControlsSubCard(Rect r, string tagLabel, float scale, bool isP1)
+        {
+            ArcadeStyleUI.DrawRect(r, ComicPopArtMenuTextures.ComicYellow);
+            ArcadeStyleUI.DrawBorder(r, ComicPopArtMenuTextures.ComicInk, 2.8f);
+
+            // Black rectangular tag at top-left (matching GAMEPAD / KEYBOARD/MOUSE tags!)
+            float tagW = Mathf.Clamp((tagLabel.Length * 9.5f + 22f) * scale, 125f * scale, r.width * 0.65f);
+            float tagH = Mathf.Clamp(26f * scale, 20f, 32f);
+            Rect tagR = new Rect(r.x + 12f * scale, r.y + 10f * scale, tagW, tagH);
+            ArcadeStyleUI.DrawRect(tagR, ComicPopArtMenuTextures.ComicInk);
+            ArcadeStyleUI.DrawBodyText(tagR, tagLabel, Mathf.Clamp(Mathf.RoundToInt(14.5f * scale), 10, 19),
+                ComicPopArtMenuTextures.ComicCream, TextAnchor.MiddleCenter);
+
+            // Left cluster: Stylized Slate-Blue / Cyan Keycaps; Right cluster: Crisp White Callout Pills
+            float bodyY = tagR.yMax + 10f * scale;
+            float bodyH = r.yMax - bodyY - 12f * scale;
+            float rowH = bodyH / 4f;
+            float keyColW = r.width * 0.38f;
+            float pillX = r.x + keyColW + 18f * scale;
+            float pillW = r.xMax - pillX - 12f * scale;
+
+            string[,] rows = isP1
+                ? new[,]
+                {
+                    { "W / A S D", "Lompat & Gerak (Tahan Mundur = Blok)" },
+                    { "J  /  K", "Serangan Cepat & Berat (S+K Sapu)" },
+                    { "L  /  W+L", "Jurus Spesial & Uppercut Anti-Air" },
+                    { "K+L  /  T", "Ultimate 100% & Taunt (+40 ULT)" }
+                }
+                : new[,]
+                {
+                    { "↑ / ← ↓ →", "Lompat & Gerak Pemain 2" },
+                    { "U / I / O", "Light, Heavy & Jurus Spesial P2" },
+                    { "I+O  /  P", "Ultimate P2 & Taunt Provokasi" },
+                    { "ESC / QR", "Jeda Match  ·  Main Pakai Stik HP" }
+                };
+
+            int keyFs = Mathf.Clamp(Mathf.RoundToInt(13f * scale), 9, 17);
+            int pillFs = Mathf.Clamp(Mathf.RoundToInt(12.5f * scale), 9, 16);
+
+            for (int i = 0; i < 4; i++)
+            {
+                float ry = bodyY + i * rowH + 2f * scale;
+                float rh = rowH - 6f * scale;
+
+                // Stylized Slate/Cyan Keycap Badge
+                Rect keyR = new Rect(r.x + 12f * scale, ry, keyColW - 8f * scale, rh);
+                ArcadeStyleUI.DrawRect(new Rect(keyR.x + 2f, keyR.y + 2f, keyR.width, keyR.height), ComicPopArtMenuTextures.ComicInk);
+                ArcadeStyleUI.DrawRect(keyR, i % 2 == 0 ? ComicPopArtMenuTextures.ComicKeyCyan : ComicPopArtMenuTextures.ComicKeySlate);
+                ArcadeStyleUI.DrawBorder(keyR, ComicPopArtMenuTextures.ComicInk, 2f);
+                ArcadeStyleUI.DrawBodyText(keyR, rows[i, 0], keyFs,
+                    i % 2 == 0 ? ComicPopArtMenuTextures.ComicInk : ComicPopArtMenuTextures.ComicCream,
+                    TextAnchor.MiddleCenter);
+
+                // Thin black comic leader line connecting keycap to callout pill
+                ArcadeStyleUI.DrawRect(new Rect(keyR.xMax, ry + rh * 0.5f - 1f, pillX - keyR.xMax, 2f), ComicPopArtMenuTextures.ComicInk);
+
+                // Crisp White Callout Pill
+                Rect pillR = new Rect(pillX, ry, pillW, rh);
+                ArcadeStyleUI.DrawRect(pillR, ComicPopArtMenuTextures.ComicCream);
+                ArcadeStyleUI.DrawBorder(pillR, ComicPopArtMenuTextures.ComicInk, 1.8f);
+                ArcadeStyleUI.DrawBodyText(new Rect(pillR.x + 7f * scale, pillR.y, pillR.width - 12f * scale, pillR.height),
+                    rows[i, 1], pillFs, ComicPopArtMenuTextures.ComicInk, TextAnchor.MiddleLeft);
+            }
+        }
+
+        private static void DrawRotatedTexture(Rect r, Texture2D tex, float angleDeg)
+        {
+            Matrix4x4 prev = GUI.matrix;
+            GUIUtility.RotateAroundPivot(angleDeg, r.center);
+            GUI.DrawTexture(r, tex, ScaleMode.ScaleToFit);
+            GUI.matrix = prev;
+        }
+
+        private void DrawTitleSplashOverlay(float w, float h, float scale)
+        {
+            // Subtle radial comic speedlines rotating behind the 3D Logo
+            if (ArcadeStyleUI.SpeedLinesTex != null)
+            {
+                Matrix4x4 prevM = GUI.matrix;
+                Color prevC = GUI.color;
+                float sz = Mathf.Max(w, h) * 1.35f;
+                GUIUtility.RotateAroundPivot(Time.unscaledTime * 14f, new Vector2(w * 0.5f, h * 0.44f));
+                GUI.color = new Color(1f, 0.85f, 0.32f, 0.16f);
+                GUI.DrawTexture(new Rect(w * 0.5f - sz * 0.5f, h * 0.44f - sz * 0.5f, sz, sz), ArcadeStyleUI.SpeedLinesTex, ScaleMode.StretchToFill);
+                GUI.color = prevC;
+                GUI.matrix = prevM;
+            }
+
+            // Sleek comic letterbox top & bottom cinema bars with warm gold trim
+            float barH = Mathf.Clamp(30f * scale, 20f, 38f);
+            ArcadeStyleUI.DrawRect(new Rect(0, 0, w, barH), ComicPopArtMenuTextures.ComicInk);
+            ArcadeStyleUI.DrawRect(new Rect(0, barH, w, 3f * scale), ComicPopArtMenuTextures.ComicYellow);
+            ArcadeStyleUI.DrawRect(new Rect(0, h - barH, w, barH), ComicPopArtMenuTextures.ComicInk);
+            ArcadeStyleUI.DrawRect(new Rect(0, h - barH - 3f * scale, w, 3f * scale), ComicPopArtMenuTextures.ComicYellow);
+
+            ArcadeStyleUI.DrawTopRightUtilities(w, scale);
+
+            // Top presenter comic ribbon
+            float topRibW = Mathf.Clamp(470f * scale, 300f, 560f);
+            float topRibH = Mathf.Clamp(32f * scale, 24f, 40f);
+            ArcadeStyleUI.DrawModeRibbon(
+                new Rect((w - topRibW) * 0.5f, barH + 16f * scale, topRibW, topRibH),
+                "PERTARUNGAN ANTAR SMA  ·  STORY MODE & GGPO",
+                scale,
+                -1.8f,
+                ComicPopArtMenuTextures.ComicYellow);
+
+            // Fallback crisp 2D logo if 3D logo isn't present
+            if (_logo3D == null)
+            {
+                ArcadeStyleUI.DrawComicHeading(
+                    new Rect(0, h * 0.24f, w, 120f * scale),
+                    "HANTAM LETUP!",
+                    Mathf.Clamp(Mathf.RoundToInt(96f * scale), 54, 124),
+                    -4f,
+                    ComicPopArtMenuTextures.ComicCream,
+                    strokePx: 6f * scale,
+                    hotDropShadow: true);
+            }
+
+            // Big Pulsing Comic Speech-Bubble "TEKAN TOMBOL APA SAJA / KLIK UNTUK MULAI!" Prompt
+            float pulseScale = 1f + 0.035f * Mathf.Sin(Time.unscaledTime * 5.2f);
+            float btnW = Mathf.Clamp(470f * scale, 310f, 570f) * pulseScale;
+            float btnH = Mathf.Clamp(72f * scale, 50f, 88f) * pulseScale;
+            Rect promptRect = new Rect((w - btnW) * 0.5f, h * 0.72f - btnH * 0.5f, btnW, btnH);
+
+            Matrix4x4 prevMat = GUI.matrix;
+            GUIUtility.RotateAroundPivot(-2.2f, promptRect.center);
+            if (ComicPopArtMenuTextures.BannerYellowHot != null)
+            {
+                GUI.DrawTexture(promptRect, ComicPopArtMenuTextures.BannerYellowHot, ScaleMode.StretchToFill);
+            }
+            ArcadeStyleUI.DrawComicHeading(
+                new Rect(promptRect.x + promptRect.width * 0.09f, promptRect.y + 4f * scale, promptRect.width * 0.84f, promptRect.height - 14f * scale),
+                "KLIK / TEKAN ENTER UNTUK MULAI!",
+                Mathf.Clamp(Mathf.RoundToInt(30f * scale), 18, 38),
+                0f,
+                ComicPopArtMenuTextures.ComicCream,
+                strokePx: 3.6f * scale,
+                hotDropShadow: false);
+            GUI.matrix = prevMat;
+
+            // Thick-outline Cartoon Gloved Hand pointing at the start prompt!
+            if (ComicPopArtMenuTextures.GlovedHand != null)
+            {
+                float handSz = Mathf.Clamp(86f * scale, 56f, 106f);
+                float poke = Mathf.Sin(Time.unscaledTime * 7f) * 6f * scale;
+                DrawRotatedTexture(
+                    new Rect(promptRect.x - handSz * 0.72f + poke, promptRect.center.y - handSz * 0.5f, handSz, handSz),
+                    ComicPopArtMenuTextures.GlovedHand,
+                    -3f);
+            }
+
+            // Bottom cinema bar credit / hint text
+            ArcadeStyleUI.DrawBodyText(
+                new Rect(0, h - barH, w, barH),
+                "HANTAM LETUP  ·  TEKAN TOMBOL APA SAJA, KLIK LAYAR, ATAU STIK HP UNTUK MASUK MAIN MENU",
+                Mathf.Clamp(Mathf.RoundToInt(13f * scale), 9, 16),
+                ComicPopArtMenuTextures.ComicCream,
+                TextAnchor.MiddleCenter);
+
+            // Fullscreen click area (below top-right utilities) to enter Main Menu
+            if (_splashElapsed > 0.25f && GUI.Button(new Rect(0, 62f * scale, w, h - 62f * scale), GUIContent.none, GUIStyle.none))
+            {
+                DismissSplashToMainMenu();
+            }
+
+            // Smooth fade-in from black on initial app startup (0.55s)
+            if (_splashElapsed < 0.55f)
+            {
+                float alpha = 1f - (_splashElapsed / 0.55f);
+                ArcadeStyleUI.DrawRect(new Rect(0, 0, w, h), new Color(0.03f, 0.02f, 0.06f, alpha));
+            }
         }
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using UnityEngine;
 
 namespace FightingGame.Simulation
@@ -19,9 +20,54 @@ namespace FightingGame.Simulation
 
     public static class FightInputReader
     {
+        private const long VALID_INPUT_MASK =
+            (long)(FightInputFlags.Left | FightInputFlags.Right | FightInputFlags.Up | FightInputFlags.Down |
+                   FightInputFlags.Light | FightInputFlags.Heavy | FightInputFlags.Special | FightInputFlags.Taunt);
+
+        /// <summary>
+        /// Optional on-screen hexagonal button input OR'd into P1 local input (cleared each GUI frame).
+        /// </summary>
+        public static long VirtualP1Input;
+
+        private static long _webP1Input;
+        private static long _webP2Input;
+        private static int _webPauseTogglePending;
+
+        public static long WebP1Input => Interlocked.Read(ref _webP1Input);
+        public static long WebP2Input => Interlocked.Read(ref _webP2Input);
+
+        public static void SetWebInput(int playerIndex, long inputMask)
+        {
+            long sanitized = inputMask & VALID_INPUT_MASK;
+            if (playerIndex == 0)
+            {
+                Interlocked.Exchange(ref _webP1Input, sanitized);
+            }
+            else if (playerIndex == 1)
+            {
+                Interlocked.Exchange(ref _webP2Input, sanitized);
+            }
+        }
+
+        public static void ClearWebInputs()
+        {
+            Interlocked.Exchange(ref _webP1Input, 0L);
+            Interlocked.Exchange(ref _webP2Input, 0L);
+        }
+
+        public static void RequestWebPauseToggle()
+        {
+            Interlocked.Exchange(ref _webPauseTogglePending, 1);
+        }
+
+        public static bool ConsumeWebPauseToggle()
+        {
+            return Interlocked.Exchange(ref _webPauseTogglePending, 0) != 0;
+        }
+
         public static long ReadPlayer1Input()
         {
-            long input = 0;
+            long input = VirtualP1Input | Interlocked.Read(ref _webP1Input);
             if (Input.GetKey(KeyCode.A)) input |= (long)FightInputFlags.Left;
             if (Input.GetKey(KeyCode.D)) input |= (long)FightInputFlags.Right;
             if (Input.GetKey(KeyCode.W)) input |= (long)FightInputFlags.Up;
@@ -35,7 +81,7 @@ namespace FightingGame.Simulation
 
         public static long ReadPlayer2Input()
         {
-            long input = 0;
+            long input = Interlocked.Read(ref _webP2Input);
             if (Input.GetKey(KeyCode.LeftArrow)) input |= (long)FightInputFlags.Left;
             if (Input.GetKey(KeyCode.RightArrow)) input |= (long)FightInputFlags.Right;
             if (Input.GetKey(KeyCode.UpArrow)) input |= (long)FightInputFlags.Up;

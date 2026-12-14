@@ -137,6 +137,12 @@ namespace FightingGame.Netcode
             StatusText = $"1P vs CPU ({difficulty})";
         }
 
+        public void ApplyStartingSuperBonus(int p1SuperBonus)
+        {
+            if (p1SuperBonus <= 0) return;
+            _state.P1.SuperMeter = Mathf.Clamp(_state.P1.SuperMeter + p1SuperBonus, 0, FightGameState.MAX_SUPER_METER);
+        }
+
         public void StartLocal2P(int p1Char = -1, int p2Char = -1)
         {
             StopSession();

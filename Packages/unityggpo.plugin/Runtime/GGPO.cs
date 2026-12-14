@@ -141,6 +141,7 @@ namespace UnityGGPO {
 
         public delegate bool OnEventDelegate(IntPtr evt);
 
+#if !UNITY_WEBGL || UNITY_EDITOR
         [DllImport(libraryName, CharSet = CharSet.Ansi)]
         private static extern IntPtr UggPluginVersion();
 
@@ -230,6 +231,32 @@ namespace UnityGGPO {
             out int kbps_sent,
             out int local_frames_behind,
             out int remote_frames_behind);
+#else
+        private static IntPtr UggPluginVersion() => IntPtr.Zero;
+        private static int UggPluginBuildNumber() => 0;
+        public static int UggSleep(int ms) => 0;
+        public static int UggTimeGetTime() => Environment.TickCount;
+        private static void UggSetLogDelegate(IntPtr callback) { }
+        public static int UggTestStartSession(out IntPtr session, IntPtr a, IntPtr b, IntPtr c, IntPtr d, IntPtr e, IntPtr f, IntPtr g, string game, int num_players, int localport) { session = IntPtr.Zero; return ERRORCODE_UNSUPPORTED; }
+        private static int UggStartSession(out IntPtr session, IntPtr a, IntPtr b, IntPtr c, IntPtr d, IntPtr e, IntPtr f, IntPtr g, string game, int num_players, int localport) { session = IntPtr.Zero; return ERRORCODE_UNSUPPORTED; }
+        private static int UggStartSpectating(out IntPtr session, IntPtr a, IntPtr b, IntPtr c, IntPtr d, IntPtr e, IntPtr f, IntPtr g, string game, int num_players, int localport, string host_ip, int host_port) { session = IntPtr.Zero; return ERRORCODE_UNSUPPORTED; }
+        private static int UggSetDisconnectNotifyStart(IntPtr ggpo, int timeout) => ERRORCODE_UNSUPPORTED;
+        private static int UggSetDisconnectTimeout(IntPtr ggpo, int timeout) => ERRORCODE_UNSUPPORTED;
+        private static int UggSynchronizeInput(IntPtr ggpo, IntPtr inputs, int length, out int disconnect_flags) { disconnect_flags = 0; return ERRORCODE_UNSUPPORTED; }
+        private static int UggAddLocalInput(IntPtr ggpo, int local_player_handle, long input) => ERRORCODE_UNSUPPORTED;
+        private static int UggCloseSession(IntPtr ggpo) => OK;
+        private static int UggIdle(IntPtr ggpo, int timeout) => OK;
+        private static int UggAddPlayer(IntPtr ggpo, int player_type, int player_num, string player_ip_address, ushort player_port, out int phandle) { phandle = INVALID_HANDLE; return ERRORCODE_UNSUPPORTED; }
+        private static int UggDisconnectPlayer(IntPtr ggpo, int phandle) => ERRORCODE_UNSUPPORTED;
+        private static int UggSetFrameDelay(IntPtr ggpo, int phandle, int frame_delay) => ERRORCODE_UNSUPPORTED;
+        private static int UggAdvanceFrame(IntPtr ggpo) => ERRORCODE_UNSUPPORTED;
+        private static void UggLog(IntPtr ggpo, string text) { }
+        private static int UggGetNetworkStats(IntPtr ggpo, int phandle, out int send_queue_len, out int recv_queue_len, out int ping, out int kbps_sent, out int local_frames_behind, out int remote_frames_behind)
+        {
+            send_queue_len = recv_queue_len = ping = kbps_sent = local_frames_behind = remote_frames_behind = 0;
+            return ERRORCODE_UNSUPPORTED;
+        }
+#endif
 
         // Access
 

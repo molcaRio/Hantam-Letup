@@ -3,8 +3,41 @@ guid: 7d1abc27e91ad1942b05f36460d43adf
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5132163756098091671
-    second: Ryujin_Taunt_0
+      213: 1995402328
+    second: Ryujin_Taunt_00
+  - first:
+      213: -151653515
+    second: Ryujin_Taunt_01
+  - first:
+      213: 1257391945
+    second: Ryujin_Taunt_02
+  - first:
+      213: -716888419
+    second: Ryujin_Taunt_03
+  - first:
+      213: 1030582778
+    second: Ryujin_Taunt_04
+  - first:
+      213: 302381351
+    second: Ryujin_Taunt_05
+  - first:
+      213: -1460625232
+    second: Ryujin_Taunt_06
+  - first:
+      213: 1988826857
+    second: Ryujin_Taunt_07
+  - first:
+      213: -1014850778
+    second: Ryujin_Taunt_08
+  - first:
+      213: -1130264503
+    second: Ryujin_Taunt_09
+  - first:
+      213: -1175148216
+    second: Ryujin_Taunt_10
+  - first:
+      213: 1574180342
+    second: Ryujin_Taunt_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,7 +107,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -106,8 +139,8 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 500
+        y: 600
+        width: 400
         height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -117,8 +150,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa61d2c401ef92c4182056a889ba69fe
-      internalID: 1620442903
+      spriteID: 76ef6c585949fe97ff40ddd56e823afb
+      internalID: 1995402328
       vertices: []
       indices: 
       edges: []
@@ -127,9 +160,9 @@ TextureImporter:
       name: Ryujin_Taunt_01
       rect:
         serializedVersion: 2
-        x: 500
-        y: 0
-        width: 500
+        x: 400
+        y: 600
+        width: 400
         height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -139,8 +172,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 92547753543b7a346b5609614cce95a2
-      internalID: 927099434
+      spriteID: f6f5f375685b0ca9a95e014a31074921
+      internalID: -151653515
       vertices: []
       indices: 
       edges: []
@@ -149,9 +182,9 @@ TextureImporter:
       name: Ryujin_Taunt_02
       rect:
         serializedVersion: 2
-        x: 1000
-        y: 0
-        width: 500
+        x: 800
+        y: 600
+        width: 400
         height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -161,8 +194,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f95adcab4a98b1f47a948335043b841e
-      internalID: -1503910724
+      spriteID: 4af24749324e0e5f5075057bbd64a0d6
+      internalID: 1257391945
       vertices: []
       indices: 
       edges: []
@@ -171,9 +204,9 @@ TextureImporter:
       name: Ryujin_Taunt_03
       rect:
         serializedVersion: 2
-        x: 1500
-        y: 0
-        width: 500
+        x: 1200
+        y: 600
+        width: 400
         height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -183,8 +216,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5b2fb7461908954bb6c2f7a6ed809d4
-      internalID: 1707318544
+      spriteID: d545269dc1a539d32034bc17fc8ce1a4
+      internalID: -716888419
       vertices: []
       indices: 
       edges: []
@@ -193,9 +226,9 @@ TextureImporter:
       name: Ryujin_Taunt_04
       rect:
         serializedVersion: 2
-        x: 2000
-        y: 0
-        width: 500
+        x: 0
+        y: 300
+        width: 400
         height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -205,8 +238,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 030894d56b7a89e48aa589ba729946b3
-      internalID: 2094052937
+      spriteID: 3d6d71fac9dd8d06a66eeadd9559ede2
+      internalID: 1030582778
       vertices: []
       indices: 
       edges: []
@@ -215,9 +248,9 @@ TextureImporter:
       name: Ryujin_Taunt_05
       rect:
         serializedVersion: 2
-        x: 2500
-        y: 0
-        width: 500
+        x: 400
+        y: 300
+        width: 400
         height: 300
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -227,8 +260,140 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f3249f769fa492747a70ffd3e5bcd2d4
-      internalID: -1125355521
+      spriteID: 1205f927068c77b75adbeeceb239546d
+      internalID: 302381351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Taunt_06
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 300
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8f0a0b040f7bd2f5e666ec9085beb49
+      internalID: -1460625232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Taunt_07
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 300
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 768b16e91b8e6cc8784811b155ccff32
+      internalID: 1988826857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Taunt_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3829b267defc23e223ed3a2ad910f06
+      internalID: -1014850778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Taunt_09
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bca18849a0f72d4e9e736b0969e2d008
+      internalID: -1130264503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Taunt_10
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9f4a9487ce3065bd1cbee1bedb98f81
+      internalID: -1175148216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ryujin_Taunt_11
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dd415f6db1466efc6d3cf3ca6df9a79
+      internalID: 1574180342
       vertices: []
       indices: 
       edges: []
@@ -237,7 +402,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 01d77d24b47271e4681690a816ad8c69
+    spriteID: 8970641ca8655f3b394cb1a2169f054a
     internalID: 0
     vertices: []
     indices: 
@@ -247,12 +412,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Ryujin_Taunt_00: 1620442903
-      Ryujin_Taunt_01: 927099434
-      Ryujin_Taunt_02: -1503910724
-      Ryujin_Taunt_03: 1707318544
-      Ryujin_Taunt_04: 2094052937
-      Ryujin_Taunt_05: -1125355521
+      Ryujin_Taunt_00: 1995402328
+      Ryujin_Taunt_01: -151653515
+      Ryujin_Taunt_02: 1257391945
+      Ryujin_Taunt_03: -716888419
+      Ryujin_Taunt_04: 1030582778
+      Ryujin_Taunt_05: 302381351
+      Ryujin_Taunt_06: -1460625232
+      Ryujin_Taunt_07: 1988826857
+      Ryujin_Taunt_08: -1014850778
+      Ryujin_Taunt_09: -1130264503
+      Ryujin_Taunt_10: -1175148216
+      Ryujin_Taunt_11: 1574180342
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

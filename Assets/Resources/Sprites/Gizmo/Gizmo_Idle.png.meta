@@ -3,8 +3,8 @@ guid: 8560138ab2de9e547baab2cc222e8f4f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1709352608926723491
-    second: Gizmo_Idle_0
+      213: -1465814344
+    second: Gizmo_Idle_00
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,7 +102,183 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Gizmo_Idle_0
+      name: Gizmo_Idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 527ea4677b6243929a078b0ce23a89eb
+      internalID: -1465814344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Idle_01
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 600
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ce3168f686148f2a6a423c4deefe4c2
+      internalID: -1044937752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Idle_02
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 600
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 732b24fa53934e9f9538c2f8cb7f816b
+      internalID: -1398439975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Idle_03
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 600
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0eca23c912ed4de69b73e4724dbd1e41
+      internalID: -1486901251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Idle_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dbab30bc7944ebf9c684538e206f2ab
+      internalID: -1303917994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Idle_05
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 300
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bd46b6200044485963e11340dd92cc5
+      internalID: -1510315623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Idle_06
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 300
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bfd41799d2a4477b9f105ab729cdcfa
+      internalID: -1675894528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Idle_07
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 300
+        width: 400
+        height: 300
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fa2e45f7cc54c0b9124cfaa33f49f46
+      internalID: -1768860455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gizmo_Idle_08
       rect:
         serializedVersion: 2
         x: 0
@@ -117,14 +293,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ede0b8b6feddfee40a1d199607464c9e
-      internalID: -1709352608926723491
+      spriteID: cc959381b72f4013ad78899ea77b149d
+      internalID: -1065247220
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gizmo_Idle_1
+      name: Gizmo_Idle_09
       rect:
         serializedVersion: 2
         x: 400
@@ -139,14 +315,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 63e9f0a35fc609f4296aa9a170574fad
-      internalID: -1397651266
+      spriteID: b288f55ec9ff4093a6f9c69490b6b237
+      internalID: -1579625958
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gizmo_Idle_2
+      name: Gizmo_Idle_10
       rect:
         serializedVersion: 2
         x: 800
@@ -161,14 +337,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6869343bfb772ec449bc35b6716f8b08
-      internalID: -1625113086
+      spriteID: 4f76dbcf1f494dc3b4e9a227a26083b4
+      internalID: -1435902345
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gizmo_Idle_3
+      name: Gizmo_Idle_11
       rect:
         serializedVersion: 2
         x: 1200
@@ -183,8 +359,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 40793635fe38a5743a93bbc20a37e2c8
-      internalID: -1566571860
+      spriteID: 6b66efcaabd442eb8ffe18fb21eb5e24
+      internalID: -1313008609
       vertices: []
       indices: 
       edges: []
@@ -193,7 +369,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: aa446cc61eb1ae34ba53faf07cee97d2
+    spriteID: 167fe9bede7a490ea3655019776d7563
     internalID: 0
     vertices: []
     indices: 
@@ -203,10 +379,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Gizmo_Idle_0: -1709352608926723491
-      Gizmo_Idle_1: -1397651266
-      Gizmo_Idle_2: -1625113086
-      Gizmo_Idle_3: -1566571860
+      Gizmo_Idle_00: -1465814344
+      Gizmo_Idle_01: -1044937752
+      Gizmo_Idle_02: -1398439975
+      Gizmo_Idle_03: -1486901251
+      Gizmo_Idle_04: -1303917994
+      Gizmo_Idle_05: -1510315623
+      Gizmo_Idle_06: -1675894528
+      Gizmo_Idle_07: -1768860455
+      Gizmo_Idle_08: -1065247220
+      Gizmo_Idle_09: -1579625958
+      Gizmo_Idle_10: -1435902345
+      Gizmo_Idle_11: -1313008609
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
